@@ -10,7 +10,7 @@ Requirements Engineering (INCS508), Winter 2026, German International University
 |---|---|---|
 | 13003322 | Mohammed Walid | WillyJr-codes |
 | 13003264 | Yassin Diab | Xart3mis |
-| | | |
+| | Mariam Ehab | Mariam |
 | | | |
 
 ## Milestone 1 (branch `Itr1`)

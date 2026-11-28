@@ -17,6 +17,7 @@
 |---|---|---|---|
 | 0.1 | 2026-11-26 | WillyJr-codes | Drafted F1 (4.1) and R01 to R12 |
 | 0.2 | 2026-11-27 | Xart3mis | Drafted F2 (4.2), R13 to R23 and 1.1 to 1.5 |
+| 0.3 | 2026-11-29 | Mariam | Drafted F3 (4.3) and R24 to R25 |
 
 ## 1. Introduction
 ### 1.1 Purpose
@@ -114,10 +115,18 @@ Priority: High. Canceling early frees slots for other patients, which serves BG2
 - **R22:** The system shall let reception staff change any booking at any time, including after the change cutoff. (Medium)
 - **R23:** The system shall send the patient a confirmation of each cancellation or change on their chosen reminder channel, without naming the appointment type when the type is confidential. (Medium)
 
-### 4.3 F3: 
+### 4.3 F3: Appointment Reminders
 #### 4.3.1 Description and Priority
+ClinicBook sends patients an appointment reminder 24 hours before a booked appointment on the patient's chosen reminder channel. The reminder includes the date, time and clinician. It includes reception contact details and omits the appointment type for confidential appointments.
+
+Priority: High. Reminders help reduce missed appointments, which serves BG2.
 #### 4.3.2 Stimulus/Response Sequences
+1. A booked appointment reaches 24 hours before its start time. The system sends the patient a reminder on their chosen channel.
+2. The system includes the date, time and clinician in the reminder.
+3. The system includes reception contact details and omits the appointment type name for a confidential appointment.
 #### 4.3.3 Requirements
+- **R24:** The system shall send the patient a reminder 24 hours before a booked appointment on the patient's chosen reminder channel. (High)
+- **R25:** The system shall include the appointment date, time and clinician in each reminder and omit the appointment type name when the appointment type is confidential. (High)
 
 ### 4.4 F4: 
 #### 4.4.1 Description and Priority
@@ -165,6 +174,8 @@ Priority: High. Canceling early frees slots for other patients, which serves BG2
 | R21 | Reception cancels any booking | FR | F2 | BG1 | — |
 | R22 | Reception changes any booking | FR | F2 | BG1 | — |
 | R23 | Cancel/change confirmation hides confidential type | FR | F2 | BG4 | — |
+| R24 | Reminder 24 hours before a booked appointment | FR | F3 | BG2 | — |
+| R25 | Reminder content hides confidential appointment type | FR | F3 | BG4 | — |
 
 ## Appendix A: Glossary
 
@@ -177,6 +188,7 @@ Priority: High. Canceling early frees slots for other patients, which serves BG2
 | Lead time | The minimum time between now and the start of a bookable slot: 60 minutes. | WillyJr-codes |
 | Change cutoff | The latest time a patient can cancel or change a booking online, set in R14. | Xart3mis |
 | Change (of a booking) | Moving a booking to another free slot of the same appointment type. The old slot becomes free. | Xart3mis |
+| Reminder channel | The patient's selected method for receiving ClinicBook reminders and confirmations. | Mariam |
 
 ## Appendix B: Analysis Models
 
@@ -186,3 +198,5 @@ Priority: High. Canceling early frees slots for other patients, which serves BG2
 |---|---|---|---|---|
 | 1 | Reception contact details shown to patients after the change cutoff (phone number, phone hours) | 4.2 | Xart3mis | Open |
 | 2 | Move the 24-hour change cutoff into a business rule once 5.5 has an owner | 4.2 | Xart3mis | Open |
+| 3 | Supported languages for appointment reminders | 4.3 | Mariam | Open |
+| 4 | Exact reception contact details included in reminders | 4.3 | Mariam | Open |
