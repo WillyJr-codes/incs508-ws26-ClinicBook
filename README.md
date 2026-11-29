@@ -12,7 +12,7 @@ Requirements Engineering (INCS508), Winter 2026, German International University
 | 13003264 | Yassin Diab | Xart3mis |
 | | Mariam Ehab | Mariam |
 | 13004739 | Ahmed Khaled Meselhy | AhmedMeselhy |
-| | | |
+| 13001800 | Yassin Shahin | yassinshahin |
 
 ## Milestone 1 (branch `Itr1`)
 

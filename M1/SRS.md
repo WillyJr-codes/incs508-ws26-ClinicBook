@@ -20,6 +20,7 @@
 | 0.3 | 2026-11-29 | Mariam | Drafted F3 (4.3) and R24 to R25 |
 | 0.4 | 2026-11-29 | AhmedMeselhy | Drafted F4 (4.4) and R26 to R28 |
 | 0.5 | 2026-11-30 | AhmedMeselhy | Closed F4 TBD items 5 to 8, 10 and 11 with R29 to R33 |
+| 0.6 | 2026-11-30 | yassinshahin | Drafted F5 (4.5) and R34 to R41 |
 
 ## 1. Introduction
 ### 1.1 Purpose
@@ -151,10 +152,28 @@ Priority: High for schedule access and confidentiality.
 - **R32:** The system shall let reception staff and clinicians choose the day shown in a schedule view, from 7 days before the current date to the end of the booking horizon (R07). (Medium)
 - **R33:** The system shall show "Confidential" in place of the appointment type and the clinician of a confidential appointment in the reception schedule view. (High)
 
-### 4.5 F5: 
+### 4.5 F5: No-Show Handling
 #### 4.5.1 Description and Priority
+Reception staff record whether the patient attended each booked appointment or did not show up. A no-show is a booked appointment that the patient neither canceled nor checked in for within 15 minutes of its start time (R35). The patient gets a notice after each no-show. A patient who reaches the no-show limit (R38) cannot book online for a while and books through reception instead (R12). No-shows of confidential appointment types do not count toward that limit. Patients can see how many no-shows they have had recently.
+
+Priority: High. Missed appointments waste slots other patients could have used, so recording and limiting no-shows serves BG2 directly.
 #### 4.5.2 Stimulus/Response Sequences
+1. A reception team member opens a booked appointment at least 15 minutes after its start, and the patient has not checked in. The system lets them record it as a no-show.
+2. A reception team member records a no-show. The system saves it and sends the patient a no-show notice on their chosen reminder channel.
+3. A reception team member records an appointment as attended. The system saves that status.
+4. A reception team member changes a no-show to attended on the day of the appointment. The system updates the status and stops counting it as a no-show.
+5. A patient reaches the no-show limit. The system blocks online booking for that patient.
+6. A blocked patient tries to book online. The system refuses, shows the date the block ends and tells the patient to contact reception.
+7. A patient opens their bookings. The system shows how many no-shows they have had in the last 90 days.
 #### 4.5.3 Requirements
+- **R34:** The system shall let only reception staff record a booked appointment as attended or as a no-show. (High)
+- **R35:** The system shall let reception staff record a booked appointment as a no-show only once 15 minutes have passed since its start time. (High)
+- **R36:** The system shall let reception staff change a no-show record to attended until the end of the appointment's day. (Medium)
+- **R37:** The system shall send the patient a no-show notice on their chosen reminder channel that does not name the appointment type when the type is confidential. (Medium)
+- **R38:** The system shall block a patient from booking online for 30 days once the patient has 3 no-shows within 90 days. (High)
+- **R39:** The system shall not count no-shows of confidential appointment types toward the online booking block (R38). (High)
+- **R40:** The system shall tell a blocked patient who tries to book online the date the block ends and that they can book through reception. (Medium)
+- **R41:** The system shall show a patient the number of no-shows they had in the last 90 days with their list of upcoming bookings (R13). (Medium)
 
 ## 5. Other Nonfunctional Requirements
 ### 5.1 Performance Requirements
@@ -202,6 +221,14 @@ Priority: High for schedule access and confidentiality.
 | R31 | Appointment fields shown in schedule views | FR | F4 | Scope: Reception and clinician views of the schedule | Reception > Schedule |
 | R32 | Day picker from 7 days back to the booking horizon | FR | F4 | BG1 | — |
 | R33 | Reception view hides type and clinician of confidential appointments | FR | F4 | BG4 | — |
+| R34 | Only reception records attended or no-show | FR | F5 | BG2 | — |
+| R35 | No-show recordable 15 min after start | FR | F5 | BG2 | — |
+| R36 | Reception corrects a no-show the same day | FR | F5 | BG2 | — |
+| R37 | No-show notice hides confidential type | FR | F5 | BG4 | — |
+| R38 | 30-day online block after 3 no-shows in 90 days | FR | F5 | BG2 | — |
+| R39 | Confidential no-shows don't count toward the block | FR | F5 | BG3 | — |
+| R40 | Blocked patient told the end date and to book via reception | FR | F5 | BG1 | — |
+| R41 | Patient sees their 90-day no-show count | FR | F5 | BG2 | — |
 
 ## Appendix A: Glossary
 
@@ -217,6 +244,8 @@ Priority: High for schedule access and confidentiality.
 | Reminder channel | The patient's selected method for receiving ClinicBook reminders and confirmations. | Mariam |
 | Schedule view | A role-specific display of appointment schedules. | AhmedMeselhy |
 | MediDesk | The existing practice management system in which clinicians maintain calendars and medical records. | AhmedMeselhy |
+| No-show | A booked appointment that the patient neither canceled nor checked in for within 15 minutes of its start time. | yassinshahin |
+| Online booking block | A period in which a patient cannot book online and books through reception, set in R38. | yassinshahin |
 
 ## Appendix B: Analysis Models
 
@@ -235,3 +264,4 @@ Priority: High for schedule access and confidentiality.
 | 9 | How ClinicBook and MediDesk exchange and synchronize schedule information | 4.4 | AhmedMeselhy | Open |
 | 10 | Schedule display and filtering options | 4.4 | AhmedMeselhy | Closed (R32) |
 | 11 | Which schedule roles may see whether an appointment is counseling or confidential | 4.4 | AhmedMeselhy | Closed (R33) |
+| 12 | No-show statistics for the UHC head (not requested in the case) | 4.5 | yassinshahin | Open |
