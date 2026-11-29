@@ -1,8 +1,8 @@
 <!--
-  Headings follow the Week 7 IEEE SRS template.
-  Each part has one owner, listed in M1/OWNERS.md. Edit only the parts you own.
-  Members may draft their parts with an AI agent using the fill-srs skill; every such use is logged in AI-USE.md.
-  Delete this comment before submission.
+  Headings follow the Week 7 IEEE SRS template.
+  Each part has one owner, listed in M1/OWNERS.md. Edit only the parts you own.
+  Members may draft their parts with an AI agent using the fill-srs skill; every such use is logged in AI-USE.md.
+  Delete this comment before submission.
 -->
 
 # Software Requirements Specification: ClinicBook

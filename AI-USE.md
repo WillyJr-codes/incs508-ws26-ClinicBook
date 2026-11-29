@@ -1,6 +1,6 @@
 # AI Usage Log
 
-AI agents were used to draft parts of M1/SRS.md through the fill-srs skill. Each use is logged below.
+AI agents were used to draft parts of M1/SRS.md. Each use is logged below.
 
 ## Log
 
