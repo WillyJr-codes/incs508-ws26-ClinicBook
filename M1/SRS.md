@@ -1,8 +1,8 @@
 <!--
-  Headings follow the Week 7 IEEE SRS template.
-  Each part has one owner, listed in M1/OWNERS.md. Edit only the parts you own.
-  Members may draft their parts with an AI agent using the fill-srs skill; every such use is logged in AI-USE.md.
-  Delete this comment before submission.
+  Headings follow the Week 7 IEEE SRS template.
+  Each part has one owner, listed in M1/OWNERS.md. Edit only the parts you own.
+  Members may draft their parts with an AI agent using the fill-srs skill; every such use is logged in AI-USE.md.
+  Delete this comment before submission.
 -->
 
 # Software Requirements Specification: ClinicBook
@@ -18,6 +18,7 @@
 | 0.1 | 2026-11-26 | WillyJr-codes | Drafted F1 (4.1) and R01 to R12 |
 | 0.2 | 2026-11-27 | Xart3mis | Drafted F2 (4.2), R13 to R23 and 1.1 to 1.5 |
 | 0.3 | 2026-11-29 | Mariam | Drafted F3 (4.3) and R24 to R25 |
+| 0.4 | 2026-11-29 | AhmedMeselhy | Drafted F4 (4.4) and R26 to R28 |
 
 ## 1. Introduction
 ### 1.1 Purpose
@@ -128,10 +129,21 @@ Priority: High. Reminders help reduce missed appointments, which serves BG2.
 - **R24:** The system shall send the patient a reminder 24 hours before a booked appointment on the patient's chosen reminder channel. (High)
 - **R25:** The system shall include the appointment date, time and clinician in each reminder and omit the appointment type name when the appointment type is confidential. (High)
 
-### 4.4 F4: 
+### 4.4 F4: Reception and Clinician Schedule Management
 #### 4.4.1 Description and Priority
+Reception staff and clinicians use role-specific schedule views. Reception staff may view and search schedules. Clinicians may view their own schedules. The exact schedules, fields, permissions, and display or filtering options remain TBD in Appendix C. ClinicBook is expected to work with MediDesk, but the data exchange and synchronization process remains TBD.
+
+Priority: High for schedule access and confidentiality.
 #### 4.4.2 Stimulus/Response Sequences
+1. A reception team member opens the schedule view. The system provides a schedule view for reception staff.
+2. A clinician opens the schedule view. The system provides the clinician's own schedule.
+3. A reception team member requests schedule information. The system applies the approved access and visibility rules when those rules are decided.
+4. A clinician requests schedule information. The system applies the approved access and visibility rules when those rules are decided.
+5. ClinicBook requests or receives schedule information from MediDesk. The exchange and synchronization behavior follows the TBD integration decision.
 #### 4.4.3 Requirements
+- **R26:** The system shall provide reception staff a schedule view. (High)
+- **R27:** The system shall let clinicians view their own schedules. (High)
+- **R28:** The system shall hide confidential appointment type details in schedule views from roles that do not have clinical access. (High)
 
 ### 4.5 F5: 
 #### 4.5.1 Description and Priority
@@ -176,6 +188,9 @@ Priority: High. Reminders help reduce missed appointments, which serves BG2.
 | R23 | Cancel/change confirmation hides confidential type | FR | F2 | BG4 | — |
 | R24 | Reminder 24 hours before a booked appointment | FR | F3 | BG2 | — |
 | R25 | Reminder content hides confidential appointment type | FR | F3 | BG4 | — |
+| R26 | Reception schedule view | FR | F4 | Scope: Reception and clinician views of the schedule | - |
+| R27 | Clinician own schedule view | FR | F4 | Scope: Reception and clinician views of the schedule | - |
+| R28 | Confidential details hidden in schedule views | FR | F4 | BG4 | - |
 
 ## Appendix A: Glossary
 
@@ -189,6 +204,8 @@ Priority: High. Reminders help reduce missed appointments, which serves BG2.
 | Change cutoff | The latest time a patient can cancel or change a booking online, set in R14. | Xart3mis |
 | Change (of a booking) | Moving a booking to another free slot of the same appointment type. The old slot becomes free. | Xart3mis |
 | Reminder channel | The patient's selected method for receiving ClinicBook reminders and confirmations. | Mariam |
+| Schedule view | A role-specific display of appointment schedules. | AhmedMeselhy |
+| MediDesk | The existing practice management system in which clinicians maintain calendars and medical records. | AhmedMeselhy |
 
 ## Appendix B: Analysis Models
 
@@ -200,3 +217,10 @@ Priority: High. Reminders help reduce missed appointments, which serves BG2.
 | 2 | Move the 24-hour change cutoff into a business rule once 5.5 has an owner | 4.2 | Xart3mis | Open |
 | 3 | Supported languages for appointment reminders | 4.3 | Mariam | Open |
 | 4 | Exact reception contact details included in reminders | 4.3 | Mariam | Open |
+| 5 | Which clinicians' schedules reception staff can see | 4.4 | AhmedMeselhy | Open |
+| 6 | Which schedules clinicians can see | 4.4 | AhmedMeselhy | Open |
+| 7 | Which patient and appointment information appears in each schedule view | 4.4 | AhmedMeselhy | Open |
+| 8 | Schedule access permissions for reception staff and clinicians | 4.4 | AhmedMeselhy | Open |
+| 9 | How ClinicBook and MediDesk exchange and synchronize schedule information | 4.4 | AhmedMeselhy | Open |
+| 10 | Schedule display and filtering options | 4.4 | AhmedMeselhy | Open |
+| 11 | Which schedule roles may see whether an appointment is counseling or confidential | 4.4 | AhmedMeselhy | Open |

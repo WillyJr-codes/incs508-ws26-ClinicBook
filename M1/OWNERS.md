@@ -9,6 +9,7 @@ Who owns which part of `M1/SRS.md`. Only the owner edits a part. Claim a free pa
 | WillyJr-codes | Mohammed Walid | mowalid420@gmail.com |
 | Xart3mis | Yassin Diab | yassin.diab@student.giu-uni.de |
 |Mariam | Mariam ehab |mariam.ehosseiny@student.giu-uni.de |
+| AhmedMeselhy | Ahmed Khaled Meselhy | ahmed.khaledmah.2005@gmail.com |
 | | | |
 
 ## Features (chapter 4)
@@ -20,7 +21,7 @@ The owner of a feature owns its subsection under chapter 4 and every requirement
 | F1 | View Available Slots and Book an Appointment | WillyJr-codes |
 | F2 | Change or Cancel an Appointment | Xart3mis |
 | F3 | Appointment Reminders | Mariam |
-| F4 | | |
+| F4 | Reception and Clinician Schedule Management | AhmedMeselhy |
 | F5 | | |
 
 ## Sections
