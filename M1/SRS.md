@@ -19,6 +19,7 @@
 | 0.2 | 2026-11-27 | Xart3mis | Drafted F2 (4.2), R13 to R23 and 1.1 to 1.5 |
 | 0.3 | 2026-11-29 | Mariam | Drafted F3 (4.3) and R24 to R25 |
 | 0.4 | 2026-11-29 | AhmedMeselhy | Drafted F4 (4.4) and R26 to R28 |
+| 0.5 | 2026-11-30 | AhmedMeselhy | Closed F4 TBD items 5 to 8, 10 and 11 with R29 to R33 |
 
 ## 1. Introduction
 ### 1.1 Purpose
@@ -144,6 +145,11 @@ Priority: High for schedule access and confidentiality.
 - **R26:** The system shall provide reception staff a schedule view. (High)
 - **R27:** The system shall let clinicians view their own schedules. (High)
 - **R28:** The system shall hide confidential appointment type details in schedule views from roles that do not have clinical access. (High)
+- **R29:** The system shall show reception staff the appointments of all clinicians for a selected day. (High)
+- **R30:** The system shall show each clinician only the appointments booked with that clinician. (High)
+- **R31:** The system shall show the start and end time, clinician, patient name, appointment type and status of each appointment in a schedule view, except where R28 or R33 hides them. (High)
+- **R32:** The system shall let reception staff and clinicians choose the day shown in a schedule view, from 7 days before the current date to the end of the booking horizon (R07). (Medium)
+- **R33:** The system shall show "Confidential" in place of the appointment type and the clinician of a confidential appointment in the reception schedule view. (High)
 
 ### 4.5 F5: 
 #### 4.5.1 Description and Priority
@@ -191,6 +197,11 @@ Priority: High for schedule access and confidentiality.
 | R26 | Reception schedule view | FR | F4 | Scope: Reception and clinician views of the schedule | - |
 | R27 | Clinician own schedule view | FR | F4 | Scope: Reception and clinician views of the schedule | - |
 | R28 | Confidential details hidden in schedule views | FR | F4 | BG4 | - |
+| R29 | Reception sees all clinicians' appointments for a day | FR | F4 | Scope: Reception and clinician views of the schedule | Reception > Schedule |
+| R30 | Clinicians see only their own appointments | FR | F4 | BG4 | Clinician > My schedule |
+| R31 | Appointment fields shown in schedule views | FR | F4 | Scope: Reception and clinician views of the schedule | Reception > Schedule |
+| R32 | Day picker from 7 days back to the booking horizon | FR | F4 | BG1 | — |
+| R33 | Reception view hides type and clinician of confidential appointments | FR | F4 | BG4 | — |
 
 ## Appendix A: Glossary
 
@@ -217,10 +228,10 @@ Priority: High for schedule access and confidentiality.
 | 2 | Move the 24-hour change cutoff into a business rule once 5.5 has an owner | 4.2 | Xart3mis | Open |
 | 3 | Supported languages for appointment reminders | 4.3 | Mariam | Open |
 | 4 | Exact reception contact details included in reminders | 4.3 | Mariam | Open |
-| 5 | Which clinicians' schedules reception staff can see | 4.4 | AhmedMeselhy | Open |
-| 6 | Which schedules clinicians can see | 4.4 | AhmedMeselhy | Open |
-| 7 | Which patient and appointment information appears in each schedule view | 4.4 | AhmedMeselhy | Open |
-| 8 | Schedule access permissions for reception staff and clinicians | 4.4 | AhmedMeselhy | Open |
+| 5 | Which clinicians' schedules reception staff can see | 4.4 | AhmedMeselhy | Closed (R29) |
+| 6 | Which schedules clinicians can see | 4.4 | AhmedMeselhy | Closed (R30) |
+| 7 | Which patient and appointment information appears in each schedule view | 4.4 | AhmedMeselhy | Closed (R31) |
+| 8 | Schedule access permissions for reception staff and clinicians | 4.4 | AhmedMeselhy | Closed (R29, R30) |
 | 9 | How ClinicBook and MediDesk exchange and synchronize schedule information | 4.4 | AhmedMeselhy | Open |
-| 10 | Schedule display and filtering options | 4.4 | AhmedMeselhy | Open |
-| 11 | Which schedule roles may see whether an appointment is counseling or confidential | 4.4 | AhmedMeselhy | Open |
+| 10 | Schedule display and filtering options | 4.4 | AhmedMeselhy | Closed (R32) |
+| 11 | Which schedule roles may see whether an appointment is counseling or confidential | 4.4 | AhmedMeselhy | Closed (R33) |
