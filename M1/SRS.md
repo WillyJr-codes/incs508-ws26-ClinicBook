@@ -20,10 +20,10 @@
 | 0.2 | 2026-11-27 | Xart3mis | Drafted F2 (4.2), R13 to R23 and 1.1 to 1.5 |
 | 0.3 | 2026-11-29 | Mariamehab-gif | Drafted F3 (4.3) and R24 to R25 |
 | 0.4 | 2026-11-29 | AhmedMeselhy | Drafted F4 (4.4) and R26 to R28 |
-| 0.5 | 2026-11-30 | AhmedMeselhy | Closed F4 TBD items 5 to 8, 10 and 11 with R29 to R33 |
+| 0.5 | 2026-11-30 | AhmedMeselhy | Closed F4 items 5 to 8, 10 and 11 with R29 to R33 |
 | 0.6 | 2026-11-30 | yassinshahin | Drafted F5 (4.5) and R34 to R41 |
 | 0.7 | 2026-11-30 | Xart3mis | Drafted title block, 2.1 to 2.7, 3.1 to 3.4, 5.1 to 5.5, 6, Appendix B and R42 to R67 |
-| 0.8 | 2026-11-30 | Xart3mis | Moved the change cutoff into BR-1, reworded R14 and closed TBD 2 |
+| 0.8 | 2026-11-30 | Xart3mis | Moved the change cutoff into BR-1, reworded R14 |
 
 ## 1. Introduction
 ### 1.1 Purpose
@@ -201,19 +201,19 @@ Priority: High. Reminders help reduce missed appointments, which serves BG2.
 
 ### 4.4 F4: Reception and Clinician Schedule Management
 #### 4.4.1 Description and Priority
-Reception staff and clinicians use role-specific schedule views. Reception staff may view and search schedules. Clinicians may view their own schedules. The exact schedules, fields, permissions, and display or filtering options remain TBD in Appendix C. ClinicBook is expected to work with MediDesk, but the data exchange and synchronization process remains TBD.
+Reception staff and clinicians use role-specific schedule views. Reception staff see the appointments of all clinicians for a selected day (R29). Clinicians see only their own appointments (R30). Each view shows the fields in R31, and confidential details are hidden as set in R28 and R33. Staff choose the day shown (R32). The exchange with MediDesk is described in 3.3.
 
 Priority: High for schedule access and confidentiality.
 #### 4.4.2 Stimulus/Response Sequences
 1. A reception team member opens the schedule view. The system provides a schedule view for reception staff.
 2. A clinician opens the schedule view. The system provides the clinician's own schedule.
-3. A reception team member requests schedule information. The system applies the approved access and visibility rules when those rules are decided.
-4. A clinician requests schedule information. The system applies the approved access and visibility rules when those rules are decided.
-5. ClinicBook requests or receives schedule information from MediDesk. The exchange and synchronization behavior follows the TBD integration decision.
+3. A reception team member requests schedule information. The system applies R29, R31, R33 and BR-2.
+4. A clinician requests schedule information. The system applies R30 and R31.
+5. ClinicBook requests or receives schedule information from MediDesk. The exchange follows 3.3 (R45 to R47).
 #### 4.4.3 Requirements
 - **R26:** The system shall provide reception staff a schedule view. (High)
 - **R27:** The system shall let clinicians view their own schedules. (High)
-- **R28:** The system shall hide confidential appointment type details in schedule views from roles that do not have clinical access. (High)
+- **R28:** The system shall hide confidential appointment type details in schedule views from roles that do not have clinical access (BR-2). (High)
 - **R29:** The system shall show reception staff the appointments of all clinicians for a selected day. (High)
 - **R30:** The system shall show each clinician only the appointments booked with that clinician. (High)
 - **R31:** The system shall show the start and end time, clinician, patient name, appointment type and status of each appointment in a schedule view, except where R28 or R33 hides them. (High)
