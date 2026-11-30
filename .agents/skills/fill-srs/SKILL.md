@@ -17,7 +17,6 @@ Draft one team member's part of `M1/SRS.md` and their own `README.md` team row, 
 | `M1/SRS.md` | The SRS. Edit only the member's parts and the member's rows. |
 | `docs/case-clinicbook.md` | The case. Source for the Case trace column. |
 | `.agents/skills/humanizer/SKILL.md` | Rewrites every drafted passage (step 6). |
-| `AI-USE.md` | One log row per session (step 9). |
 | `M1/prototype/` | Read-only, may be absent. Source for the Prototype trace column. |
 
 ## Workflow
@@ -27,7 +26,7 @@ Do the steps in order. Steps 3 to 7 repeat for each part the member owns.
 ### 1. Sync and identify
 
 1. Run `git config core.hooksPath`. If it does not print `.githooks`, run `git config core.hooksPath .githooks` so the repo's safety hooks are on. Never bypass them; if a hook blocks a commit or push, fix what it reports.
-2. Run `git status --short`. If `M1/SRS.md`, `M1/OWNERS.md`, `README.md` or `AI-USE.md` has uncommitted changes, show them to the member and ask what to do before going on.
+2. Run `git status --short`. If `M1/SRS.md`, `M1/OWNERS.md` or `README.md` has uncommitted changes, show them to the member and ask what to do before going on.
 3. Run `git switch Itr1`, then `git pull --rebase origin Itr1`.
 4. Read `git config user.email`, `git config user.name`, and `gh api user -q .login` if `gh` is installed. Match them against the Members table in `M1/OWNERS.md`.
 5. Tell the member who you think they are and which parts they own, and ask them to confirm. If there is no match, ask for their GitHub username, full name and student ID, and add their Members row in step 2.
@@ -75,7 +74,7 @@ Show the member the humanized text for the part, plus every shared-area row you 
 
 After approval, sync again before you write (see "Syncing with the remote" below), because teammates may have pushed while the member read the draft. Then read `M1/SRS.md` again and check the pulled file:
 
-- If someone took the R-numbers, TBD numbers or Revision History version you planned to use, move the member's items to the next free numbers. Keep the approved text otherwise unchanged and report the changed IDs (old → new) in step 10.
+- If someone took the R-numbers, TBD numbers or Revision History version you planned to use, move the member's items to the next free numbers. Keep the approved text otherwise unchanged and report the changed IDs (old → new) in step 9.
 - If a teammate's new text now conflicts with the approved text (the same glossary term, a contradicting rule, an edit inside the member's part), stop before writing, show the member what changed and agree what to do.
 
 Commit and push (steps 9 and 10) right after writing. Do not leave written text uncommitted while you do something else.
@@ -87,41 +86,18 @@ Never edit, reword, move or reformat another member's part or rows, even when th
 1. If `gh` is installed and logged in, run `gh issue create --title "SRS <section>: <problem>" --body "<what conflicts, quoting both texts, and the suggested fix>" --assignee <owner>`, then give the member the issue link.
 2. Otherwise, give the member a short message they can send to the owner, with the same content.
 
-### 9. Log the AI use
+### 9. Commit and push
 
-Add one row to the Log table in `AI-USE.md`, using its existing columns:
-
-```
-| <next #> | <YYYY-MM-DD> | <tool and model, e.g. Claude (Anthropic), Sonnet 5.5> | <member's full name> | Draft SRS <parts> with the fill-srs skill after interviewing the member | <parts, R-IDs and shared rows written> | Member answered the interview and approved the final text of <parts>; <any edits the member made> |
-```
-
-If `AI-USE.md` is missing, create it with this content, then add the row:
-
-```
-# AI Usage Log
-
-AI agents were used to draft parts of M1/SRS.md through the fill-srs skill. Each use is logged below.
-
-## Log
-
-| # | Date | Tool | Team member | Purpose | Output produced | Verification and modifications |
-|---|---|---|---|---|---|---|
-```
-
-If the file says that no AI was used for `M1/SRS.md`, replace that sentence with: `AI agents were used to draft parts of M1/SRS.md through the fill-srs skill. Each use is logged below.`
-
-### 10. Commit and push
-
-1. Run `git diff`. Every changed line must be inside the member's own parts or rows, the AI-USE row, or the member's README row. If any other line changed, undo that change before committing. Never convert line endings or reformat a file.
+1. Run `git diff`. Every changed line must be inside the member's own parts or rows or the member's README row. If any other line changed, undo that change before committing. Never convert line endings or reformat a file.
 2. README: edit only the member's own Team row (`| Student ID | Full name | GitHub username |`). Fill the first empty row if they have none.
-3. Commit `M1/SRS.md`, `AI-USE.md` and `README.md` (if changed) with the message `SRS: <parts> (<username>)`.
+3. Commit `M1/SRS.md` and `README.md` (if changed) with the message `SRS: <parts> (<username>)`.
 4. Run `git log --oneline origin/Itr1..HEAD` and check that only this session's commits are listed. Sync (see "Syncing with the remote" below), then run `git push origin Itr1`. If the push is rejected, sync and push again.
 5. If the rebase conflicts and the conflict is only that someone took the same new R-number, renumber the member's own requirements to the next free numbers, update their Overview rows, and continue the rebase. For any other conflict, run `git rebase --abort` and tell the member what conflicted.
 6. Finish by telling the member what was written, the commit hash, any requirement IDs that changed since they approved the text (old → new), and any issues or messages from step 8.
 
 ## Syncing with the remote
 
-Teammates push to `Itr1` throughout the day, so a pull at the start of the session is not enough. Sync before every write to `M1/OWNERS.md`, `M1/SRS.md`, `README.md` or `AI-USE.md`, after any pause or resumed session, and before every push. The full rules are in `AGENTS.md` under "Always work on the latest remote".
+Teammates push to `Itr1` throughout the day, so a pull at the start of the session is not enough. Sync before every write to `M1/OWNERS.md`, `M1/SRS.md` or `README.md`, after any pause or resumed session, and before every push. The full rules are in `AGENTS.md` under "Always work on the latest remote".
 
 1. Run `git fetch origin`, then `git status -sb`. The first line must read `## Itr1...origin/Itr1`. If it shows another branch or a detached HEAD, run `git switch Itr1`.
 2. If it shows `[behind N]`, or before a push, run `git pull --rebase origin Itr1`.

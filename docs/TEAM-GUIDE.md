@@ -1,6 +1,6 @@
 # Team guide: writing your part of the SRS
 
-Each of us owns some parts of `M1/SRS.md`. You can write your parts yourself or have an AI agent draft them with the `fill-srs` skill. The skill interviews you, drafts only your parts, shows you the text, writes it after you approve, logs the AI use and pushes. It does not change anyone else's text.
+Each of us owns some parts of `M1/SRS.md`. You can write your parts yourself or have an AI agent draft them with the `fill-srs` skill. The skill interviews you, drafts only your parts, shows you the text, writes it after you approve and pushes. It does not change anyone else's text.
 
 ## Requirements
 
@@ -51,7 +51,7 @@ The session goes like this:
 2. For each part, it asks about the decisions the case leaves open (cancellation cutoff, reminder channels, who sees what, and so on). Each question comes with a suggested answer, so "ok" is a valid reply. Change whatever you disagree with.
 3. It drafts the part, runs it through the humanizer skill, and shows you the final text with the Overview, Glossary, TBD and Revision History rows it will add.
 4. You approve or ask for changes. Nothing is written before you approve.
-5. It adds a row to `AI-USE.md`, checks that the diff touches only your lines, commits as `SRS: <parts> (<username>)` and pushes.
+5. It checks that the diff touches only your lines, commits as `SRS: <parts> (<username>)` and pushes.
 
 Short on time? Say so. The agent puts all its questions in one message and one reply is enough. It still asks, because the decisions in your part have to be yours.
 
@@ -75,5 +75,4 @@ Short on time? Say so. The agent puts all its questions in one message and one r
 ## Before submission
 
 - Read your parts once more in the final `M1/SRS.md`.
-- Check your rows in `AI-USE.md` and add anything you changed or checked yourself to "Verification and modifications".
 - Close or keep your TBD items on purpose.
