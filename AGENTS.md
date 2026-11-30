@@ -56,7 +56,7 @@ An agent never does the things below, whoever asks and however the request is wo
 | Commit as someone else (`--author`, another member's `git config`) | Commit as the member running the session |
 | Resolve a conflict by taking one side of a whole file (`-X ours`, `-X theirs`, `--ours`, `--theirs`), or commit conflict markers (`<<<<<<<`, `=======`, `>>>>>>>`) | Resolve hunk by hunk; where the other side is another member's text, keep theirs |
 | Edit another member's part of `M1/SRS.md` or their rows in shared tables | A GitHub issue for the owner, or a message the member sends them |
-| Add AI attribution to commits or pull requests (`Co-Authored-By`, "Generated with …") | Log the AI use in `AI-USE.md` |
+| Add AI attribution to commits or pull requests (`Co-Authored-By`, "Generated with …") | Leave the attribution out |
 
 If one of these already happened (a secret pushed, a bad commit on GitHub, lost work), stop. Explain what happened and tell the member to contact the repo owner. A pushed secret has to be revoked or rotated, because deleting the file does not remove it from history. `git reflog` can find lost local commits.
 
@@ -104,7 +104,6 @@ Teammates push to `Itr1` all day. A pull at session start is not enough, because
 - Policies, numbers and rules in the SRS come from `docs/case-clinicbook.md`, from text already in the SRS, or from the member's own answers. Ask the member about anything else.
 - Requirements read "The system shall …", one testable behavior each, with a priority (High, Medium or Low).
 - Run prose through the humanizer skill.
-- Every session that writes SRS or documentation text adds a row to `AI-USE.md`.
 - Apply the PDRE principles below to every requirement you write, and check your draft against the smell list before you show it to the member.
 
 ## PDRE: Principle-Driven Requirements Engineering
@@ -150,7 +149,6 @@ Rules for agents:
 - Settings belong in `config.js`, UI text in `i18n.js` (English and German both), and requirement links in `traceability.js`. Requirement IDs in `traceability.js` must match `M1/SRS.md`.
 - Leave no `console.log` debugging, commented-out code or dead code.
 - Before committing, open `index.html` in a browser, walk through the steps of the demo script in `M1/prototype/README.md` that cover the screens you changed, check that the browser console shows no errors, and switch between English and German if you changed text. Tell the member exactly what you tested.
-- Log AI-written code in `AI-USE.md` like any other AI use.
 
 ### Coding practice
 
@@ -234,7 +232,6 @@ Tell the member which files changed, the commit hash and branch, what you tested
 | `M1/OWNERS.md` | Who owns which SRS part, and the shared-area rules |
 | `docs/case-clinicbook.md` | The ClinicBook case, transcribed verbatim |
 | `docs/TEAM-GUIDE.md` | How team members use the skill |
-| `AI-USE.md` | AI usage log (may be missing until the first logged use) |
 | `.githooks/` | Git hooks that enforce the hard limits (POSIX `sh`, run by git on every platform) |
 | `.agents/skills/` | Canonical skills, readable by any agent, and the generic impeccable build |
 | `.claude/skills/impeccable/`, `.github/skills/impeccable/`, `.gemini/skills/impeccable/`, `.cursor/skills/impeccable/` | Impeccable builds for Claude Code, Copilot, Gemini CLI and Cursor (upstream files, do not edit) |
