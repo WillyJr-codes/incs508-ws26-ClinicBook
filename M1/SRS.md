@@ -1,9 +1,3 @@
-<!--
-  Headings follow the Week 7 IEEE SRS template.
-  Each part has one owner, listed in M1/OWNERS.md. Edit only the parts you own.
-  Delete this comment before submission.
--->
-
 # Software Requirements Specification: ClinicBook
 
 **Version:** 0.8
