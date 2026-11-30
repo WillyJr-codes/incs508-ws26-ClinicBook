@@ -19,7 +19,7 @@ function showMe(r) {
 }
 
 const rows = requirements.map((r) =>
-  `| ${r.id} | ${r.feature} | ${cap(r.level)} | ${cell(r.where ?? 'none')} | ${cell(showMe(r))} | ${cell(r.title.en)}. ${cell(r.how.en)} |`,
+  `| ${r.id} | ${r.feature} | ${cap(r.level)} | ${cell(r.where)} | ${cell(showMe(r))} | ${cell(r.title.en)}. ${cell(r.how.en)} |`,
 );
 const table = ['| ID | Feature | Level | Where | Show me | Requirement and how to see it |', '|---|---|---|---|---|---|', ...rows].join('\n');
 

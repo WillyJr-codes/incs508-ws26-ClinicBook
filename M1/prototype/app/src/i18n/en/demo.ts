@@ -37,7 +37,7 @@ export const demo = {
     medideskActions: { booked: 'Booked', changed: 'Changed', canceled: 'Canceled', noShow: 'No-show', attended: 'Attended' },
     auditActions: { view: 'View', create: 'Create', change: 'Change', cancel: 'Cancel', attended: 'Attended', noShow: 'No-show' },
     unknownUser: 'Unknown user',
-    /** Full message text. `type` is null for a confidential appointment, so no type name appears (R11, R23, R25, R37). */
+    /** Full message text. `type` is null for a confidential appointment, so no type name appears (R10). */
     message: {
       booked: (when: string, clinician: string, type: string | null) =>
         `Your ${type ? `${type} ` : ''}appointment with ${clinician} on ${when} is booked.`,
@@ -57,11 +57,10 @@ export const demo = {
     back: 'Back',
     filter: 'Show',
     all: 'All',
-    levels: { implemented: 'Implemented', simulated: 'Simulated', stated: 'Stated' },
+    levels: { implemented: 'Implemented', simulated: 'Simulated' },
     levelNotes: {
       implemented: 'The behavior runs in the prototype.',
       simulated: 'Runs against a stand-in you can inspect: the sample login, the outbox, the MediDesk log or the audit log.',
-      stated: 'A browser prototype cannot show it. The entry says how the real system meets it.',
     },
     features: {
       F1: 'F1 View slots and book',
@@ -69,12 +68,9 @@ export const demo = {
       F3: 'F3 Reminders',
       F4: 'F4 Reception and clinician schedules',
       F5: 'F5 No-shows',
-      IF: 'Interfaces (SRS 3)',
-      NF: 'Quality and other requirements (SRS 5 and 6)',
     },
     count: (shown: number, total: number) => `${shown} of ${total} shown`,
     where: 'Where',
-    notBuilt: 'Not in the prototype',
     showMe: 'Show me',
     showMeFor: (id: string) => `Show me ${id}`,
     noMatch: 'No requirement has this level.',
@@ -99,27 +95,21 @@ export const demo = {
       steps: [
         { title: 'Log in first', body: 'Without a login every page shows the university login. Pick a sample person to go on.' },
         { title: 'Pick type, day and clinician', body: 'Choose a type card, open a day and narrow the list with the clinician filter.' },
-        { title: 'Rules on the timetable', body: 'Closed times, the end of the booking horizon and times too close to now are not offered. MediDesk blocks Dr. Kessler on Wednesday afternoon.' },
         { title: 'Another user is faster', body: 'Switch on "Another user takes this time" in the dark bar, then book a time. The booking is refused.' },
         { title: 'Book and confirm', body: 'Switch the toggle off and book a time. The card shows date, time and clinician. Open Logs for the confirmation and the MediDesk entry.' },
-        { title: 'Reception books for a caller', body: 'Find the patient, then book with the same slot rules.' },
       ],
     },
     F2: {
       name: 'F2 Change or cancel',
       steps: [
-        { title: 'Upcoming bookings', body: 'Lena sees only her own bookings, in date order.' },
-        { title: 'Inside the cutoff', body: 'The Tuesday booking has no cancel or change button. It shows the reception contact instead.' },
         { title: 'Cancel', body: 'Cancel the Friday booking. The time becomes free at once and a confirmation lands in the Outbox.' },
         { title: 'Change', body: 'Change a booking. The type stays fixed and only valid times are offered.' },
         { title: 'Change that fails', body: 'Switch on "Another user takes this time" and change a booking. It is refused and the original stays.' },
-        { title: 'Reception can always change', body: 'Jana opens any booking in the schedule and cancels or changes it, also inside the cutoff.' },
       ],
     },
     F3: {
       name: 'F3 Reminders',
       steps: [
-        { title: 'Choose the channel', body: 'Email is the default. Choose SMS without a number to see the inline error.' },
         { title: 'Send a reminder', body: 'Press +1 day three times, then open Logs. The reminder names date, time and clinician.' },
       ],
     },
@@ -129,16 +119,13 @@ export const demo = {
         { title: 'Reception schedule', body: 'One lane per clinician, with start, end, patient, type and status. The day picker also reaches back into the past.' },
         { title: 'Confidential lane', body: 'Counseling sits in a lane named Confidential, with no type and no clinician.' },
         { title: 'Clinician view', body: 'Dr. Kessler sees only her own appointments, with full detail.' },
-        { title: 'Audit and MediDesk', body: 'Open Logs. Every view and change is in the Audit log, and changes appear in the MediDesk log.' },
       ],
     },
     F5: {
       name: 'F5 No-shows',
       steps: [
         { title: 'Record attendance', body: 'Open a booking in the side card. No-show is available only after the waiting time. Move the clock to enable it.' },
-        { title: 'Correct a no-show', body: 'Mark a no-show of today as attended. A no-show sends a notice, which you can read in the Outbox.' },
         { title: 'Blocked patient', body: 'Nils has too many no-shows. The booking screen shows the end of the block and the reception route.' },
-        { title: 'No-show count', body: 'The count of the last 90 days sits at the top of the bookings list. Counseling no-shows are part of this count but do not lead to a block (R39).' },
       ],
     },
   },

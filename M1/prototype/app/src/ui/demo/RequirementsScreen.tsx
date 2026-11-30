@@ -6,7 +6,6 @@ import { useJump } from './useJump';
 const levelStyle: Record<Level, string> = {
   implemented: 'bg-acti text-actd',
   simulated: 'bg-c1 text-ink',
-  stated: 'bg-c2 text-ink',
 };
 
 /** Every SRS requirement with its coverage level and a jump to where the prototype shows it. Needs no signed-in user. */
@@ -66,7 +65,7 @@ export function RequirementsScreen() {
                     </p>
                     <p className="mt-1 text-sm">{r.how[lang]}</p>
                     <p className="mt-1 text-[13px] text-mut">
-                      {t.where}: {r.where ?? t.notBuilt}
+                      {t.where}: {r.where}
                     </p>
                   </div>
                   {route && (
