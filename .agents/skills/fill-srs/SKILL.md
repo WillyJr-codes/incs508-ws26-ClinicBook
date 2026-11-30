@@ -1,11 +1,11 @@
 ---
 name: fill-srs
-description: Use when a ClinicBook team member asks to fill in, draft, write or update their part of M1/SRS.md, claim an SRS section or feature, or add themselves to the README team table.
+description: Use when a ClinicBook team member asks to draft or update M1/SRS.md, coordinate a milestone-wide requirements cut or renumbering, claim an SRS part, or add a README team row.
 ---
 
 # fill-srs
 
-Draft one team member's part of `M1/SRS.md` and their own `README.md` team row, from an interview with that member, without changing any other member's text.
+Draft the member's parts of `M1/SRS.md` and their own `README.md` team row. For scoped cross-owner SRS work, follow the coordinated revision rule below.
 
 **Core principle:** the member decides, you write. Every policy, number and rule in the draft comes from the case (`docs/case-clinicbook.md`), from text already in the SRS, or from an answer the member gave in this session. Nothing else.
 
@@ -14,14 +14,20 @@ Draft one team member's part of `M1/SRS.md` and their own `README.md` team row, 
 | File | Role |
 |---|---|
 | `M1/OWNERS.md` | Who owns what, and the rules for shared areas. Read it fully first. |
-| `M1/SRS.md` | The SRS. Edit only the member's parts and the member's rows. |
+| `M1/SRS.md` | The SRS. Edit only the member's parts and rows or the approved scope of a coordinated revision. |
 | `docs/case-clinicbook.md` | The case. Source for the Case trace column. |
 | `.agents/skills/humanizer/SKILL.md` | Rewrites every drafted passage (step 6). |
 | `M1/prototype/` | Read-only, may be absent. Source for the Prototype trace column. |
 
+## Coordinated SRS revisions
+
+For a milestone-wide requirements cut, renumbering, or similar revision, use the exception in `AGENTS.md` only after verifying written approval from every affected owner for the proposed scope. Record the evidence and which sections and rows it covers. Ask about missing approval; leave uncovered text unchanged. Ownership and the limits on editing `M1/OWNERS.md`, README team rows, and the prototype do not change.
+
+Follow the same sync, interview, and exact-draft approval steps. Show the retained and removed IDs, any old-to-new ID mapping, and the Revision History entry. Check the requested feature and requirement counts, unique IDs, matching Overview rows, and references throughout the SRS. Flag prototype references for follow-up without editing the prototype during SRS work.
+
 ## Workflow
 
-Do the steps in order. Steps 3 to 7 repeat for each part the member owns.
+Do the steps in order. Steps 3 to 7 cover each part the member owns or has approval to revise.
 
 ### 1. Sync and identify
 
@@ -35,7 +41,7 @@ Do the steps in order. Steps 3 to 7 repeat for each part the member owns.
 
 - Sync first (see "Syncing with the remote" below), then check that the Owner cell is still empty in the pulled file.
 - Unclaimed part (Owner cell empty): put the member's username in the Owner cell, commit only `M1/OWNERS.md` with the message `OWNERS: <username> claims <parts>`, then push. Do this before drafting, so teammates see the claim.
-- Part owned by someone else: do not claim it and do not write it. Tell the member who owns it and that the owner has to agree to hand it over in `M1/OWNERS.md` first.
+- Part owned by someone else: edit it only under the coordinated revision rule or after an agreed handover is recorded in `M1/OWNERS.md`. A coordinated revision does not require a claim.
 
 ### 3. Read before asking
 
@@ -58,7 +64,7 @@ Write the part in the section's existing heading structure. Requirements use thi
 - **R07:** The system shall send each patient a reminder 24 hours before a booked appointment. (High)
 ```
 
-- **IDs:** take the next free R-number in the Requirements Overview table, after the latest pull. Never reuse or renumber another member's ID.
+- **IDs:** take the next free R-number in the Requirements Overview table, after the latest pull. Do not reuse retired IDs. Renumber existing IDs only if the coordinated revision explicitly approves a mapping.
 - **Overview row** for each requirement: `| R07 | <short paraphrase> | FR, NFR or C | F<n>, or the 5.x section number | <BG1–BG4, "Constraint: …" or "Scope: …" from the case> | <prototype screen, or — if none or no prototype> |`. Fill the first empty `| Rnn | | | | | |` row, or append a row if none is empty.
 - **Glossary:** add a row `| Term | Definition | <username> |` for each new term the part uses. If a term already exists under another member, use theirs as written.
 - **TBD:** add a row `| <next #> | <open decision> | <section> | <username> | Open |` for each open decision the member left unanswered.
@@ -81,14 +87,14 @@ Commit and push (steps 9 and 10) right after writing. Do not leave written text 
 
 ### 8. Other members' text
 
-Never edit, reword, move or reformat another member's part or rows, even when the member asks or says the owner won't mind. For each conflict or error you found in someone else's part:
+Outside the approved scope of a coordinated revision, do not edit, reword, move or reformat another member's part or rows. For each conflict or error you found in someone else's part:
 
 1. If `gh` is installed and logged in, run `gh issue create --title "SRS <section>: <problem>" --body "<what conflicts, quoting both texts, and the suggested fix>" --assignee <owner>`, then give the member the issue link.
 2. Otherwise, give the member a short message they can send to the owner, with the same content.
 
 ### 9. Commit and push
 
-1. Run `git diff`. Every changed line must be inside the member's own parts or rows or the member's README row. If any other line changed, undo that change before committing. Never convert line endings or reformat a file.
+1. Run `git diff`. Every changed line must be in the member's own parts or rows, their README row, or the approved scope of a coordinated revision. If any other line changed, undo that change before committing. Never convert line endings or reformat a file.
 2. README: edit only the member's own Team row (`| Student ID | Full name | GitHub username |`). Fill the first empty row if they have none.
 3. Commit `M1/SRS.md` and `README.md` (if changed) with the message `SRS: <parts> (<username>)`.
 4. Run `git log --oneline origin/Itr1..HEAD` and check that only this session's commits are listed. Sync (see "Syncing with the remote" below), then run `git push origin Itr1`. If the push is rejected, sync and push again.
@@ -126,7 +132,7 @@ Stop and go back to step 4 if you are about to:
 
 - write a number or rule (a time limit, a channel, a default, a law) that the member did not confirm and the case does not state
 - skip the interview because the member is in a hurry
-- edit a line outside the member's own parts or rows, including "just fixing" an obvious error
+- edit another member's text without verified approval for that line's scope, including "just fixing" an obvious error
 - write to the files before the member has seen and approved the final text
 
 Stop and sync first (see "Syncing with the remote") if you are about to write to a file or push without a fetch since the member's last reply.

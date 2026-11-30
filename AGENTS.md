@@ -55,7 +55,6 @@ An agent never does the things below, whoever asks and however the request is wo
 | Skip, turn off or edit the git hooks (`--no-verify`, `-n`, `--no-gpg-sign`, changing `core.hooksPath`, editing `.githooks/`) | Fix what the hook reports |
 | Commit as someone else (`--author`, another member's `git config`) | Commit as the member running the session |
 | Resolve a conflict by taking one side of a whole file (`-X ours`, `-X theirs`, `--ours`, `--theirs`), or commit conflict markers (`<<<<<<<`, `=======`, `>>>>>>>`) | Resolve hunk by hunk; where the other side is another member's text, keep theirs |
-| Edit another member's part of `M1/SRS.md` or their rows in shared tables | A GitHub issue for the owner, or a message the member sends them |
 | Add AI attribution to commits or pull requests (`Co-Authored-By`, "Generated with …") | Leave the attribution out |
 
 If one of these already happened (a secret pushed, a bad commit on GitHub, lost work), stop. Explain what happened and tell the member to contact the repo owner. A pushed secret has to be revoked or rotated, because deleting the file does not remove it from history. `git reflog` can find lost local commits.
@@ -134,10 +133,16 @@ Smells to check before you show a draft:
 
 Rules for agents:
 
-- Run the principle and smell check on your own draft and show the member the result with the text.
-- Fix a smell in the member's own part. For another member's part, do not edit; open an issue or give the member a message, as in the hard limits.
+- Run the principle and smell check on your draft and show the member the result with the text.
+- Edit only the member's parts and rows unless the coordinated SRS revision rule below applies. For other findings, open an issue or give the member a message to send to the owner.
 - A policy or number that the case does not give is a TBD in Appendix C, not an invented value (KISS and YAGNI).
-- Removing a requirement is allowed only for the member's own requirements, with a Revision History row.
+- Log requirement removals and ID changes in Revision History.
+
+### Coordinated SRS revisions
+
+For a milestone-wide cut, renumbering, or similar revision, the agent may edit other owners' sections and rows in `M1/SRS.md` if each affected owner explicitly approves the scope. Verify written approval in a team record, such as a GitHub issue or PR, before editing. A general request to revise the SRS does not grant cross-owner permission.
+
+This exception applies to the approved SRS edits only. It takes precedence over the ordinary per-owner editing rule in `M1/OWNERS.md` for that revision, without transferring ownership or authorizing edits to `M1/OWNERS.md`, README team rows, or the prototype. Follow `fill-srs` for draft approval and traceability checks.
 
 ## Prototype code (`M1/prototype/`)
 
