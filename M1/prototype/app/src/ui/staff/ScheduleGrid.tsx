@@ -102,18 +102,21 @@ export function ScheduleGrid(props: {
                 width: `${100 / columns}%`,
                 right: 'auto',
               };
+              const times = `${fmt.time(row.start)}-${fmt.time(row.end)}`;
+              // A narrow lane cuts the text short, so the tooltip holds all of it (R31).
+              const title = `${times} ${row.patientName}, ${kind}, ${text.common.status[row.status]}`;
               const body = (
                 <>
-                  <span><b>{fmt.time(row.start)}-{fmt.time(row.end)} {row.patientName}</b></span>
+                  <span><b>{times} {row.patientName}</b></span>
                   <span><i>{kind}</i><em>{text.common.status[row.status]}</em></span>
                 </>
               );
               return props.onSelect ? (
-                <button key={row.appointmentId} type="button" className={className} style={style} aria-pressed={selected} onClick={() => props.onSelect!(row.appointmentId)}>
+                <button key={row.appointmentId} type="button" title={title} className={className} style={style} aria-pressed={selected} onClick={() => props.onSelect!(row.appointmentId)}>
                   {body}
                 </button>
               ) : (
-                <div key={row.appointmentId} className={className} style={style}>{body}</div>
+                <div key={row.appointmentId} title={title} className={className} style={style}>{body}</div>
               );
             })}
           </div>

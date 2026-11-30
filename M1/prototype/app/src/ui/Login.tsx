@@ -18,7 +18,7 @@ export function Login() {
   };
 
   return (
-    <main className="mx-auto my-[18px] max-w-5xl max-[900px]:mx-2">
+    <main tabIndex={-1} className="outline-none mx-auto my-[18px] max-w-5xl max-[900px]:mx-2">
       <div className="mb-6 flex flex-wrap items-center gap-3">
         <div className="brand p-0"><Icon name="mark" />{text.common.brand}</div>
         <div className="lang ml-auto w-56" role="group" aria-label={text.common.language}>

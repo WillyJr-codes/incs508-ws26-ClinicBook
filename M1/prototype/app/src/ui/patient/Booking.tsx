@@ -147,7 +147,7 @@ export function Booking(props: BookingProps) {
             {typeIds
               .filter((id) => props.allowConfidential !== false || !config.types[id].confidential)
               .map((id) => (
-                <button key={id} className="t min-w-0 [overflow-wrap:anywhere] hyphens-auto" aria-pressed={id === type} disabled={!!visit && id !== type} onClick={() => chooseType(id)}>
+                <button key={id} className="t min-w-0 break-words" aria-pressed={id === type} disabled={!!visit && id !== type} onClick={() => chooseType(id)}>
                   <Icon name={typeIcon[id]} />
                   <b>{text.common.types[id].name}</b>
                   <i>{t.typeLength(text.common.minutes(config.types[id].minutes), text.common.types[id].by)}</i>
@@ -176,11 +176,11 @@ export function Booking(props: BookingProps) {
   );
 
   const before = feedback?.undo;
-  const notice = feedback ? (
-    <Notice kind={feedback.kind} action={before ? { label: t.undo, onClick: () => undo(before) } : undefined}>
-      {feedback.text}
+  const notice = (
+    <Notice kind={feedback?.kind ?? 'ok'} action={before ? { label: t.undo, onClick: () => undo(before) } : undefined}>
+      {feedback?.text}
     </Notice>
-  ) : null;
+  );
 
   const done = props.doneAction ?? { label: t.viewAppointments, route: 'appointments' };
   const panel = (

@@ -24,6 +24,7 @@ export const demo = {
   logs: {
     title: 'What the system sent',
     list: 'Logs',
+    note: 'Demo view of everything the system records. No role in ClinicBook sees this list.',
     outbox: 'Outbox',
     medidesk: 'MediDesk log',
     audit: 'Audit log',

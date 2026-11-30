@@ -32,6 +32,7 @@ export function LogDrawer(props: { open: boolean; onOpenChange: (open: boolean) 
               <Icon name="close" />
             </Dialog.Close>
           </div>
+          <p className={`${meta} px-5 pt-3`}>{t.note}</p>
           <Tabs.Root defaultValue="outbox" className="flex min-h-0 flex-1 flex-col">
             <Tabs.List aria-label={t.list} className="mx-5 mt-3 grid grid-cols-3 gap-1 rounded-xl bg-rail p-1">
               <Tabs.Tab value="outbox" className={tabClass}>{t.outbox}</Tabs.Tab>

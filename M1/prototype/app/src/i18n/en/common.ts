@@ -2,6 +2,7 @@
 export const common = {
   brand: 'ClinicBook',
   mainNav: 'Main',
+  skip: 'Skip to content',
   language: 'Language',
   german: 'Deutsch',
   english: 'English',

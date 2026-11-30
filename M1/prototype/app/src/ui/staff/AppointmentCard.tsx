@@ -116,7 +116,7 @@ export function AppointmentCard(props: { row: ScheduleRow | null }) {
       {card}
       <div role="status">
         {notice ? (
-          <div className={`done ${notice.ok ? '' : 'bg-[#F3E3E7] text-em'}`}>
+          <div className={`done ${notice.ok ? '' : 'bg-ems text-em'}`}>
             <Icon name={notice.ok ? 'check' : 'warning'} />
             <span>{notice.message}</span>
           </div>

@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { useApp } from '../sim/store';
 import { Icon, type IconName } from './icons';
 
@@ -16,16 +16,8 @@ function initials(name: string) {
  */
 export function Shell(props: { nav: NavItem[]; children: ReactNode; panel?: ReactNode; panelLabel?: string; current?: string }) {
   const { user, world, text, lang, setLang, route, go, logout } = useApp();
-  const mainRef = useRef<HTMLElement>(null);
   const first = route.split('/')[0];
   const active = props.current ?? first;
-
-  // A new page starts at its content, so keyboard and screen reader users do not have to tab through the rail again.
-  const shown = useRef(first);
-  useEffect(() => {
-    if (shown.current !== first) mainRef.current?.focus({ preventScroll: true });
-    shown.current = first;
-  }, [first]);
 
   if (!user) return null;
   const clinician = world.clinicians.find((c) => c.id === user.clinicianId);
@@ -57,7 +49,7 @@ export function Shell(props: { nav: NavItem[]; children: ReactNode; panel?: Reac
           </button>
         </div>
       </aside>
-      <main ref={mainRef} tabIndex={-1} className={`outline-none ${props.panel ? '' : 'mr-[18px]'}`}>{props.children}</main>
+      <main tabIndex={-1} className={`outline-none ${props.panel ? '' : 'min-[901px]:mr-[18px]'}`}>{props.children}</main>
       {props.panel ? <section className="panel" aria-label={props.panelLabel}>{props.panel}</section> : null}
     </div>
   );

@@ -55,6 +55,7 @@ export function Tour() {
     <section
       ref={card}
       tabIndex={-1}
+      onKeyDown={(e) => { if (e.key === 'Escape') close(); }}
       aria-label={t.region}
       className={`fixed inset-x-2 top-[52px] z-[8] rounded-2xl bg-white p-4 text-ink shadow-s3 outline-none ring-1 ring-edge sm:inset-x-auto sm:bottom-4 sm:top-auto sm:w-80 ${side === 'left' ? 'sm:left-4' : 'sm:right-4'}`}
     >

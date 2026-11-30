@@ -3,6 +3,7 @@ import type { Text } from '../en';
 export const common: Text['common'] = {
   brand: 'ClinicBook',
   mainNav: 'Hauptnavigation',
+  skip: 'Zum Inhalt springen',
   language: 'Sprache',
   german: 'Deutsch',
   english: 'English',
@@ -14,7 +15,8 @@ export const common: Text['common'] = {
     general: { name: 'Allgemeine Sprechstunde', by: 'Ärztin oder Arzt' },
     extended: { name: 'Erweiterte Sprechstunde', by: 'Ärztin oder Arzt' },
     nurse: { name: 'Pflegetermin', by: 'Pflegekraft' },
-    counseling: { name: 'Beratungsgespräch', by: 'Psychologin' },
+    // Soft hyphen: the word is wider than a type card.
+    counseling: { name: 'Beratungs\u00ADgespräch', by: 'Psychologin' },
   },
   minutes: (n) => `${n} Min.`,
   status: { booked: 'Gebucht', canceled: 'Abgesagt', attended: 'Wahrgenommen', noShow: 'Nicht erschienen' },

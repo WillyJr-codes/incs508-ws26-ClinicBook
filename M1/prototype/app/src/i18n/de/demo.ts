@@ -26,6 +26,7 @@ export const demo: Text['demo'] = {
   logs: {
     title: 'Was das System gesendet hat',
     list: 'Protokolle',
+    note: 'Demo-Ansicht aller Aufzeichnungen des Systems. Keine Rolle in ClinicBook sieht diese Liste.',
     outbox: 'Postausgang',
     medidesk: 'MediDesk-Protokoll',
     audit: 'Änderungsprotokoll',

@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
 import { config } from '../../config';
 import { setChannel, type Channel } from '../../domain';
 import { useApp } from '../../sim/store';
@@ -14,13 +14,18 @@ export function Reminders() {
   const [mobile, setMobile] = useState(saved?.mobile ?? '');
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<string | null>(null);
+  const mobileRef = useRef<HTMLInputElement>(null);
   if (!user) return null;
 
   const save = (e: FormEvent) => {
     e.preventDefault();
     const result = run((w) => setChannel(w, user.id, channel, mobile.trim() || undefined));
     setDone(null);
-    if (!result.ok) return setError(text.common.reasons[result.reason]);
+    if (!result.ok) {
+      setError(text.common.reasons[result.reason]);
+      mobileRef.current?.focus();
+      return;
+    }
     setError(null);
     setDone(t.saved(text.patient.channel[channel]));
   };
@@ -47,6 +52,7 @@ export function Reminders() {
             <label htmlFor="mobile" className="font-semibold">{t.mobile}</label>
             <input
               id="mobile"
+                ref={mobileRef}
               type="tel"
               autoComplete="tel"
               value={mobile}
@@ -59,7 +65,7 @@ export function Reminders() {
           </div>
         ) : null}
         <button className="go mt-0 w-auto self-start px-8" type="submit">{t.save}</button>
-        {done ? <Notice kind="ok">{done}</Notice> : null}
+        <Notice kind="ok">{done}</Notice>
       </form>
     </PatientShell>
   );

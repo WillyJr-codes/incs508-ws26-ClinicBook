@@ -19,7 +19,7 @@ export function RequirementsScreen() {
   const back = () => (window.history.length > 1 ? window.history.back() : go(user ? '' : 'login'));
 
   return (
-    <main className="mx-auto my-4 max-w-4xl px-4 py-5 sm:px-7 sm:py-7">
+    <main tabIndex={-1} className="outline-none mx-auto my-4 max-w-4xl px-4 py-5 sm:px-7 sm:py-7">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1>{t.title}</h1>

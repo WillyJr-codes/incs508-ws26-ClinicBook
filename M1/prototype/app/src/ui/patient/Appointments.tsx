@@ -42,7 +42,7 @@ export function Appointments() {
           {t.noShows(noShowCount(world, user.id), config.noShowWindowDays)}
         </p>
         {until !== null ? <div className="mb-4"><Notice kind="error">{t.blocked(fmt.longDay(until))}</Notice></div> : null}
-        {feedback ? <div className="mb-4"><Notice kind={feedback.kind}>{feedback.text}</Notice></div> : null}
+        <div className={feedback ? 'mb-4' : ''}><Notice kind={feedback?.kind ?? 'ok'}>{feedback?.text}</Notice></div>
         {list.length === 0 ? (
           <div className="flex flex-col items-start gap-3 rounded-2xl bg-soft p-6 shadow-[inset_0_0_0_1px_var(--line)]">
             <p>{t.empty}</p>
