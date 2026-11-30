@@ -16,7 +16,7 @@
 |---|---|---|---|
 | 0.1 | 2026-11-26 | WillyJr-codes | Drafted F1 (4.1) and R01 to R12 |
 | 0.2 | 2026-11-27 | Xart3mis | Drafted F2 (4.2), R13 to R23 and 1.1 to 1.5 |
-| 0.3 | 2026-11-29 | Mariam | Drafted F3 (4.3) and R24 to R25 |
+| 0.3 | 2026-11-29 | Mariamehab-gif | Drafted F3 (4.3) and R24 to R25 |
 | 0.4 | 2026-11-29 | AhmedMeselhy | Drafted F4 (4.4) and R26 to R28 |
 | 0.5 | 2026-11-30 | AhmedMeselhy | Closed F4 TBD items 5 to 8, 10 and 11 with R29 to R33 |
 | 0.6 | 2026-11-30 | yassinshahin | Drafted F5 (4.5) and R34 to R41 |
