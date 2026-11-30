@@ -21,7 +21,7 @@ Draft the member's parts of `M1/SRS.md` and their own `README.md` team row. For 
 
 ## Coordinated SRS revisions
 
-For a milestone-wide requirements cut, renumbering, or similar revision, use the exception in `AGENTS.md` only after verifying written approval from every affected owner for the proposed scope. Record the evidence and which sections and rows it covers. Ask about missing approval; leave uncovered text unchanged. Ownership and the limits on editing `M1/OWNERS.md`, README team rows, and the prototype do not change.
+For a milestone-wide requirements cut, renumbering, or similar revision, you may edit other owners' sections and rows once the member confirms that every affected owner approved the scope. Name the approvers and the sections and rows they approved in the Revision History row. Ask about missing approval; leave uncovered text unchanged. Ownership and the limits on editing `M1/OWNERS.md`, README team rows, and the prototype do not change.
 
 Follow the same sync, interview, and exact-draft approval steps. Show the retained and removed IDs, any old-to-new ID mapping, and the Revision History entry. Check the requested feature and requirement counts, unique IDs, matching Overview rows, and references throughout the SRS. Flag prototype references for follow-up without editing the prototype during SRS work.
 
@@ -132,7 +132,7 @@ Stop and go back to step 4 if you are about to:
 
 - write a number or rule (a time limit, a channel, a default, a law) that the member did not confirm and the case does not state
 - skip the interview because the member is in a hurry
-- edit another member's text without verified approval for that line's scope, including "just fixing" an obvious error
+- edit another member's text outside the scope its owner approved for a coordinated revision, including "just fixing" an obvious error
 - write to the files before the member has seen and approved the final text
 
 Stop and sync first (see "Syncing with the remote") if you are about to write to a file or push without a fetch since the member's last reply.
