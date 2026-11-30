@@ -6,7 +6,7 @@
 
 # Software Requirements Specification: ClinicBook
 
-**Version:** 0.7
+**Version:** 0.8
 
 **Date:** 2026-11-30
 
@@ -23,6 +23,7 @@
 | 0.5 | 2026-11-30 | AhmedMeselhy | Closed F4 TBD items 5 to 8, 10 and 11 with R29 to R33 |
 | 0.6 | 2026-11-30 | yassinshahin | Drafted F5 (4.5) and R34 to R41 |
 | 0.7 | 2026-11-30 | Xart3mis | Drafted title block, 2.1 to 2.7, 3.1 to 3.4, 5.1 to 5.5, 6, Appendix B and R42 to R67 |
+| 0.8 | 2026-11-30 | Xart3mis | Moved the change cutoff into BR-1, reworded R14 and closed TBD 2 |
 
 ## 1. Introduction
 ### 1.1 Purpose
@@ -160,7 +161,7 @@ Priority: High. Patients who book online no longer need the phone line, which se
 
 ### 4.2 F2: Change or Cancel an Appointment
 #### 4.2.1 Description and Priority
-Patients can cancel a booking, or move it to another free slot, without calling the UHC. A freed slot is available to other patients at once. A change keeps the appointment type and follows the slot rules of F1 (R06 to R08). The number of changes per booking is not limited. Online changes and cancellations end at the change cutoff (R14). After that, the patient phones reception, and reception staff can still cancel or change any booking.
+Patients can cancel a booking, or move it to another free slot, without calling the UHC. A freed slot is available to other patients at once. A change keeps the appointment type and follows the slot rules of F1 (R06 to R08). The number of changes per booking is not limited. Online changes and cancellations end at the change cutoff (BR-1). After that, the patient phones reception, and reception staff can still cancel or change any booking.
 
 Priority: High. Canceling early frees slots for other patients, which serves BG2, and removes a reason to phone the UHC (BG1).
 
@@ -174,7 +175,7 @@ Priority: High. Canceling early frees slots for other patients, which serves BG2
 
 #### 4.2.3 Requirements
 - **R13:** The system shall show a logged-in patient a list of their upcoming bookings. (High)
-- **R14:** The system shall let a patient cancel their own booking online until 24 hours before the slot starts (the change cutoff). (High)
+- **R14:** The system shall let a patient cancel their own booking online until the change cutoff (BR-1). (High)
 - **R15:** The system shall let a patient change their own booking online until the change cutoff. (High)
 - **R16:** The system shall let a patient change a booking only to a free slot of the same appointment type that meets the slot rules R06 to R08. (High)
 - **R17:** The system shall keep the original booking when the new slot of a change cannot be booked. (High)
@@ -301,7 +302,7 @@ ClinicBook processes personal and health data of identifiable people at a univer
 | R11 | Confirmation message hides confidential type | FR | F1 | BG4 | Reminder outbox |
 | R12 | Reception books for phone and walk-in patients | FR | F1 | BG1 | Reception > Book for patient |
 | R13 | List of upcoming bookings | FR | F2 | Scope: Booking, changing, and canceling appointments | — |
-| R14 | Patient cancels until 24 h before slot | FR | F2 | BG2 | — |
+| R14 | Patient cancels until the change cutoff | FR | F2 | BG2 | — |
 | R15 | Patient changes until the change cutoff | FR | F2 | BG2 | — |
 | R16 | Change only to same type under slot rules | FR | F2 | Scope: Booking, changing, and canceling appointments | — |
 | R17 | Keep original booking if change fails | FR | F2 | BG3 | — |
@@ -365,7 +366,7 @@ ClinicBook processes personal and health data of identifiable people at a univer
 | Confidential appointment type | An appointment type whose name ClinicBook keeps out of messages and hides from roles without clinical access. Counseling session is the only one. | WillyJr-codes |
 | Booking horizon | How far ahead a patient can book: 14 days. | WillyJr-codes |
 | Lead time | The minimum time between now and the start of a bookable slot: 60 minutes. | WillyJr-codes |
-| Change cutoff | The latest time a patient can cancel or change a booking online, set in R14. | Xart3mis |
+| Change cutoff | The latest time a patient can cancel or change a booking online, set in BR-1. | Xart3mis |
 | Change (of a booking) | Moving a booking to another free slot of the same appointment type. The old slot becomes free. | Xart3mis |
 | Reminder channel | The patient's selected method for receiving ClinicBook reminders and confirmations. | Mariam |
 | Schedule view | A role-specific display of appointment schedules. | AhmedMeselhy |
@@ -442,7 +443,7 @@ stateDiagram-v2
 | # | Open item | Section | Added by | Status |
 |---|---|---|---|---|
 | 1 | Reception contact details shown to patients after the change cutoff (phone number, phone hours) | 4.2 | Xart3mis | Open |
-| 2 | Move the 24-hour change cutoff into a business rule once 5.5 has an owner | 4.2 | Xart3mis | Open |
+| 2 | Move the 24-hour change cutoff into a business rule once 5.5 has an owner | 4.2 | Xart3mis | Closed (BR-1) |
 | 3 | Supported languages for appointment reminders | 4.3 | Mariam | Open |
 | 4 | Exact reception contact details included in reminders | 4.3 | Mariam | Open |
 | 5 | Which clinicians' schedules reception staff can see | 4.4 | AhmedMeselhy | Closed (R29) |
