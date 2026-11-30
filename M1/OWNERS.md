@@ -1,6 +1,6 @@
 # M1 ownership
 
-Who owns which part of `M1/SRS.md`. Only the owner edits a part, except in a coordinated revision that every affected owner approved (see the fill-srs skill). Claim a free part by putting your GitHub username in its Owner cell, in its own commit, before you write the part. Claimed parts are not reassigned without the current owner's agreement.
+Who owns which part of `M1/SRS.md`. The owner drafts a part, and any member may edit any part. Claim a free part by putting your GitHub username in its Owner cell, in its own commit, before you write the part. Claimed parts are not reassigned without the current owner's agreement.
 
 ## Members
 
@@ -58,12 +58,12 @@ The owner of a section in chapter 5 also owns every requirement whose **Feature*
 
 ## Shared areas
 
-Nobody owns these as a whole. Each member adds and edits only their own rows or entries, except in an approved coordinated revision.
+Nobody owns these as a whole. Each member adds their own rows or entries, and any member may edit any row or entry.
 
 | Area | Rule |
 |---|---|
-| Revision History | Add your own row per change; never edit another row |
-| Requirements Overview | Edit only rows whose Feature you own; new IDs take the next free number |
-| Appendix A: Glossary | Add your own terms tagged with your username; never reword another member's term |
-| Appendix C: To Be Determined List | Add your own items tagged with your username; close only your own items |
+| Revision History | Add your own row per change |
+| Requirements Overview | New IDs take the next free number |
+| Appendix A: Glossary | Add your own terms tagged with your username |
+| Appendix C: To Be Determined List | Add your own items tagged with your username |
 | `README.md` Team table | Edit only your own row |
