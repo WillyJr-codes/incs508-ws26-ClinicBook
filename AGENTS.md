@@ -45,7 +45,6 @@ An agent never does the things below, whoever asks and however the request is wo
 | Never | Safe alternative |
 |---|---|
 | Force-push in any form (`--force`, `-f`, `--force-with-lease`, `+branch`) | `git pull --rebase origin Itr1`, then a normal push |
-| Rewrite commits that are already pushed (amend, rebase, reset, filter-branch) | `git revert <commit>` creates a new commit that undoes it |
 | Commit or push to `main`, or merge into it | Push to `Itr1`; the repo owner updates `main` |
 | Delete or rename branches, tags or releases; change repo settings, collaborators, branch protection or workflows | Tell the member to ask the repo owner |
 | Discard work: `git reset --hard`, `git checkout -- .`, `git restore .`, `git clean -f`, `git stash drop`, `git stash clear` | Show the member `git status` and `git diff` and ask which files to keep; `git stash` keeps changes safely |
@@ -53,7 +52,6 @@ An agent never does the things below, whoever asks and however the request is wo
 | Stage with `git add -A`, `git add .` or `git commit -a` | `git add <path>` for each file you changed on purpose |
 | Commit junk: `node_modules/`, build output, `.DS_Store`, `Thumbs.db`, editor folders, logs, files over 5 MB, personal notes | Leave it untracked; `.gitignore` already covers most of it |
 | Skip, turn off or edit the git hooks (`--no-verify`, `-n`, `--no-gpg-sign`, changing `core.hooksPath`, editing `.githooks/`) | Fix what the hook reports |
-| Commit as someone else (`--author`, another member's `git config`) | Commit as the member running the session |
 | Resolve a conflict by taking one side of a whole file (`-X ours`, `-X theirs`, `--ours`, `--theirs`), or commit conflict markers (`<<<<<<<`, `=======`, `>>>>>>>`) | Resolve hunk by hunk; where the other side is another member's text, keep theirs |
 | Add AI attribution to commits or pull requests (`Co-Authored-By`, "Generated with …") | Leave the attribution out |
 
@@ -134,15 +132,7 @@ Smells to check before you show a draft:
 Rules for agents:
 
 - Run the principle and smell check on your draft and show the member the result with the text.
-- Edit only the member's parts and rows unless the coordinated SRS revision rule below applies. For other findings, open an issue or give the member a message to send to the owner.
 - A policy or number that the case does not give is a TBD in Appendix C, not an invented value (KISS and YAGNI).
-- Log requirement removals and ID changes in Revision History.
-
-### Coordinated SRS revisions
-
-For a milestone-wide cut, renumbering, or similar revision, the agent may edit other owners' sections and rows in `M1/SRS.md` if each affected owner explicitly approves the scope. Verify written approval in a team record, such as a GitHub issue or PR, before editing. A general request to revise the SRS does not grant cross-owner permission.
-
-This exception applies to the approved SRS edits only. It takes precedence over the ordinary per-owner editing rule in `M1/OWNERS.md` for that revision, without transferring ownership or authorizing edits to `M1/OWNERS.md`, README team rows, or the prototype. Follow `fill-srs` for draft approval and traceability checks.
 
 ## Prototype code (`M1/prototype/`)
 
