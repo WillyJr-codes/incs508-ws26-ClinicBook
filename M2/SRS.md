@@ -19,6 +19,7 @@
 | 0.7 | 2026-11-30 | Xart3mis | Drafted title block, 2.1 to 2.7, 3.1 to 3.4, 5.1 to 5.5, 6, Appendix B and R42 to R67 |
 | 0.8 | 2026-11-30 | Xart3mis | Moved the change cutoff into BR-1, reworded R14 |
 | 0.9 | 2026-12-01 | Xart3mis | Cut the SRS to 15 prototype requirements, renumbered R01 to R15 (old to new: R01, R02, R04>R03, R09>R04, new R05, R14>R06, R15>R07, R17>R08, R24>R09, R25>R10, R29>R11, R30>R12, R33>R13, R34>R14, R38>R15). Rules stay in BR-1 to BR-7. Other requirements and open items moved to docs/production-constraints.md. Edits to other members' parts were agreed with their owners (F1, F3, F4, F5) |
+| 0.10 | 2026-12-09 | WillyJr-codes | Added F6 (4.6) and R16 to R20. Moved reception booking out of F1 (4.1.1, 4.1.2 step 5) and the reception cancel and change sentence out of F2 (4.2.1, Xart3mis's text) into F6 |
 
 ## 1. Introduction
 ### 1.1 Purpose
@@ -115,7 +116,7 @@ ClinicBook sends confirmations, reminders and notices to patients by email or SM
 
 ### 4.1 F1: View Available Slots and Book an Appointment
 #### 4.1.1 Description and Priority
-Students and university employees log in with their university account, look up free appointment slots and book one without calling the UHC. Reception staff book for patients who phone or walk in, under the same slot rules. ClinicBook offers four appointment types: general consultation (15 minutes, physician), extended consultation (30 minutes, physician), nurse visit for vaccinations or blood pressure checks (15 minutes, nurse) and counseling session (50 minutes, psychologist). Counseling is the confidential appointment type (BR-2). Slots follow the opening hours, booking horizon and lead time in BR-3 to BR-5. A patient may hold any number of active bookings.
+Students and university employees log in with their university account, look up free appointment slots and book one without calling the UHC. Reception staff book for patients who phone or walk in (F6). ClinicBook offers four appointment types: general consultation (15 minutes, physician), extended consultation (30 minutes, physician), nurse visit for vaccinations or blood pressure checks (15 minutes, nurse) and counseling session (50 minutes, psychologist). Counseling is the confidential appointment type (BR-2). Slots follow the opening hours, booking horizon and lead time in BR-3 to BR-5. A patient may hold any number of active bookings.
 
 Priority: High. Patients who book online no longer need the phone line, which serves BG3 directly and reduces the reception team's phone time (BG1).
 
@@ -124,7 +125,6 @@ Priority: High. Patients who book online no longer need the phone line, which se
 2. The patient picks an appointment type and a date. The system shows the matching free slots, grouped by clinician.
 3. The patient selects a slot. The system reserves it, shows the date, time and clinician on screen, and sends a confirmation message on the patient's chosen reminder channel.
 4. The patient selects a slot that another user booked a moment earlier. The system rejects the booking and asks the patient to pick another slot.
-5. A receptionist selects a patient who phoned or walked in, then picks a slot. The system reserves it for that patient under the same rules as an online booking.
 
 #### 4.1.3 Requirements
 R01 (C, F1): The system shall let only students and university employees who are logged in with their university account book appointments online. (High)
@@ -139,7 +139,7 @@ R05 (FR, F1): The system shall reserve a free slot for the patient who selects i
 
 ### 4.2 F2: Change or Cancel an Appointment
 #### 4.2.1 Description and Priority
-Patients can cancel a booking, or move it to another free slot, without calling the UHC. A freed slot is available to other patients at once. A change keeps the appointment type and follows the slot rules BR-3 to BR-5. The number of changes per booking is not limited. Online changes and cancellations end at the change cutoff (BR-1). After that, the patient phones reception, and reception staff can still cancel or change any booking.
+Patients can cancel a booking, or move it to another free slot, without calling the UHC. A freed slot is available to other patients at once. A change keeps the appointment type and follows the slot rules BR-3 to BR-5. The number of changes per booking is not limited. Online changes and cancellations end at the change cutoff (BR-1). After that, the patient phones reception, which can still cancel or change the booking (F6).
 
 Priority: High. Canceling early frees slots for other patients, which serves BG2, and removes a reason to phone the UHC (BG1).
 
@@ -206,6 +206,30 @@ R14 (FR, F5): The system shall let only reception staff record a booked appointm
 
 R15 (FR, F5): The system shall block a patient from booking online once the patient reaches the no-show limit (BR-6). (High)
 
+### 4.6 F6: Reception Booking for Phone and Walk-in Patients
+#### 4.6.1 Description and Priority
+Patients who phone the UHC or come to the front desk book through reception. A receptionist finds the patient by name or university user ID and books, changes or cancels appointments for them. Reception bookings follow the same slot rules as online bookings (BR-3 to BR-5), and reception staff can book every appointment type, counseling included. The change cutoff (BR-1) applies only to patients, so reception staff can cancel or change any booking at any time. A change keeps the appointment type. After each action the patient gets a confirmation on their chosen channel (3.4), and the confirmation leaves out the type of a confidential appointment (BR-2).
+
+Priority: High. Phone and walk-in booking stay open next to online booking, and reception books those patients into the same slots that patients book online. A booking made in ClinicBook takes less of the receptionist's call time, which serves BG1.
+
+#### 4.6.2 Stimulus/Response Sequences
+1. A receptionist searches for a patient by name or university user ID. The system lists the matching students and employees.
+2. The receptionist selects a patient, an appointment type, a date and a free slot. The system books the slot for that patient under BR-3 to BR-5 and sends the patient a confirmation.
+3. The receptionist cancels a booking, before or after the change cutoff. The system cancels it, frees the slot and sends the patient a confirmation.
+4. The receptionist changes a booking to a free slot of the same appointment type. The system books the new slot, frees the old one and sends the patient a confirmation.
+5. The receptionist picks a slot that another user booked a moment earlier. The system rejects it (R04) and asks for another slot.
+
+#### 4.6.3 Requirements
+[new] R16 (FR, F6): The system shall let reception staff find a patient by name or university user ID. (Medium)
+
+[new] R17 (FR, F6): The system shall let reception staff book a free slot of any appointment type for a selected patient, applying the slot rules BR-3 to BR-5. (High)
+
+[new] R18 (FR, F6): The system shall let reception staff cancel any booking at any time, including after the change cutoff (BR-1). (Medium)
+
+[new] R19 (FR, F6): The system shall let reception staff change any booking at any time, including after the change cutoff (BR-1), to a free slot of the same appointment type. (Medium)
+
+[new] R20 (FR, F6): The system shall send the patient a confirmation on their chosen channel (3.4) for each booking, change or cancellation that reception staff make, without naming a confidential appointment type (BR-2). (Medium)
+
 ## 5. Business Rules
 Each rule is stated here once. Requirements refer to it by ID.
 
@@ -240,6 +264,11 @@ Production constraints and the requirements removed in version 0.9 are in `docs/
 | R13 | Reception view hides type and clinician of confidential appointments | FR | F4 | BG4 | Reception > Schedule |
 | R14 | Only reception records attended or no-show, after 15 min | FR | F5 | BG2 | Reception > Schedule |
 | R15 | 30-day online block after 3 no-shows in 90 days | FR | F5 | BG2 | Patient > Book (Nils) |
+| R16 | Reception finds a patient by name or user ID | FR | F6 | BG1 | Reception > Book for patient |
+| R17 | Reception books a slot of any type for a patient | FR | F6 | BG1 | Reception > Book for patient |
+| R18 | Reception cancels any booking at any time | FR | F6 | Scope: Booking, changing, and canceling appointments | Reception > Schedule > Cancel appointment |
+| R19 | Reception changes any booking at any time | FR | F6 | Scope: Booking, changing, and canceling appointments | Reception > Schedule > Change time |
+| R20 | Confirmation of reception actions hides confidential type | FR | F6 | BG4 | Reminders > Outbox |
 
 ## Appendix A: Glossary
 
@@ -259,6 +288,7 @@ Production constraints and the requirements removed in version 0.9 are in `docs/
 | Online booking block | A period in which a patient cannot book online and books through reception, set in BR-6. | yassinshahin |
 | Clinical access | A clinician's right to see full details of appointments booked with that clinician, set in BR-2. | Xart3mis |
 | University login | The university's single sign-on, through which every user signs in to ClinicBook. | Xart3mis |
+| Walk-in patient | A patient who comes to the UHC front desk to book an appointment. | WillyJr-codes |
 
 ## Appendix B: Analysis Models
 ### B.1 Context diagram
