@@ -20,6 +20,7 @@
 | 0.8 | 2026-11-30 | Xart3mis | Moved the change cutoff into BR-1, reworded R14 |
 | 0.9 | 2026-12-01 | Xart3mis | Cut the SRS to 15 prototype requirements, renumbered R01 to R15 (old to new: R01, R02, R04>R03, R09>R04, new R05, R14>R06, R15>R07, R17>R08, R24>R09, R25>R10, R29>R11, R30>R12, R33>R13, R34>R14, R38>R15). Rules stay in BR-1 to BR-7. Other requirements and open items moved to docs/production-constraints.md. Edits to other members' parts were agreed with their owners (F1, F3, F4, F5) |
 | 0.10 | 2026-12-09 | WillyJr-codes | Added F6 (4.6) and R16 to R20. Moved reception booking out of F1 (4.1.1, 4.1.2 step 5) and the reception cancel and change sentence out of F2 (4.2.1, Xart3mis's text) into F6 |
+| 0.11 | 2026-12-09 | Xart3mis | Milestone 2: deleted F5 with R14 and R15 (yassinshahin), added R21 (Mariamehab-gif) and R22 (Xart3mis), modified R04 (WillyJr-codes), removed no-show mentions from 1.2, 2.2, 2.3, 2.6, 3.1, 3.3 and Appendices A and B, and updated the business rule references and the Requirements Overview |
 
 ## 1. Introduction
 ### 1.1 Purpose
@@ -251,16 +252,18 @@ Production constraints and the requirements removed in version 0.9 are in `docs/
 | R03 | Show free slots by type and date | FR | F1 | Scope: Viewing available appointment slots | Patient > Book |
 | R04 | Prevent double booking of a slot | FR | F1 | BG3 | Patient > Book > Book this slot |
 | R05 | Reserve the selected free slot for the patient | FR | F1 | BG3 | Patient > Book > Book this slot |
+| R21 | Booking confirmation hides confidential type | FR | F1 | BG4 | Reminders > Outbox |
 | R06 | Patient cancels until the change cutoff | FR | F2 | BG2 | Patient > Appointments > Cancel |
 | R07 | Patient changes until the change cutoff | FR | F2 | BG2 | Patient > Appointments > Change |
 | R08 | Keep original booking if change fails | FR | F2 | BG3 | Patient > Appointments > Change |
+| R22 | Cancel and change confirmation hides confidential type | FR | F2 | BG4 | Reminders > Outbox |
 | R09 | Reminder 24 hours before a booked appointment | FR | F3 | BG2 | Reminders > Outbox |
 | R10 | Reminder content hides confidential appointment type | FR | F3 | BG4 | Reminders > Outbox |
 | R11 | Reception sees all clinicians' appointments for a day | FR | F4 | Scope: Reception and clinician views of the schedule | Reception > Schedule |
 | R12 | Clinicians see only their own appointments | FR | F4 | BG4 | Clinician > My schedule |
 | R13 | Reception view hides type and clinician of confidential appointments | FR | F4 | BG4 | Reception > Schedule |
-| R14 | Only reception records attended or no-show, after 15 min | FR | F5 | BG2 | Reception > Schedule |
-| R15 | 30-day online block after 3 no-shows in 90 days | FR | F5 | BG2 | Patient > Book (Nils) |
+| R14 | Deleted in Milestone 2: only reception records attended or no-show, after 15 min | FR | F5 | BG2 | Removed from the prototype |
+| R15 | Deleted in Milestone 2: 30-day online block after 3 no-shows in 90 days | FR | F5 | BG2 | Removed from the prototype |
 | R16 | Reception finds a patient by name or user ID | FR | F6 | BG1 | Reception > Book for patient |
 | R17 | Reception books a slot of any type for a patient | FR | F6 | BG1 | Reception > Book for patient |
 | R18 | Reception cancels any booking at any time | FR | F6 | Scope: Booking, changing, and canceling appointments | Reception > Schedule > Cancel appointment |
