@@ -1,6 +1,6 @@
-# M1 ownership
+# M2 ownership
 
-Who owns which part of `M1/SRS.md`. The owner drafts a part, and any member may edit any part. Claim a free part by putting your GitHub username in its Owner cell, in its own commit, before you write the part. Claimed parts are not reassigned without the current owner's agreement.
+Who owns which part of `M2/SRS.md`. The owner drafts a part, and any member may edit any part. Claim a free part by putting your GitHub username in its Owner cell, in its own commit, before you write the part. Claimed parts are not reassigned without the current owner's agreement.
 
 ## Members
 
@@ -24,6 +24,7 @@ The owner of a feature owns its subsection under chapter 4 and every requirement
 | F3 | Appointment Reminders | Mariamehab-gif |
 | F4 | Reception and Clinician Schedule Management | AhmedMeselhy |
 | F5 | No-Show Handling | yassinshahin |
+| F6 | Reception Booking for Phone and Walk-in Patients | WillyJr-codes |
 
 ## Sections
 
@@ -55,6 +56,15 @@ The owner of a section in chapter 5 also owns every requirement whose **Feature*
 | 5.5 Business Rules | Xart3mis |
 | 6. Other Requirements | Xart3mis |
 | Appendix B: Analysis Models | Xart3mis |
+
+## Reserved requirement IDs (Milestone 2)
+
+New IDs for Milestone 2 are reserved here so two members never take the same number. Take a new ID only from your own row. Ask in the team chat before you add a row.
+
+| IDs | Feature | Reserved for |
+|---|---|---|
+| R16 to R20 | F6 | WillyJr-codes |
+| R21 | F1 | Mariamehab-gif |
 
 ## Shared areas
 
