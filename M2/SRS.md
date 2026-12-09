@@ -27,6 +27,7 @@ This SRS specifies the requirements for ClinicBook, an online appointment bookin
 ### 1.2 Document Conventions
 - Each requirement has an ID (R01, R02, …), reads "The system shall …", describes one testable behavior, and ends with its priority in brackets: High, Medium or Low.
 - Features are numbered F1 to F5. Business goals BG1 to BG4 are those of the case (see 1.5).
+- In chapter 4, each requirement reads `R07 (FR, F3): The system shall …`: ID, class and feature, then the text. A requirement that is new, changed or removed since Milestone 1 starts with `[new]`, `[modified]` or `[deleted]`. A deleted requirement keeps its original text.
 - The Requirements Overview classifies each requirement as FR (functional), NFR (nonfunctional) or C (constraint).
 - Each rule or number is stated once, in one requirement or in chapter 5 (Business Rules). Other requirements refer to it by ID.
 
@@ -126,11 +127,15 @@ Priority: High. Patients who book online no longer need the phone line, which se
 5. A receptionist selects a patient who phoned or walked in, then picks a slot. The system reserves it for that patient under the same rules as an online booking.
 
 #### 4.1.3 Requirements
-- **R01:** The system shall let only students and university employees who are logged in with their university account book appointments online. (High)
-- **R02:** The system shall offer the appointment types general consultation (15 minutes, physician), extended consultation (30 minutes, physician), nurse visit (15 minutes, nurse) and counseling session (50 minutes, psychologist). (High)
-- **R03:** The system shall show patients the free slots for a selected appointment type and date, applying the slot rules BR-3 to BR-5. (High)
-- **R04:** The system shall reject a booking for a slot that is already booked and ask the patient to choose another slot. (High)
-- **R05:** The system shall reserve a free slot for the patient who selects it, so that no other user can book that slot. (High)
+R01 (C, F1): The system shall let only students and university employees who are logged in with their university account book appointments online. (High)
+
+R02 (FR, F1): The system shall offer the appointment types general consultation (15 minutes, physician), extended consultation (30 minutes, physician), nurse visit (15 minutes, nurse) and counseling session (50 minutes, psychologist). (High)
+
+R03 (FR, F1): The system shall show patients the free slots for a selected appointment type and date, applying the slot rules BR-3 to BR-5. (High)
+
+R04 (FR, F1): The system shall reject a booking for a slot that is already booked and ask the patient to choose another slot. (High)
+
+R05 (FR, F1): The system shall reserve a free slot for the patient who selects it, so that no other user can book that slot. (High)
 
 ### 4.2 F2: Change or Cancel an Appointment
 #### 4.2.1 Description and Priority
@@ -146,9 +151,11 @@ Priority: High. Canceling early frees slots for other patients, which serves BG2
 5. The patient opens a booking that is past the change cutoff. The system offers neither cancel nor change and tells the patient to contact reception.
 
 #### 4.2.3 Requirements
-- **R06:** The system shall let a patient cancel their own booking online until the change cutoff (BR-1). (High)
-- **R07:** The system shall let a patient change their own booking online to another free slot until the change cutoff (BR-1). (High)
-- **R08:** The system shall keep the original booking when the new slot of a change cannot be booked. (High)
+R06 (FR, F2): The system shall let a patient cancel their own booking online until the change cutoff (BR-1). (High)
+
+R07 (FR, F2): The system shall let a patient change their own booking online to another free slot until the change cutoff (BR-1). (High)
+
+R08 (FR, F2): The system shall keep the original booking when the new slot of a change cannot be booked. (High)
 
 ### 4.3 F3: Appointment Reminders
 #### 4.3.1 Description and Priority
@@ -162,8 +169,9 @@ Priority: High. Reminders help reduce missed appointments, which serves BG2.
 3. The system omits the appointment type name for a confidential appointment.
 
 #### 4.3.3 Requirements
-- **R09:** The system shall send the patient a reminder 24 hours before a booked appointment on the patient's chosen reminder channel. (High)
-- **R10:** The system shall include the appointment date, time and clinician in each reminder and omit the appointment type name when the appointment type is confidential (BR-2). (High)
+R09 (FR, F3): The system shall send the patient a reminder 24 hours before a booked appointment on the patient's chosen reminder channel. (High)
+
+R10 (FR, F3): The system shall include the appointment date, time and clinician in each reminder and omit the appointment type name when the appointment type is confidential (BR-2). (High)
 
 ### 4.4 F4: Reception and Clinician Schedule Management
 #### 4.4.1 Description and Priority
@@ -176,9 +184,11 @@ Priority: High for schedule access and confidentiality.
 2. A clinician opens the schedule view. The system shows only that clinician's own appointments (R12).
 
 #### 4.4.3 Requirements
-- **R11:** The system shall show reception staff the appointments of all clinicians for a selected day. (High)
-- **R12:** The system shall show each clinician only the appointments booked with that clinician. (High)
-- **R13:** The system shall show "Confidential" in place of the appointment type and the clinician of a confidential appointment in the reception schedule view (BR-2). (High)
+R11 (FR, F4): The system shall show reception staff the appointments of all clinicians for a selected day. (High)
+
+R12 (FR, F4): The system shall show each clinician only the appointments booked with that clinician. (High)
+
+R13 (FR, F4): The system shall show "Confidential" in place of the appointment type and the clinician of a confidential appointment in the reception schedule view (BR-2). (High)
 
 ### 4.5 F5: No-Show Handling
 #### 4.5.1 Description and Priority
@@ -192,8 +202,9 @@ Priority: High. Missed appointments waste slots other patients could have used, 
 3. A patient reaches the no-show limit. The system blocks online booking for that patient and shows the date the block ends.
 
 #### 4.5.3 Requirements
-- **R14:** The system shall let only reception staff record a booked appointment as attended or as a no-show, and as a no-show only after the grace period in BR-7. (High)
-- **R15:** The system shall block a patient from booking online once the patient reaches the no-show limit (BR-6). (High)
+R14 (FR, F5): The system shall let only reception staff record a booked appointment as attended or as a no-show, and as a no-show only after the grace period in BR-7. (High)
+
+R15 (FR, F5): The system shall block a patient from booking online once the patient reaches the no-show limit (BR-6). (High)
 
 ## 5. Business Rules
 Each rule is stated here once. Requirements refer to it by ID.
