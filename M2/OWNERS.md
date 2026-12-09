@@ -65,6 +65,7 @@ New IDs for Milestone 2 are reserved here so two members never take the same num
 |---|---|---|
 | R16 to R20 | F6 | WillyJr-codes |
 | R21 | F1 | Mariamehab-gif |
+| R22 | F2 | Xart3mis |
 
 ## Shared areas
 
