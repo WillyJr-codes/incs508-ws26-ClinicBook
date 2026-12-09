@@ -3,8 +3,8 @@
 // (scripts/trace-table.mjs). Cutting the list down needs an edit here and nowhere else.
 
 export type Level = 'implemented' | 'simulated';
-/** F1 to F6 are the SRS features. */
-export type FeatureId = 'F1' | 'F2' | 'F3' | 'F4' | 'F5' | 'F6';
+/** F1 to F4 and F6 are the SRS features. */
+export type FeatureId = 'F1' | 'F2' | 'F3' | 'F4' | 'F6';
 export type Pair = { en: string; de: string };
 
 export interface Requirement {
@@ -98,14 +98,7 @@ export const requirements: Requirement[] = [
   req('R20', 'F6', 'simulated', 'record, makeMessage, outbox', 'schedule', 'r-jana',
     ['Confirm reception actions, no type if confidential', 'Aktionen des Empfangs bestätigen, ohne Terminart bei Beratung'],
     ['Cancel the 11:00 counseling booking today, then open Logs. The Outbox has a confirmation with no type.', 'Den Beratungstermin heute um 11:00 stornieren, dann Protokolle öffnen. Im Postausgang steht eine Bestätigung ohne Terminart.']),
-
-  req('R14', 'F5', 'implemented', 'recordAttended, recordNoShow', 'schedule', 'r-jana',
-    ['Only reception records attendance', 'Nur der Empfang erfasst Anwesenheit'],
-    ['Record attended or no-show in the side card.', 'In der Seitenkarte Erschienen oder Nicht erschienen erfassen.']),
-  req('R15', 'F5', 'implemented', 'blockedUntil, config.noShowLimit', 'book', 'p-nils',
-    ['Block after 3 no-shows in 90 days', 'Sperre nach 3 Nichterscheinen in 90 Tagen'],
-    ['Nils has 3 no-shows and cannot book online for 30 days.', 'Nils hat 3 Nichterscheinen und kann 30 Tage nicht online buchen.']),
 ];
 
 export const levels: Level[] = ['implemented', 'simulated'];
-export const features: FeatureId[] = ['F1', 'F2', 'F3', 'F4', 'F5', 'F6'];
+export const features: FeatureId[] = ['F1', 'F2', 'F3', 'F4', 'F6'];

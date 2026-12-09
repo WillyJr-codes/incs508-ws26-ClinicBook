@@ -1,5 +1,4 @@
 import { useId, useState } from 'react';
-import { blockedUntil } from '../../domain';
 import { useApp } from '../../sim/store';
 import { Shell } from '../Shell';
 import { Booking } from '../patient/Booking';
@@ -11,9 +10,9 @@ function initials(name: string) {
   return (words.length > 1 ? words[0][0] + words[words.length - 1][0] : name.slice(0, 2)).toUpperCase();
 }
 
-/** Reception books for a patient who phones or walks in (R12). A blocked patient can be booked here. */
+/** Reception books for a patient who phones or walks in. */
 export function BookForPatient() {
-  const { world, text, fmt } = useApp();
+  const { world, text } = useApp();
   const [query, setQuery] = useState('');
   const [patientId, setPatientId] = useState<string | null>(null);
   const searchId = useId();
@@ -61,19 +60,15 @@ export function BookForPatient() {
       </div>
       <p className="note mb-3" role="status">{matches.length === 0 ? text.staff.book.none : text.staff.book.count(matches.length)}</p>
       <ul aria-label={text.staff.book.list} className="grid list-none gap-3 [grid-template-columns:repeat(auto-fill,minmax(280px,1fr))]">
-        {matches.map((p) => {
-          const until = blockedUntil(world, p.id);
-          return (
-            <li key={p.id}>
-              <button type="button" className="t h-full w-full" onClick={() => setPatientId(p.id)}>
-                <span className="av row-span-2" aria-hidden="true">{initials(p.name)}</span>
-                <b>{p.name}</b>
-                <i>{text.staff.book.id(p.id)}{p.status ? `, ${text.common.patientStatus[p.status]}` : ''}</i>
-                {until !== null ? <span className="col-span-full mt-2 text-sm font-medium text-em">{text.staff.book.blocked(fmt.day(until))}</span> : null}
-              </button>
-            </li>
-          );
-        })}
+        {matches.map((p) => (
+          <li key={p.id}>
+            <button type="button" className="t h-full w-full" onClick={() => setPatientId(p.id)}>
+              <span className="av row-span-2" aria-hidden="true">{initials(p.name)}</span>
+              <b>{p.name}</b>
+              <i>{text.staff.book.id(p.id)}{p.status ? `, ${text.common.patientStatus[p.status]}` : ''}</i>
+            </button>
+          </li>
+        ))}
       </ul>
     </Shell>
   );

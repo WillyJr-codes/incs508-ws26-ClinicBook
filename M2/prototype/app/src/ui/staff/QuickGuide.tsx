@@ -4,17 +4,13 @@ import { Icon } from '../icons';
 import { Shell } from '../Shell';
 import { receptionNav } from './shared';
 
-/** One printable page for the front desk (R43). The print rules in styles.css hide the rail and the demo bar. */
+/** One printable page for the front desk. The print rules in styles.css hide the rail and the demo bar. */
 export function QuickGuide() {
   const { text } = useApp();
   const g = text.staff.guide;
   const sections = g.sections({
     backDays: config.scheduleBackDays,
     horizonDays: config.horizonDays,
-    noShowMinutes: config.noShowWaitMinutes,
-    limit: config.noShowLimit,
-    windowDays: config.noShowWindowDays,
-    blockDays: config.blockDays,
     cutoffHours: config.changeCutoffHours,
   });
 

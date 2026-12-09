@@ -15,19 +15,13 @@ export const staff = {
     with: (type: string, clinician: string) => `${type}, ${clinician}`,
     when: (day: string, from: string, to: string) => `${day}, ${from} to ${to}`,
     status: 'Status',
-    attended: 'Record attended',
-    correct: 'Correct to attended',
-    noShow: 'Record no-show',
     change: 'Change time',
     cancel: 'Cancel appointment',
-    noShowFrom: (time: string) => `A no-show can be recorded from ${time}.`,
-    correctClosed: 'A no-show can be corrected only until the end of that day.',
-    onlyBooked: 'Only booked appointments can be changed or canceled.',
     confirmTitle: 'Cancel this appointment?',
     confirmBody: 'The time becomes free again.',
     confirmYes: 'Yes, cancel it',
     confirmNo: 'Keep appointment',
-    done: { attended: 'Marked as attended.', noShow: 'No-show recorded.', canceled: 'Appointment canceled.' },
+    done: { canceled: 'Appointment canceled.' },
   },
   book: {
     title: 'Book for patient',
@@ -37,7 +31,6 @@ export const staff = {
     none: 'No patient matches this search.',
     list: 'Patients',
     id: (id: string) => `ID ${id}`,
-    blocked: (date: string) => `Blocked online until ${date}. Reception can still book.`,
     forPatient: (name: string) => `Booking for ${name}`,
     another: 'Choose another patient',
   },
@@ -58,7 +51,7 @@ export const staff = {
     title: 'Quick guide for reception',
     lead: 'One page for the front desk. Print it with the button.',
     print: 'Print this guide',
-    sections: (v: { backDays: number; horizonDays: number; noShowMinutes: number; limit: number; windowDays: number; blockDays: number; cutoffHours: number }) => [
+    sections: (v: { backDays: number; horizonDays: number; cutoffHours: number }) => [
       {
         title: 'See the day',
         steps: [
@@ -73,16 +66,6 @@ export const staff = {
           'Open Book for patient and search by name or ID.',
           'Choose the patient, then the appointment type and a time.',
           'Counseling can be picked here. After booking, it shows as Confidential.',
-          'A patient who is blocked online can still be booked here.',
-        ],
-      },
-      {
-        title: 'Record attendance',
-        steps: [
-          'Choose the appointment and record attended when the patient arrives. This counts as check-in.',
-          `Record a no-show from ${v.noShowMinutes} minutes after the start.`,
-          'Until the end of that day, you can correct a no-show to attended.',
-          `${v.limit} no-shows within ${v.windowDays} days block online booking for ${v.blockDays} days.`,
         ],
       },
       {

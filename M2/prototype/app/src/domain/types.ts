@@ -3,11 +3,11 @@ import type { config } from '../config';
 
 export type TypeId = keyof typeof config.types;
 export type Role = 'patient' | 'reception' | 'clinician';
-export type Status = 'booked' | 'canceled' | 'attended' | 'noShow';
+export type Status = 'booked' | 'canceled';
 export type Channel = 'email' | 'sms';
 export type Lang = 'en' | 'de';
 
-/** What the university login hands over (R44), plus the staff role. */
+/** What the university login hands over, plus the staff role. */
 export interface User {
   id: string;
   name: string;
@@ -38,13 +38,13 @@ export interface Appointment {
 
 /** Time a clinician works (from MediDesk): weekday 1 to 5, minutes from midnight. */
 export interface WorkingTime { clinicianId: string; weekday: number; from: number; to: number }
-/** Time MediDesk blocks for a clinician (R47). */
+/** Time MediDesk blocks for a clinician. */
 export interface Block { clinicianId: string; start: number; end: number }
 
 export interface Slot { clinicianId: string; start: number }
 
-export type MessageKind = 'booked' | 'changed' | 'canceled' | 'reminder' | 'noShow';
-/** A message handed to the messaging service. `type` is null for confidential appointments (R11, R23, R25, R37). */
+export type MessageKind = 'booked' | 'changed' | 'canceled' | 'reminder';
+/** A message handed to the messaging service. `type` is null for confidential appointments. */
 export interface Message {
   id: string;
   at: number;
@@ -58,10 +58,10 @@ export interface Message {
   type: TypeId | null;
 }
 
-/** An entry sent to MediDesk (R45, R46). */
-export interface MediDeskEntry { id: string; at: number; action: 'booked' | 'changed' | 'canceled' | 'noShow' | 'attended'; appointmentId: string; clinicianId: string; start: number }
-/** Audit log entry (R55). */
-export interface AuditEntry { id: string; at: number; userId: string; action: 'view' | 'create' | 'change' | 'cancel' | 'attended' | 'noShow'; detail: string }
+/** An entry sent to MediDesk. */
+export interface MediDeskEntry { id: string; at: number; action: 'booked' | 'changed' | 'canceled'; appointmentId: string; clinicianId: string; start: number }
+/** Audit log entry. */
+export interface AuditEntry { id: string; at: number; userId: string; action: 'view' | 'create' | 'change' | 'cancel'; detail: string }
 
 export interface PatientSettings { channel: Channel; mobile?: string }
 
@@ -80,17 +80,14 @@ export interface World {
 }
 
 export type Reason =
-  | 'slotTaken'      // R09, R17
-  | 'outsideRules'   // R06 to R08, R47
-  | 'pastCutoff'     // R19
-  | 'blocked'        // R38, R40
-  | 'notAllowed'     // R01, R20, R34
-  | 'tooEarly'       // R35
-  | 'tooLate'        // R36
-  | 'needMobile';    // R50
+  | 'slotTaken'
+  | 'outsideRules'
+  | 'pastCutoff'
+  | 'notAllowed'
+  | 'needMobile';
 export type Result = { ok: true; world: World; appointment?: Appointment } | { ok: false; reason: Reason };
 
-/** One row of a schedule view. `type` and `clinicianId` are null where R28 and R33 hide them. */
+/** One row of a schedule view. `type` and `clinicianId` are null where the viewer may not see them. */
 export interface ScheduleRow {
   appointmentId: string;
   start: number;

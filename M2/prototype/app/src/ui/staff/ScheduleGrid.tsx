@@ -41,7 +41,7 @@ function place(rows: ScheduleRow[]): Placed[] {
 }
 
 /**
- * One day, one lane per clinician (R29). A lane marked confidential names neither type nor clinician (R28, R33).
+ * One day, one lane per clinician. A lane marked confidential names neither type nor clinician.
  * Rows are buttons when `onSelect` is given, plain boxes otherwise.
  */
 export function ScheduleGrid(props: {
@@ -92,7 +92,6 @@ export function ScheduleGrid(props: {
               const className = [
                 'ap',
                 lane.confidential ? 'conf' : `c${i % 3}`,
-                row.status === 'noShow' ? 'ns' : '',
                 row.status === 'canceled' ? 'opacity-60' : '',
               ].join(' ');
               const style = {
@@ -103,7 +102,7 @@ export function ScheduleGrid(props: {
                 right: 'auto',
               };
               const times = `${fmt.time(row.start)}-${fmt.time(row.end)}`;
-              // A narrow lane cuts the text short, so the tooltip holds all of it (R31).
+              // A narrow lane cuts the text short, so the tooltip holds all of it.
               const title = `${times} ${row.patientName}, ${kind}, ${text.common.status[row.status]}`;
               const body = (
                 <>

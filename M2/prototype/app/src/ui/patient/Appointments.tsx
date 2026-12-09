@@ -1,13 +1,12 @@
 import { useEffect, useState } from 'react';
 import { config } from '../../config';
-import { blockedUntil, cancel, canModifyOnline, changeCutoff, logView, noShowCount, upcoming, type Appointment } from '../../domain';
+import { cancel, canModifyOnline, changeCutoff, logView, upcoming, type Appointment } from '../../domain';
 import { useApp } from '../../sim/store';
-import { Icon } from '../icons';
 import { Notice } from './Notice';
 import { PatientShell } from './PatientShell';
 import { ReceptionContact } from './ReceptionContact';
 
-/** Upcoming bookings with change and cancel until the cutoff (R13 to R15, R19) and the 90-day no-show count (R41). */
+/** Upcoming bookings with change and cancel until the cutoff. */
 export function Appointments() {
   const { world, user, text, fmt, go, run, apply } = useApp();
   const t = text.patient.appointments;
@@ -15,14 +14,13 @@ export function Appointments() {
   const [feedback, setFeedback] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null);
   const userId = user?.id;
 
-  // Reading appointment data is itself logged (R55).
+  // Reading appointment data is itself logged.
   useEffect(() => {
     if (userId) apply((w) => logView(w, userId, 'own appointments'));
   }, [userId, apply]);
 
   if (!user) return null;
   const list = upcoming(world, user.id);
-  const until = blockedUntil(world, user.id);
   const channel = text.patient.channel[world.settings[user.id]?.channel ?? 'email'];
 
   const doCancel = (a: Appointment) => {
@@ -36,17 +34,12 @@ export function Appointments() {
   return (
     <PatientShell>
       <div className="max-w-3xl">
-        <h1>{t.title}</h1>
-        <p className="my-3 flex items-center gap-2 text-mut">
-          <Icon name="clock" />
-          {t.noShows(noShowCount(world, user.id), config.noShowWindowDays)}
-        </p>
-        {until !== null ? <div className="mb-4"><Notice kind="error">{t.blocked(fmt.longDay(until))}</Notice></div> : null}
+        <h1 className="mb-4">{t.title}</h1>
         <div className={feedback ? 'mb-4' : ''}><Notice kind={feedback?.kind ?? 'ok'}>{feedback?.text}</Notice></div>
         {list.length === 0 ? (
           <div className="flex flex-col items-start gap-3 rounded-2xl bg-soft p-6 shadow-[inset_0_0_0_1px_var(--line)]">
             <p>{t.empty}</p>
-            {until === null ? <button className="btn" onClick={() => go('book')}>{t.bookOne}</button> : null}
+            <button className="btn" onClick={() => go('book')}>{t.bookOne}</button>
           </div>
         ) : (
           <ul className="flex flex-col gap-3" aria-label={t.list}>

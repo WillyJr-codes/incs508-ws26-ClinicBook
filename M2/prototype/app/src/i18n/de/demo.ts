@@ -36,8 +36,8 @@ export const demo: Text['demo'] = {
     via: (channel, to) => `${channel} an ${to}`,
     channels: { email: 'E-Mail', sms: 'SMS' },
     medideskLine: (action, clinician, when) => `${action}, ${clinician}, Termin ${when}`,
-    medideskActions: { booked: 'Gebucht', changed: 'Geändert', canceled: 'Storniert', noShow: 'Nicht erschienen', attended: 'Erschienen' },
-    auditActions: { view: 'Ansicht', create: 'Anlegen', change: 'Ändern', cancel: 'Stornieren', attended: 'Erschienen', noShow: 'Nicht erschienen' },
+    medideskActions: { booked: 'Gebucht', changed: 'Geändert', canceled: 'Storniert' },
+    auditActions: { view: 'Ansicht', create: 'Anlegen', change: 'Ändern', cancel: 'Stornieren' },
     unknownUser: 'Unbekannte Person',
     message: {
       booked: (when, clinician, type) => `Ihr Termin${type ? ` (${type})` : ''} bei ${clinician} am ${when} ist gebucht.`,
@@ -45,7 +45,6 @@ export const demo: Text['demo'] = {
       canceled: (when, clinician, type) => `Ihr Termin${type ? ` (${type})` : ''} bei ${clinician} am ${when} ist storniert.`,
       reminder: (when, clinician, type, contact) =>
         `Erinnerung: Ihr Termin${type ? ` (${type})` : ''} bei ${clinician} ist am ${when}. Rückfragen: ${contact}.`,
-      noShow: (when, clinician, type) => `Sie sind zu Ihrem Termin${type ? ` (${type})` : ''} bei ${clinician} am ${when} nicht erschienen.`,
     },
   },
   req: {
@@ -64,7 +63,6 @@ export const demo: Text['demo'] = {
       F2: 'F2 Ändern oder stornieren',
       F3: 'F3 Erinnerungen',
       F4: 'F4 Pläne für Empfang und Behandelnde',
-      F5: 'F5 Nichterscheinen',
       F6: 'F6 Buchung am Empfang',
     },
     count: (shown, total) => `${shown} von ${total} angezeigt`,
@@ -119,13 +117,6 @@ export const demo: Text['demo'] = {
         { title: 'Tagesplan des Empfangs', body: 'Eine Spur pro Behandelnde mit Beginn, Ende, Person, Terminart und Status. Die Tagesauswahl reicht auch in die Vergangenheit.' },
         { title: 'Vertrauliche Spur', body: 'Beratung steht in einer Spur namens Vertraulich, ohne Terminart und ohne Behandelnde.' },
         { title: 'Sicht der Behandelnden', body: 'Dr. Kessler sieht nur ihre eigenen Termine, mit allen Angaben.' },
-      ],
-    },
-    F5: {
-      name: 'F5 Nichterscheinen',
-      steps: [
-        { title: 'Anwesenheit erfassen', body: 'Einen Termin in der Seitenkarte öffnen. Nicht erschienen ist erst nach der Wartezeit möglich. Mit der Uhr freischalten.' },
-        { title: 'Gesperrte Person', body: 'Nils hat zu viele Nichterscheinen. Die Buchungsseite zeigt das Ende der Sperre und den Weg über den Empfang.' },
       ],
     },
     F6: {

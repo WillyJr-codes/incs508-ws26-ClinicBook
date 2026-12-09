@@ -1,6 +1,6 @@
 // The starting world: Monday 30 November 2026, 10:20. All names and addresses are made up.
 import { config } from '../config';
-import type { Appointment, Clinician, Status, TypeId, User, World } from '../domain';
+import type { Appointment, Clinician, TypeId, User, World } from '../domain';
 import { HOUR, addDays, atMinute, startOfDay } from '../domain';
 
 const patient = (id: string, name: string, status: 'student' | 'employee'): User => ({
@@ -19,22 +19,21 @@ const clinicians: Clinician[] = [
 ];
 
 /** The sample users a reviewer can sign in as. The other patients only fill the schedule. */
-export const signInUserIds = ['p-lena', 'p-jonas', 'p-nils', 'r-jana', 'u-kessler', 'u-haddad', 'u-nurse', 'u-lindgren'];
+export const signInUserIds = ['p-lena', 'p-jonas', 'r-jana', 'u-kessler', 'u-haddad', 'u-nurse', 'u-lindgren'];
 
 export function createWorld(): World {
   const today = startOfDay(config.seedNow);
   const at = (dayOffset: number, hour: number, minute: number) => atMinute(addDays(today, dayOffset), hour * 60 + minute);
 
   let count = 0;
-  const appt = (patientId: string, clinicianId: string, type: TypeId, dayOffset: number, hour: number, minute: number, status: Status = 'booked'): Appointment => {
+  const appt = (patientId: string, clinicianId: string, type: TypeId, dayOffset: number, hour: number, minute: number): Appointment => {
     const start = at(dayOffset, hour, minute);
-    return { id: `a${++count}`, patientId, clinicianId, type, start, status, reminded: start - config.reminderHours * HOUR <= config.seedNow };
+    return { id: `a${++count}`, patientId, clinicianId, type, start, status: 'booked', reminded: start - config.reminderHours * HOUR <= config.seedNow };
   };
 
   const users: User[] = [
     patient('p-lena', 'Lena Hoffmann', 'student'),
     patient('p-jonas', 'Jonas Weber', 'employee'),
-    patient('p-nils', 'Nils Otto', 'student'),
     patient('p-other', 'Sven Krause', 'student'),
     patient('p-mara', 'Mara Fischer', 'student'),
     patient('p-tim', 'Tim Becker', 'employee'),
@@ -60,21 +59,18 @@ export function createWorld(): World {
       appt('p-lena', 'c-kessler', 'general', 1, 9, 0),
       appt('p-lena', 'c-haddad', 'general', 4, 9, 30),
       appt('p-lena', 'c-lindgren', 'counseling', 8, 11, 0),
-      appt('p-nils', 'c-kessler', 'general', -28, 9, 0, 'noShow'),
-      appt('p-nils', 'c-nurse', 'nurse', -18, 14, 0, 'noShow'),
-      appt('p-nils', 'c-haddad', 'general', -6, 10, 30, 'noShow'),
-      appt('p-mara', 'c-kessler', 'general', 0, 8, 0, 'attended'),
-      appt('p-tim', 'c-kessler', 'extended', 0, 8, 30, 'attended'),
-      appt('p-anna', 'c-kessler', 'general', 0, 9, 0, 'noShow'),
+      appt('p-mara', 'c-kessler', 'general', 0, 8, 0),
+      appt('p-tim', 'c-kessler', 'extended', 0, 8, 30),
+      appt('p-anna', 'c-kessler', 'general', 0, 9, 0),
       appt('p-ben', 'c-kessler', 'general', 0, 9, 30),
       appt('p-cara', 'c-kessler', 'general', 0, 11, 30),
-      appt('p-dina', 'c-haddad', 'general', 0, 8, 15, 'attended'),
+      appt('p-dina', 'c-haddad', 'general', 0, 8, 15),
       appt('p-hana', 'c-haddad', 'extended', 0, 10, 30),
       appt('p-other', 'c-haddad', 'general', 0, 12, 0),
-      appt('p-eli', 'c-nurse', 'nurse', 0, 8, 30, 'attended'),
-      appt('p-fay', 'c-nurse', 'nurse', 0, 9, 15, 'noShow'),
+      appt('p-eli', 'c-nurse', 'nurse', 0, 8, 30),
+      appt('p-fay', 'c-nurse', 'nurse', 0, 9, 15),
       appt('p-gus', 'c-nurse', 'nurse', 0, 13, 0),
-      appt('p-dina', 'c-lindgren', 'counseling', 0, 9, 0, 'attended'),
+      appt('p-dina', 'c-lindgren', 'counseling', 0, 9, 0),
       appt('p-eli', 'c-lindgren', 'counseling', 0, 11, 0),
     ],
     settings: {},

@@ -2,14 +2,13 @@ import { config } from '../../config';
 import { useApp } from '../../sim/store';
 import { ReceptionContact } from './ReceptionContact';
 
-/** What a patient sees instead of the timetable when online booking or change is not open to them (R19, R40). */
-export function Unavailable(props: { kind: 'notFound' | 'pastCutoff' | 'blocked'; until?: number }) {
-  const { text, fmt, go } = useApp();
+/** What a patient sees instead of the timetable when a change is not open to them. */
+export function Unavailable(props: { kind: 'notFound' | 'pastCutoff' }) {
+  const { text, go } = useApp();
   const t = text.patient.unavailable;
   const body = {
     notFound: t.notFoundBody,
     pastCutoff: t.pastCutoffBody(config.changeCutoffHours),
-    blocked: t.blockedBody(props.until === undefined ? '' : fmt.longDay(props.until)),
   }[props.kind];
   return (
     <div className="flex max-w-xl flex-col gap-4">

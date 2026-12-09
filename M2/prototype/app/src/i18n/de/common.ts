@@ -19,7 +19,7 @@ export const common: Text['common'] = {
     counseling: { name: 'Beratungs\u00ADgespräch', by: 'Psychologin' },
   },
   minutes: (n) => `${n} Min.`,
-  status: { booked: 'Gebucht', canceled: 'Abgesagt', attended: 'Wahrgenommen', noShow: 'Nicht erschienen' },
+  status: { booked: 'Gebucht', canceled: 'Abgesagt' },
   confidential: 'Vertraulich',
   emergency: 'Nicht für Notfälle, rufen Sie die 112 an.',
   upcomingCount: (n) => `${n} bevorstehend`,
@@ -28,10 +28,7 @@ export const common: Text['common'] = {
     slotTaken: 'Diese Zeit wurde soeben von jemand anderem gebucht. Bitte wählen Sie eine andere Zeit.',
     outsideRules: 'Diese Zeit kann nicht mehr gebucht werden. Bitte wählen Sie eine andere Zeit.',
     pastCutoff: 'Dieser Termin kann online nicht mehr geändert oder abgesagt werden. Bitte wenden Sie sich an den Empfang.',
-    blocked: 'Die Online-Buchung ist für diese Person gesperrt. Bitte buchen Sie über den Empfang.',
     notAllowed: 'Dazu fehlt Ihnen die Berechtigung.',
-    tooEarly: 'Das lässt sich erst eintragen, wenn die Wartezeit nach dem Beginn vorbei ist.',
-    tooLate: 'Das lässt sich nicht mehr korrigieren.',
     needMobile: 'Geben Sie eine Handynummer an, um Erinnerungen per SMS zu erhalten.',
   },
   login: {
@@ -50,7 +47,6 @@ export const common: Text['common'] = {
     hints: {
       'p-lena': 'Hat Termine vor und nach der Änderungsfrist und ein Beratungsgespräch.',
       'p-jonas': 'Hat noch keine Termine.',
-      'p-nils': 'Hat 3 nicht wahrgenommene Termine und ist für die Online-Buchung gesperrt.',
       'r-jana': 'Sieht den ganzen Terminplan und bucht für Patientinnen und Patienten.',
       'u-kessler': 'Sieht nur eigene Termine.',
       'u-haddad': 'Sieht nur eigene Termine.',

@@ -69,18 +69,13 @@ export const patient = {
   unavailable: {
     notFound: 'This booking is not available',
     pastCutoff: 'Online changes have closed',
-    blocked: 'Online booking is paused',
     notFoundBody: 'It may have been canceled or moved already. Your appointments list shows what is booked.',
     pastCutoffBody: (hours: number) =>
       `A booking can be changed online until ${hours} hours before it starts. For this one, please contact reception.`,
-    blockedBody: (date: string) =>
-      `Because of repeated missed appointments, online booking is blocked until ${date}. Please book through reception.`,
     back: 'Back to appointments',
   },
   appointments: {
     title: 'Your appointments',
-    noShows: (count: number, days: number) => `No-shows in the last ${days} days: ${count}`,
-    blocked: (date: string) => `Online booking is blocked until ${date}. Please book through reception.`,
     list: 'Upcoming appointments',
     empty: 'You have no upcoming appointments.',
     bookOne: 'Book a time',

@@ -10,7 +10,7 @@ export const common = {
   roles: { patient: 'Patient', reception: 'Reception', clinician: 'Clinician' },
   clinicianRoles: { physician: 'Physician', nurse: 'Nurse', psychologist: 'Psychologist' },
   patientStatus: { student: 'Student', employee: 'Employee' },
-  /** Visit types (R02). `by` names who sees the patient. */
+  /** Visit types. `by` names who sees the patient. */
   types: {
     general: { name: 'General consultation', by: 'physician' },
     extended: { name: 'Extended consultation', by: 'physician' },
@@ -18,7 +18,7 @@ export const common = {
     counseling: { name: 'Counseling session', by: 'psychologist' },
   },
   minutes: (n: number) => `${n} min`,
-  status: { booked: 'Booked', canceled: 'Canceled', attended: 'Attended', noShow: 'No-show' },
+  status: { booked: 'Booked', canceled: 'Canceled' },
   confidential: 'Confidential',
   emergency: 'Not for emergencies, call 112.',
   upcomingCount: (n: number) => `${n} upcoming`,
@@ -28,10 +28,7 @@ export const common = {
     slotTaken: 'Someone else booked this time a moment ago. Please pick another time.',
     outsideRules: 'This time can no longer be booked. Please pick another time.',
     pastCutoff: 'This booking can no longer be changed or canceled online. Please contact reception.',
-    blocked: 'Online booking is blocked for this patient. Please book through reception.',
     notAllowed: 'You are not allowed to do this.',
-    tooEarly: 'This can only be recorded once the waiting time after the start has passed.',
-    tooLate: 'This can no longer be corrected.',
     needMobile: 'Enter a mobile number to receive SMS reminders.',
   },
   login: {
@@ -50,7 +47,6 @@ export const common = {
     hints: {
       'p-lena': 'Has bookings inside and outside the change cutoff, and one counseling session.',
       'p-jonas': 'Has no bookings yet.',
-      'p-nils': 'Has 3 no-shows and is blocked from online booking.',
       'r-jana': 'Sees the whole schedule and books for patients.',
       'u-kessler': 'Sees own appointments only.',
       'u-haddad': 'Sees own appointments only.',

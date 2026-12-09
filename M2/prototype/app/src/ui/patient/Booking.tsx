@@ -1,7 +1,6 @@
 import { useState, type CSSProperties, type ReactNode } from 'react';
 import { config } from '../../config';
 import {
-  blockedUntil,
   book,
   bookableDays,
   canModifyOnline,
@@ -27,9 +26,9 @@ import { useBookText } from './useBookText';
 export interface BookingProps {
   /** The patient the booking is for. Reception passes the patient on the phone or at the desk. */
   patientId: string;
-  /** Set to change this booking instead of making a new one (R16 to R18). */
+  /** Set to change this booking instead of making a new one. */
   changeId?: string;
-  /** Reception changing a confidential booking: no type name and no clinician names (R33). */
+  /** Reception changing a confidential booking: no type name and no clinician names. */
   hideDetails?: boolean;
   allowConfidential?: boolean;
   /** Where the confirmation card leads. Defaults to the patient's appointments. */
@@ -69,8 +68,6 @@ export function Booking(props: BookingProps) {
   }
   // A move that just succeeded may land inside the cutoff, so the page stays to show the result and the undo.
   if (isPatient && visit && !moved && !canModifyOnline(world, visit)) return frame(<Unavailable kind="pastCutoff" />);
-  const blockedEnd = blockedUntil(world, props.patientId);
-  if (isPatient && !visit && blockedEnd !== null) return frame(<Unavailable kind="blocked" until={blockedEnd} />);
 
   const channel = text.patient.channel[world.settings[props.patientId]?.channel ?? 'email'];
   const clinicians = cliniciansFor(world, type);

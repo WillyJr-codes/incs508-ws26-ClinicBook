@@ -34,8 +34,8 @@ export const demo = {
     via: (channel: string, to: string) => `${channel} to ${to}`,
     channels: { email: 'Email', sms: 'SMS' },
     medideskLine: (action: string, clinician: string, when: string) => `${action}, ${clinician}, appointment ${when}`,
-    medideskActions: { booked: 'Booked', changed: 'Changed', canceled: 'Canceled', noShow: 'No-show', attended: 'Attended' },
-    auditActions: { view: 'View', create: 'Create', change: 'Change', cancel: 'Cancel', attended: 'Attended', noShow: 'No-show' },
+    medideskActions: { booked: 'Booked', changed: 'Changed', canceled: 'Canceled' },
+    auditActions: { view: 'View', create: 'Create', change: 'Change', cancel: 'Cancel' },
     unknownUser: 'Unknown user',
     /** Full message text. `type` is null for a confidential appointment, so no type name appears (R10). */
     message: {
@@ -47,8 +47,6 @@ export const demo = {
         `Your ${type ? `${type} ` : ''}appointment with ${clinician} on ${when} is canceled.`,
       reminder: (when: string, clinician: string, type: string | null, contact: string) =>
         `Reminder: your ${type ? `${type} ` : ''}appointment with ${clinician} is on ${when}. Questions: ${contact}.`,
-      noShow: (when: string, clinician: string, type: string | null) =>
-        `You did not attend your ${type ? `${type} ` : ''}appointment with ${clinician} on ${when}.`,
     },
   },
   req: {
@@ -67,7 +65,6 @@ export const demo = {
       F2: 'F2 Change or cancel',
       F3: 'F3 Reminders',
       F4: 'F4 Reception and clinician schedules',
-      F5: 'F5 No-shows',
       F6: 'F6 Reception booking',
     },
     count: (shown: number, total: number) => `${shown} of ${total} shown`,
@@ -122,13 +119,6 @@ export const demo = {
         { title: 'Reception schedule', body: 'One lane per clinician, with start, end, patient, type and status. The day picker also reaches back into the past.' },
         { title: 'Confidential lane', body: 'Counseling sits in a lane named Confidential, with no type and no clinician.' },
         { title: 'Clinician view', body: 'Dr. Kessler sees only her own appointments, with full detail.' },
-      ],
-    },
-    F5: {
-      name: 'F5 No-shows',
-      steps: [
-        { title: 'Record attendance', body: 'Open a booking in the side card. No-show is available only after the waiting time. Move the clock to enable it.' },
-        { title: 'Blocked patient', body: 'Nils has too many no-shows. The booking screen shows the end of the block and the reception route.' },
       ],
     },
     F6: {

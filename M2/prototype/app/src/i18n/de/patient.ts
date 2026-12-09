@@ -69,18 +69,13 @@ export const patient: Text['patient'] = {
   unavailable: {
     notFound: 'Dieser Termin ist nicht verfügbar',
     pastCutoff: 'Online-Änderungen sind geschlossen',
-    blocked: 'Online-Buchung pausiert',
     notFoundBody: 'Er wurde vielleicht schon abgesagt oder verschoben. Ihre Terminliste zeigt, was gebucht ist.',
     pastCutoffBody: (hours) =>
       `Ein Termin kann online bis ${hours} Stunden vor Beginn geändert werden. Für diesen wenden Sie sich bitte an den Empfang.`,
-    blockedBody: (date) =>
-      `Wegen mehrerer versäumter Termine ist die Online-Buchung bis ${date} gesperrt. Bitte buchen Sie über den Empfang.`,
     back: 'Zurück zu den Terminen',
   },
   appointments: {
     title: 'Ihre Termine',
-    noShows: (count, days) => `Nicht wahrgenommene Termine in den letzten ${days} Tagen: ${count}`,
-    blocked: (date) => `Die Online-Buchung ist bis ${date} gesperrt. Bitte buchen Sie über den Empfang.`,
     list: 'Bevorstehende Termine',
     empty: 'Sie haben keine bevorstehenden Termine.',
     bookOne: 'Zeit buchen',

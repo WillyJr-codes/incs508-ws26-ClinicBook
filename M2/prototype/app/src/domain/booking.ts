@@ -1,12 +1,11 @@
-// Book, change and cancel (R01, R09 to R23, BR-1).
+// Book, change and cancel.
 import { config } from '../config';
 import type { Appointment, Reason, Result, Slot, TypeId, World } from './types';
 import { HOUR } from './time';
 import { checkSlot } from './slots';
-import { blockedUntil } from './noshow';
 import { fail, record, replaceAppointment } from './effects';
 
-/** The sample patient who takes a slot first when the demo arms a conflict (R09, R17). */
+/** The sample patient who takes a slot first when the demo arms a conflict. */
 export const otherPatientId = 'p-other';
 
 /** A booking made inside the reminder lead time would never get a "24 hours before" reminder, so it counts as reminded. */
@@ -26,7 +25,6 @@ export function book(w: World, actorId: string, patientId: string, type: TypeId,
   if (!actor || !w.users.some((u) => u.id === patientId && u.role === 'patient')) return fail('notAllowed');
   const isPatient = actor.role === 'patient' && actor.id === patientId;
   if (!isPatient && actor.role !== 'reception') return fail('notAllowed');
-  if (isPatient && blockedUntil(w, patientId) !== null) return fail('blocked');
   const check = checkSlot(w, type, slot);
   if (check !== 'ok') return fail(check);
   const appointment: Appointment = {
@@ -57,7 +55,7 @@ export function takeSlot(w: World, type: TypeId, slot: Slot): World {
   return { ...w, appointments: [...w.appointments, taken] };
 }
 
-/** R20 to R22: patients act on their own bookings until the cutoff, reception always. */
+/** Patients act on their own bookings until the cutoff, reception always. */
 function denial(w: World, actorId: string, a: Appointment | undefined): Reason | null {
   const actor = w.users.find((u) => u.id === actorId);
   if (!a || !actor || a.status !== 'booked') return 'notAllowed';
