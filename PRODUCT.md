@@ -13,7 +13,7 @@ React, TypeScript and Vite with Tailwind CSS and Base UI, confirmed by Xart3mis 
 ## Users
 
 - Patients: enrolled students and university employees with the same rights. They find and book a University Health Center (UHC) appointment themselves, on a phone or a PC, then change or cancel it.
-- Receptionists: they book for patients who phone or walk in, cancel or change any booking, and record attendance and no-shows. They work on PCs at the UHC.
+- Receptionists: they book for patients who phone or walk in, and cancel or change any booking. They work on PCs at the UHC.
 - Clinicians: physicians, the nurse and the psychologist. They view their own day.
 - Course staff: they open the prototype to check that it demonstrates the SRS.
 
@@ -27,16 +27,15 @@ Free time in the UHC's calendars becomes visible and bookable to the whole unive
 
 ## Operating Context
 
-ClinicBook works beside MediDesk, which keeps clinician calendars and medical records. It reads working and blocked times from MediDesk and sends bookings and no-show status back. Users sign in with the university login. Patients get messages by email or SMS.
+ClinicBook works beside MediDesk, which keeps clinician calendars and medical records. It reads working and blocked times from MediDesk and sends bookings back. Users sign in with the university login. Patients get messages by email or SMS.
 
 ## Capabilities and Constraints
 
-- `M1/SRS.md` is the source for features F1 to F5, every rule and every number. The prototype traces all 67 requirements. The team may cut them to 15 later, so requirement IDs live in one traceability file.
+- `M2/SRS.md` is the source for features F1 to F4 and F6, every rule and every number. F5 (no-show handling) was deleted in Milestone 2. The prototype traces the 20 active requirements, and their IDs live in one traceability file.
 - The prototype runs in the browser with sample data. It simulates the university login, MediDesk and messaging, and it has a simulated clock because many rules depend on time.
 - A demo bar and a guided tour help the viewer reach each requirement. They are prototype tools and not part of the product.
 - Phone and PC layouts get equal design attention. Screens are responsive and adapt to the device.
-- Reception picks counseling only while booking it. After that, the appointment shows as "Confidential", and moving it lists times without type or clinician. This is a team member's reading of R12 and R33, to be confirmed by the F4 owner.
-- Recording an appointment as attended counts as check-in. This is a team member's reading of 4.5, to be confirmed by the F5 owner.
+- Reception picks counseling only while booking it. After that, the appointment shows as "Confidential", and moving it lists times without type or clinician. This is a team member's reading of R13, to be confirmed by the F4 owner.
 - Out of scope: medical records, prescriptions, billing, video consultations and an administrator interface.
 - Undecided: everything open in Appendix C of the SRS. The reception phone number and hours appear as marked placeholders.
 
