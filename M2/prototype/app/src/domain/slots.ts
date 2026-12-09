@@ -1,4 +1,4 @@
-// Which slots exist (R04 to R08, R47).
+// Which slots exist (R03, BR-3 to BR-5).
 import { config } from '../config';
 import type { Appointment, Clinician, Slot, TypeId, World } from './types';
 import { MINUTE, addDays, atMinute, startOfDay, weekday } from './time';
