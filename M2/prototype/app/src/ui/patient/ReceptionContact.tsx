@@ -2,7 +2,7 @@ import { config } from '../../config';
 import { useApp } from '../../sim/store';
 import { Icon } from '../icons';
 
-/** How to reach reception. `plain` drops the box where it already sits inside a card. Used wherever a patient can no longer act online (R19, R40). */
+/** How to reach reception. `plain` drops the box where it already sits inside a card. Used wherever a patient can no longer act online. */
 export function ReceptionContact(props: { plain?: boolean }) {
   const { text, lang } = useApp();
   const t = text.common.reception;

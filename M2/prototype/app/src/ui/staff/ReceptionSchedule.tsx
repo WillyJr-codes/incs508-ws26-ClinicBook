@@ -9,7 +9,7 @@ import { ScheduleGrid, type GridLane } from './ScheduleGrid';
 import { isoDay, receptionNav, useNarrow, useViewLog } from './shared';
 import { Strip } from './Strip';
 
-/** Roles whose every visit type is confidential. Their visits appear in the Confidential lane, never in a lane of their own (R33). */
+/** Roles whose every visit type is confidential. Their visits appear in the Confidential lane, never in a lane of their own. */
 const confidentialRoles = new Set<string>(Object.values(config.types).filter((t) => t.confidential).map((t) => t.role));
 const confidentialKey = 'confidential';
 
@@ -21,7 +21,7 @@ export function ReceptionSchedule() {
   const [laneKey, setLaneKey] = useState<string | null>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
-  // Rows come only from scheduleFor, which already hides type and clinician where R28 and R33 require it.
+  // Rows come only from scheduleFor, which already hides type and clinician where required.
   const rows = useMemo(() => (user ? scheduleFor(world, user, day) : []), [world, user, day]);
 
   const lanes: GridLane[] = useMemo(() => {

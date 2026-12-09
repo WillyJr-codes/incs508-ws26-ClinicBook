@@ -36,7 +36,7 @@ export function isoDay(t: number): string {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
 
-/** Writes one audit entry (R55) each time `detail` changes, not on every render. */
+/** Writes one audit entry each time `detail` changes, not on every render. */
 export function useViewLog(detail: string) {
   const { user, apply } = useApp();
   const logged = useRef<string | null>(null);

@@ -19,10 +19,10 @@ interface App {
   logout(): void;
   /** Applies the result's world when ok. Counts as user activity. */
   run(fn: (w: World) => Result): Result;
-  /** Like run, but if a conflict is armed another user takes `slot` first (R09, R17). */
+  /** Like run, but if a conflict is armed another user takes `slot` first. */
   runOnSlot(type: TypeId, slot: Slot, fn: (w: World) => Result): Result;
   apply(fn: (w: World) => World): void;
-  /** Moves the demo clock, sends due reminders and ends an idle session (R56). */
+  /** Moves the demo clock, sends due reminders and ends an idle session. */
   tick(minutes: number): void;
   armConflict(on: boolean): void;
   conflictArmed: boolean;

@@ -9,7 +9,7 @@ const tabClass =
   'rounded-lg px-3 py-1.5 text-sm font-medium text-mut data-[active]:bg-white data-[active]:text-ink data-[active]:shadow-s1 data-[active]:font-semibold';
 const meta = 'text-[13px] text-mut';
 
-/** The three things the system hands to the outside: messages, MediDesk entries and audit entries (R11, R45, R46, R55). */
+/** The three things the system hands to the outside: messages, MediDesk entries and audit entries. */
 export function LogDrawer(props: { open: boolean; onOpenChange: (open: boolean) => void; returnFocus: RefObject<HTMLElement | null> }) {
   const { world, text, fmt } = useApp();
   const t = text.demo.logs;

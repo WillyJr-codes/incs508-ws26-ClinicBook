@@ -28,7 +28,7 @@ function SkipLink() {
   );
 }
 
-/** Picks the screen from the route and the signed-in role. Without a user only the login and the demo requirements screen open (R01). */
+/** Picks the screen from the route and the signed-in role. Without a user only the login and the demo requirements screen open. */
 function Screen(): ReactNode {
   const { user, route } = useApp();
   const opened = useRef(false);

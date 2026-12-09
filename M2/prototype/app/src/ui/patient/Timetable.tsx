@@ -10,7 +10,7 @@ export interface TimetableProps {
   weeks: number[][];
   openDay: number;
   onOpenDay(day: number): void;
-  /** Every clinician who can see this visit type, for the filter (R05). */
+  /** Every clinician who can see this visit type, for the filter. */
   clinicians: Clinician[];
   clinicianFilter: string | undefined;
   onFilter(id: string | undefined): void;
@@ -21,7 +21,7 @@ export interface TimetableProps {
   mine: Slot | null;
   /** Called when the visit is dropped, or carried by click or keyboard, onto a free time. */
   onMove(slot: Slot): void;
-  /** Reception changing a confidential booking sees no clinician names (R33). */
+  /** Reception changing a confidential booking sees no clinician names. */
   hideNames: boolean;
   /** Shown below the timetable when the open day has no free times. */
   empty: React.ReactNode;

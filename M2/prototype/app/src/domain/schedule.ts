@@ -1,10 +1,10 @@
-// Schedule views (R26 to R33, BR-2).
+// Schedule views (BR-2).
 import { config } from '../config';
 import type { ScheduleRow, User, World } from './types';
 import { addDays, startOfDay } from './time';
 import { endOf } from './slots';
 
-/** The day's rows for a viewer. Reception sees no type or clinician of a confidential appointment (R33). */
+/** The day's rows for a viewer. Reception sees no type or clinician of a confidential appointment. */
 export function scheduleFor(w: World, viewer: User, day: number): ScheduleRow[] {
   const dayStart = startOfDay(day);
   const today = startOfDay(w.now);

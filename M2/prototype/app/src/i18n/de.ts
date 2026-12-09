@@ -1,4 +1,4 @@
-// German UI text. Every key of the English text must exist here (R60).
+// German UI text. Every key of the English text must exist here.
 import type { Text } from './en';
 import { common } from './de/common';
 import { patient } from './de/patient';

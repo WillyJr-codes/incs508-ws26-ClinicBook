@@ -6,7 +6,7 @@ import { Icon } from './icons';
 
 const groups: Role[] = ['patient', 'reception', 'clinician'];
 
-/** Simulated university login. It shows the data the login hands over: ID, name, email and status (R44). */
+/** Simulated university login. It shows the data the login hands over: ID, name, email and status. */
 export function Login() {
   const { world, text, lang, setLang, login, sessionEnded } = useApp();
   const t = text.common.login;

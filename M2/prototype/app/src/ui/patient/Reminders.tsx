@@ -5,7 +5,7 @@ import { useApp } from '../../sim/store';
 import { Notice } from './Notice';
 import { PatientShell } from './PatientShell';
 
-/** Reminder channel: email by default, SMS asks for a mobile number (R49, R50). */
+/** Reminder channel: email by default, SMS asks for a mobile number. */
 export function Reminders() {
   const { world, user, text, run } = useApp();
   const t = text.patient.reminders;

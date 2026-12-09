@@ -4,7 +4,7 @@ import { addDays, startOfDay, weekday } from '../../domain';
 import { useApp } from '../../sim/store';
 import { Strip } from './Strip';
 
-/** Working days from `scheduleBackDays` ago (R32) to the booking horizon, plus today even on a weekend. */
+/** Working days from `scheduleBackDays` ago to the booking horizon, plus today even on a weekend. */
 function scheduleDays(today: number): number[] {
   const days: number[] = [];
   for (let i = -config.scheduleBackDays; i <= config.horizonDays; i++) {

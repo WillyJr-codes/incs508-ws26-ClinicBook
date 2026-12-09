@@ -24,5 +24,5 @@ export function groupWeeks(days: number[]): number[][] {
 
 export const slotKey = (s: Slot) => `${s.clinicianId}|${s.start}`;
 
-/** Which slot a button stands for while a visit is dragged. Kept out of the page, because it names the clinician (R33). */
+/** Which slot a button stands for while a visit is dragged. Kept out of the page, because it names the clinician. */
 export const slotOfButton = new WeakMap<Element, Slot>();

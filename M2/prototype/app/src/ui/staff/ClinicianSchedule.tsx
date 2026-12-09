@@ -6,7 +6,7 @@ import { DayPicker } from './DayPicker';
 import { ScheduleGrid } from './ScheduleGrid';
 import { clinicianNav, isoDay, useViewLog } from './shared';
 
-/** A clinician sees only their own appointments, with the full visit type (R27, R30). */
+/** A clinician sees only their own appointments, with the full visit type. */
 export function ClinicianSchedule() {
   const { world, user, text, fmt } = useApp();
   const [day, setDay] = useState(() => startOfDay(world.now));

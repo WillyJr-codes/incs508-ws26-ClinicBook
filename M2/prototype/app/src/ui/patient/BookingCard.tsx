@@ -9,7 +9,7 @@ export interface BookingCardProps {
   mode: 'book' | 'change';
   type: TypeId;
   selected: Slot | null;
-  /** The booking just made, shown as the confirmation (R10). */
+  /** The booking just made, shown as the confirmation. */
   booked: Appointment | null;
   /** Change mode: the booking as it stands now. */
   current: Appointment | undefined;

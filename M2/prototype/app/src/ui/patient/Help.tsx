@@ -3,7 +3,7 @@ import { useApp } from '../../sim/store';
 import { PatientShell } from './PatientShell';
 import { ReceptionContact } from './ReceptionContact';
 
-/** Short help on booking, changing, canceling and the reminder channel (R42). */
+/** Short help on booking, changing, canceling and the reminder channel. */
 export function Help() {
   const { text } = useApp();
   const t = text.patient.help;
