@@ -1,11 +1,11 @@
 ---
 name: fill-srs
-description: Use when a ClinicBook team member asks to draft or update M1/SRS.md, coordinate a milestone-wide requirements cut or renumbering, claim an SRS part, or add a README team row.
+description: Use when a ClinicBook team member asks to draft or update M2/SRS.md, coordinate a milestone-wide requirements cut or renumbering, claim an SRS part, or add a README team row.
 ---
 
 # fill-srs
 
-Draft the member's parts of `M1/SRS.md` and their own `README.md` team row.
+Draft the member's parts of `M2/SRS.md` and their own `README.md` team row.
 
 **Core principle:** the member decides, you write. Every policy, number and rule in the draft comes from the case (`docs/case-clinicbook.md`), from text already in the SRS, or from an answer the member gave in this session. Nothing else.
 
@@ -13,11 +13,11 @@ Draft the member's parts of `M1/SRS.md` and their own `README.md` team row.
 
 | File | Role |
 |---|---|
-| `M1/OWNERS.md` | Who owns what, and the rules for shared areas. Read it fully first. |
-| `M1/SRS.md` | The SRS. Any member may edit any part. |
+| `M2/OWNERS.md` | Who owns what, and the rules for shared areas. Read it fully first. |
+| `M2/SRS.md` | The SRS. Any member may edit any part. |
 | `docs/case-clinicbook.md` | The case. Source for the Case trace column. |
 | `.agents/skills/humanizer/SKILL.md` | Rewrites every drafted passage (step 6). |
-| `M1/prototype/` | Read-only, may be absent. Source for the Prototype trace column. |
+| `M2/prototype/` | Read-only, may be absent. Source for the Prototype trace column. |
 
 ## Cross-part revisions
 
@@ -30,20 +30,20 @@ Do the steps in order. Steps 3 to 7 cover each part the member drafts or revises
 ### 1. Sync and identify
 
 1. Run `git config core.hooksPath`. If it does not print `.githooks`, run `git config core.hooksPath .githooks` so the repo's safety hooks are on. Never bypass them; if a hook blocks a commit or push, fix what it reports.
-2. Run `git status --short`. If `M1/SRS.md`, `M1/OWNERS.md` or `README.md` has uncommitted changes, show them to the member and ask what to do before going on.
-3. Run `git switch Itr1`, then `git pull --rebase origin Itr1`.
-4. Read `git config user.email`, `git config user.name`, and `gh api user -q .login` if `gh` is installed. Match them against the Members table in `M1/OWNERS.md`.
+2. Run `git status --short`. If `M2/SRS.md`, `M2/OWNERS.md` or `README.md` has uncommitted changes, show them to the member and ask what to do before going on.
+3. Run `git switch Itr2`, then `git pull --rebase origin Itr2`.
+4. Read `git config user.email`, `git config user.name`, and `gh api user -q .login` if `gh` is installed. Match them against the Members table in `M2/OWNERS.md`.
 5. Tell the member who you think they are and which parts they own, and ask them to confirm. If there is no match, ask for their GitHub username, full name and student ID, and add their Members row in step 2.
 
 ### 2. Claim (only if the member wants a part they don't own yet)
 
 - Sync first (see "Syncing with the remote" below), then check that the Owner cell is still empty in the pulled file.
-- Unclaimed part (Owner cell empty): put the member's username in the Owner cell, commit only `M1/OWNERS.md` with the message `OWNERS: <username> claims <parts>`, then push. Do this before drafting, so teammates see the claim.
+- Unclaimed part (Owner cell empty): put the member's username in the Owner cell, commit only `M2/OWNERS.md` with the message `OWNERS: <username> claims <parts>`, then push. Do this before drafting, so teammates see the claim.
 - Part owned by someone else: edit it directly. No claim is needed.
 
 ### 3. Read before asking
 
-Read the whole `M1/SRS.md`, the case, and the prototype if it exists. For the part you are about to draft, list:
+Read the whole `M2/SRS.md`, the case, and the prototype if it exists. For the part you are about to draft, list:
 
 - **Open decisions:** every policy or number the part needs that neither the case nor the SRS states. The case's "Deliberately Left Open" list is the main source of these. See the question bank below.
 - **Conflicts:** places where another member's text contradicts what this part will say. Fix them in the text, and say so in the Revision History row.
@@ -59,8 +59,10 @@ Ask about the open decisions for this part in one message. Give a suggested answ
 Write the part in the section's existing heading structure. Requirements use this exact form, one testable behavior each:
 
 ```
-- **R07:** The system shall send each patient a reminder 24 hours before a booked appointment. (High)
+R07 (FR, F3): The system shall send each patient a reminder 24 hours before a booked appointment. (High)
 ```
+
+Each requirement is its own paragraph, with a blank line between requirements. In Milestone 2, a requirement that is new, changed or deleted compared with `Itr1` starts with its tag: `[new] R16 (FR, F6): …`, `[modified] R04 (FR, F1): …` or `[deleted] R14 (FR, F5): …` (lowercase, square brackets, one space before the ID). An unchanged requirement has no tag, and a deleted one keeps its original text. A script grades the tags, so follow the form exactly.
 
 - **IDs:** take the next free R-number in the Requirements Overview table, after the latest pull. Do not reuse retired IDs. Renumber existing IDs only in a revision that shows an old-to-new mapping.
 - **Overview row** for each requirement: `| R07 | <short paraphrase> | FR, NFR or C | F<n>, or the 5.x section number | <BG1–BG4, "Constraint: …" or "Scope: …" from the case> | <prototype screen, or — if none or no prototype> |`. Fill the first empty `| Rnn | | | | | |` row, or append a row if none is empty.
@@ -76,7 +78,7 @@ Read all of `.agents/skills/humanizer/SKILL.md` (every one of its 26 patterns, i
 
 Show the member the humanized text for the part, plus every shared-area row you will add. That is the exact text that goes into the files: after approval, write it unchanged, with no further humanizer pass or rewording. Write only after the member approves. If they change anything, apply the change and show the text again.
 
-After approval, sync again before you write (see "Syncing with the remote" below), because teammates may have pushed while the member read the draft. Then read `M1/SRS.md` again and check the pulled file:
+After approval, sync again before you write (see "Syncing with the remote" below), because teammates may have pushed while the member read the draft. Then read `M2/SRS.md` again and check the pulled file:
 
 - If someone took the R-numbers, TBD numbers or Revision History version you planned to use, move the member's items to the next free numbers. Keep the approved text otherwise unchanged and report the changed IDs (old → new) in step 9.
 - If a teammate's new text now conflicts with the approved text (the same glossary term, a contradicting rule, an edit inside the member's part), stop before writing, show the member what changed and agree what to do.
@@ -91,17 +93,17 @@ When you edit another member's part, change only the lines the task needs and na
 
 1. Run `git diff`. Every changed line must belong to the task. If any other line changed, undo that change before committing. Never convert line endings or reformat a file.
 2. README: edit only the member's own Team row (`| Student ID | Full name | GitHub username |`). Fill the first empty row if they have none.
-3. Commit `M1/SRS.md` and `README.md` (if changed) with the message `SRS: <parts> (<username>)`.
-4. Run `git log --oneline origin/Itr1..HEAD` and check that only this session's commits are listed. Sync (see "Syncing with the remote" below), then run `git push origin Itr1`. If the push is rejected, sync and push again.
+3. Commit `M2/SRS.md` and `README.md` (if changed) with the message `SRS: <parts> (<username>)`.
+4. Run `git log --oneline origin/Itr2..HEAD` and check that only this session's commits are listed. Sync (see "Syncing with the remote" below), then run `git push origin Itr2`. If the push is rejected, sync and push again.
 5. If the rebase conflicts and the conflict is only that someone took the same new R-number, renumber the member's own requirements to the next free numbers, update their Overview rows, and continue the rebase. For any other conflict, run `git rebase --abort` and tell the member what conflicted.
 6. Finish by telling the member what was written, the commit hash, any requirement IDs that changed since they approved the text (old → new), and any issues or messages from step 8.
 
 ## Syncing with the remote
 
-Teammates push to `Itr1` throughout the day, so a pull at the start of the session is not enough. Sync before every write to `M1/OWNERS.md`, `M1/SRS.md` or `README.md`, after any pause or resumed session, and before every push. The full rules are in `AGENTS.md` under "Always work on the latest remote".
+Teammates push to `Itr2` throughout the day, so a pull at the start of the session is not enough. Sync before every write to `M2/OWNERS.md`, `M2/SRS.md` or `README.md`, after any pause or resumed session, and before every push. The full rules are in `AGENTS.md` under "Always work on the latest remote".
 
-1. Run `git fetch origin`, then `git status -sb`. The first line must read `## Itr1...origin/Itr1`. If it shows another branch or a detached HEAD, run `git switch Itr1`.
-2. If it shows `[behind N]`, or before a push, run `git pull --rebase origin Itr1`.
+1. Run `git fetch origin`, then `git status -sb`. The first line must read `## Itr2...origin/Itr2`. If it shows another branch or a detached HEAD, run `git switch Itr2`.
+2. If it shows `[behind N]`, or before a push, run `git pull --rebase origin Itr2`.
 3. If uncommitted files block the pull (for example a member's own edit to another file), run `git stash push <path>` for those files, pull, then `git stash pop`. Never discard them. If `git stash pop` conflicts, stop and show the member.
 4. If the pull brought new commits, read the files you are about to edit again before editing them.
 5. If `git fetch` or `git pull` fails, stop writing and tell the member. Do not write to a copy you cannot check against the remote.

@@ -1,6 +1,6 @@
 # ClinicBook production constraints and removed requirements
 
-The SRS (`M1/SRS.md`) lists only the 15 requirements that the prototype demonstrates (R01 to R15). This file keeps everything else the team agreed or drafted before the cut in version 0.9, under their old IDs. Nothing here is tested in the prototype. Bring an item back into the SRS as a new requirement with a new ID.
+The SRS (`M2/SRS.md`) lists only the 15 requirements that the prototype demonstrates (R01 to R15). This file keeps everything else the team agreed or drafted before the cut in version 0.9, under their old IDs. Nothing here is tested in the prototype. Bring an item back into the SRS as a new requirement with a new ID.
 
 ## Production constraints
 
