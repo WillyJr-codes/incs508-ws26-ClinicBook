@@ -23,7 +23,7 @@ The owner of a feature owns its subsection under chapter 4 and every requirement
 | F2 | Change or Cancel an Appointment | Xart3mis |
 | F3 | Appointment Reminders | Mariamehab-gif |
 | F4 | Reception and Clinician Schedule Management | AhmedMeselhy |
-| F5 | No-Show Handling | yassinshahin |
+| F5 | No-Show Handling (deleted in Milestone 2) | yassinshahin |
 | F6 | Reception Booking for Phone and Walk-in Patients | WillyJr-codes |
 
 ## Sections
