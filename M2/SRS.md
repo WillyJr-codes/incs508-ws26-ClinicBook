@@ -96,8 +96,8 @@ Dependencies
 ## 3. External Interface Requirements
 ### 3.1 User Interfaces
 ClinicBook has one web interface with a set of screens for each user class (2.3).
-- Patients: login, booking (appointment type, date and free slots), upcoming bookings with cancel and change, the number of recent no-shows, and reminder channel choice.
-- Reception staff: a day schedule of all clinicians, booking for a patient, cancel and change of any booking, and recording of attendance or no-show.
+- Patients: login, booking (appointment type, date and free slots), upcoming bookings with cancel and change, and reminder channel choice.
+- Reception staff: a day schedule of all clinicians, booking for a patient, and cancel and change of any booking.
 - Clinicians: a day schedule of their own appointments.
 
 ### 3.2 Hardware Interfaces
@@ -106,7 +106,7 @@ ClinicBook has no hardware interface. It runs in a browser on standard PCs and p
 ### 3.3 Software Interfaces
 Every user signs in through the university login, a single sign-on. ClinicBook receives the user ID, name, email address and student or employee status.
 
-ClinicBook reads each clinician's working and blocked times from MediDesk. It sends new, changed and canceled bookings and no-show status to MediDesk calendars. Medical records stay in MediDesk.
+ClinicBook reads each clinician's working and blocked times from MediDesk. It sends new, changed and canceled bookings to MediDesk calendars. Medical records stay in MediDesk.
 
 ClinicBook passes each message to a messaging service that sends it by email or SMS (3.4). It gives the service the recipient's address or number and the message text.
 
@@ -301,7 +301,7 @@ flowchart LR
     reception([Receptionist]) --> cb
     clinician([Clinician]) --> cb
     login[University login] -->|"user ID, name, email, status"| cb
-    cb -->|"bookings and no-show status"| md[MediDesk]
+    cb -->|"bookings"| md[MediDesk]
     md -->|"working and blocked times"| cb
     cb -->|"confirmations, reminders, notices"| msg[Messaging service]
     msg -.->|"email or SMS"| patient
