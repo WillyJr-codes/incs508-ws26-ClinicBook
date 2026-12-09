@@ -134,7 +134,7 @@ R02 (FR, F1): The system shall offer the appointment types general consultation 
 
 R03 (FR, F1): The system shall show patients the free slots for a selected appointment type and date, applying the slot rules BR-3 to BR-5. (High)
 
-R04 (FR, F1): The system shall reject a booking for a slot that is already booked and ask the patient to choose another slot. (High)
+[modified] R04 (FR, F1): The system shall reject a booking for a slot that is already booked and ask the user to choose another slot. (High)
 
 R05 (FR, F1): The system shall reserve a free slot for the patient who selects it, so that no other user can book that slot. (High)
 
