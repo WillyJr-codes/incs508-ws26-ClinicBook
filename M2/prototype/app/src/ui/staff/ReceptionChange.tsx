@@ -4,7 +4,7 @@ import { Shell } from '../Shell';
 import { Booking } from '../patient/Booking';
 import { receptionNav } from './shared';
 
-/** Reception moves any booking at any time (R21, R22). A confidential booking lists times without type or clinician (R33). */
+/** Reception moves any booking at any time, also after the change cutoff. A confidential booking lists times without type or clinician. */
 export function ReceptionChange(props: { appointmentId: string }) {
   const { world, text, go } = useApp();
   const nav = receptionNav(text);
