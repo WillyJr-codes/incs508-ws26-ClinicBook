@@ -27,7 +27,7 @@ This SRS specifies the requirements for ClinicBook, an online appointment bookin
 
 ### 1.2 Document Conventions
 - Each requirement has an ID (R01, R02, …), reads "The system shall …", describes one testable behavior, and ends with its priority in brackets: High, Medium or Low.
-- Features are numbered F1 to F5. Business goals BG1 to BG4 are those of the case (see 1.5).
+- Features are numbered F1 to F6. F5 was deleted in Milestone 2. Business goals BG1 to BG4 are those of the case (see 1.5).
 - In chapter 4, each requirement reads `R07 (FR, F3): The system shall …`: ID, class and feature, then the text. A requirement that is new, changed or removed since Milestone 1 starts with `[new]`, `[modified]` or `[deleted]`. A deleted requirement keeps its original text.
 - The Requirements Overview classifies each requirement as FR (functional), NFR (nonfunctional) or C (constraint).
 - Each rule or number is stated once, in one requirement or in chapter 5 (Business Rules). Other requirements refer to it by ID.
@@ -52,21 +52,22 @@ ClinicBook lets students and university employees find and book UHC appointments
 ClinicBook is a new web application that adds online booking next to the phone and walk-in routes the UHC uses today. It works beside MediDesk, the UHC's practice management system, where clinicians keep their calendars and medical records. ClinicBook reads clinician working and blocked times from MediDesk and sends bookings back (3.3). It holds no medical records. Users sign in through the university login (3.3), and patients receive messages by email or SMS (3.4). Appendix B.1 shows these connections.
 
 ### 2.2 Product Functions
-ClinicBook offers five features, described in chapter 4:
+ClinicBook offers five active features (F1 to F4 and F6), described in chapter 4:
 - F1: View Available Slots and Book an Appointment (4.1)
 - F2: Change or Cancel an Appointment (4.2)
 - F3: Appointment Reminders (4.3)
 - F4: Reception and Clinician Schedule Management (4.4)
-- F5: No-Show Handling (4.5)
+- F5: No-Show Handling (4.5), deleted in Milestone 2
+- F6: Reception Booking for Phone and Walk-in Patients (4.6)
 
 Login, the MediDesk exchange and the reminder channels support these features (chapter 3).
 
 ### 2.3 User Classes and Characteristics
 | User class | Who | Main use |
 |---|---|---|
-| Patient (student) | Enrolled student | Finds free slots, books, changes and cancels appointments, and sees upcoming bookings and recent no-shows (F1, F2, F5) |
+| Patient (student) | Enrolled student | Finds free slots, books, changes and cancels appointments, and sees upcoming bookings (F1, F2) |
 | Patient (employee) | University employee | Same rights and use as a student patient |
-| Receptionist | UHC reception team member | Books for patients who phone or walk in, cancels or changes any booking, records attendance and no-shows, and views all schedules (F1, F2, F4, F5) |
+| Receptionist | UHC reception team member | Books for patients who phone or walk in, cancels or changes any booking (F6), and views all schedules (F4) |
 | Clinician | General physician, nurse or psychologist | Views their own schedule (F4) |
 
 The UHC head (Dr. Kessler), the data protection officer (Mr. Brandt) and University IT (Mr. Wagner) are stakeholders and do not use ClinicBook. The case asks for no administrator interface, so ClinicBook has none.
@@ -84,7 +85,7 @@ ClinicBook is a web application that runs in a browser on phones and PCs. Recept
 Assumptions
 - The university login tells ClinicBook who the user is and whether they are a student or an employee.
 - MediDesk keeps clinician working and blocked times.
-- Phone reception stays open for bookings after the change cutoff and for patients blocked from online booking.
+- Phone reception stays open for bookings, changes and cancellations after the change cutoff.
 - Patients can receive email or SMS.
 
 Dependencies
@@ -145,8 +146,8 @@ Priority: High. Canceling early frees slots for other patients, which serves BG2
 
 #### 4.2.2 Stimulus/Response Sequences
 1. The patient opens their bookings. The system lists their upcoming bookings and offers cancel and change on each booking that is before the change cutoff.
-2. The patient cancels a booking. The system cancels it, frees the slot and sends a confirmation on the patient's chosen reminder channel.
-3. The patient changes a booking and picks a new free slot of the same appointment type. The system books the new slot, frees the old one and sends a confirmation.
+2. The patient cancels a booking. The system cancels it, frees the slot and sends a confirmation on the patient's chosen reminder channel (R22).
+3. The patient changes a booking and picks a new free slot of the same appointment type. The system books the new slot, frees the old one and sends a confirmation (R22).
 4. The patient picks a new slot that another user booked a moment earlier. The system rejects it (R04) and keeps the original booking (R08).
 5. The patient opens a booking that is past the change cutoff. The system offers neither cancel nor change and tells the patient to contact reception.
 
@@ -156,6 +157,8 @@ R06 (FR, F2): The system shall let a patient cancel their own booking online unt
 R07 (FR, F2): The system shall let a patient change their own booking online to another free slot until the change cutoff (BR-1). (High)
 
 R08 (FR, F2): The system shall keep the original booking when the new slot of a change cannot be booked. (High)
+
+[new] R22 (FR, F2): The system shall send the patient a confirmation on their chosen channel (3.4) when they cancel or change their own booking online, without naming a confidential appointment type (BR-2). (Medium)
 
 ### 4.3 F3: Appointment Reminders
 #### 4.3.1 Description and Priority
@@ -235,11 +238,11 @@ Each rule is stated here once. Requirements refer to it by ID.
 
 | ID | Rule | Used by |
 |---|---|---|
-| BR-1 | A patient may cancel or change a booking online until 24 hours before the slot starts. | R06, R07 |
-| BR-2 | Counseling session is the only confidential appointment type. Only a clinician has clinical access, and only to appointments booked with that clinician. Reception staff have none. | R10, R13 |
-| BR-3 | Slots are offered only from 08:00 to 16:00 Monday to Thursday and from 08:00 to 13:00 on Friday. No slots on Saturday or Sunday. | R03 |
-| BR-4 | Slots are offered only up to 14 days after the current date. | R03 |
-| BR-5 | Slots are offered only from 60 minutes after the current time. | R03 |
+| BR-1 | A patient may cancel or change a booking online until 24 hours before the slot starts. | R06, R07, R18, R19 |
+| BR-2 | Counseling session is the only confidential appointment type. Only a clinician has clinical access, and only to appointments booked with that clinician. Reception staff have none. | R10, R13, R20, R22 |
+| BR-3 | Slots are offered only from 08:00 to 16:00 Monday to Thursday and from 08:00 to 13:00 on Friday. No slots on Saturday or Sunday. | R03, R17 |
+| BR-4 | Slots are offered only up to 14 days after the current date. | R03, R17 |
+| BR-5 | Slots are offered only from 60 minutes after the current time. | R03, R17 |
 | BR-6 | A patient with 3 no-shows within 90 days is blocked from booking online for 30 days. No-shows of confidential appointment types do not count. | R15 |
 | BR-7 | A no-show is a booked appointment that the patient neither canceled nor checked in for within 15 minutes of its start time. Reception staff can record it only after those 15 minutes. | R14 |
 
@@ -316,7 +319,10 @@ flowchart LR
         ucCancel("Cancel own booking (R06)")
         ucChange("Change own booking (R07)")
         ucSched("View all schedules (R11)")
-        ucRecord("Record attended or no-show (R14)")
+        ucFind("Find a patient (R16)")
+        ucBookFor("Book for a patient (R17)")
+        ucCancelAny("Cancel any booking (R18)")
+        ucChangeAny("Change any booking (R19)")
         ucOwn("View own schedule (R12)")
     end
     patient --- ucSlots
@@ -324,7 +330,10 @@ flowchart LR
     patient --- ucCancel
     patient --- ucChange
     reception --- ucSched
-    reception --- ucRecord
+    reception --- ucFind
+    reception --- ucBookFor
+    reception --- ucCancelAny
+    reception --- ucChangeAny
     clinician --- ucOwn
 ```
 
@@ -332,13 +341,12 @@ flowchart LR
 ```mermaid
 stateDiagram-v2
     [*] --> Booked: booked online (R05)
+    [*] --> Booked: booked by reception (R17)
     Booked --> Canceled: patient (R06)
+    Booked --> Canceled: reception (R18)
     Booked --> Booked: changed to another slot (R07)
-    Booked --> Attended: reception records attendance (R14)
-    Booked --> NoShow: reception records no-show (R14)
+    Booked --> Booked: changed by reception (R19)
     Canceled --> [*]
-    Attended --> [*]
-    NoShow --> [*]
 ```
 
 ## Appendix C: To Be Determined List
