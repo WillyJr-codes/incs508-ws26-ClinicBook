@@ -195,21 +195,13 @@ R12 (FR, F4): The system shall show each clinician only the appointments booked 
 
 R13 (FR, F4): The system shall show "Confidential" in place of the appointment type and the clinician of a confidential appointment in the reception schedule view (BR-2). (High)
 
-### 4.5 F5: No-Show Handling
-#### 4.5.1 Description and Priority
-Reception staff record whether the patient attended each booked appointment or did not show up. A booked appointment counts as a no-show under BR-7. A patient who reaches the no-show limit (BR-6) cannot book online for a while and books through reception instead.
+### 4.5 F5: No-Show Handling (deleted in Milestone 2)
+The team deleted F5 in Milestone 2. Its requirements stay below with their original text for traceability. Online bookings are no longer blocked after no-shows.
 
-Priority: High. Missed appointments waste slots other patients could have used, so recording and limiting no-shows serves BG2 directly.
+#### 4.5.1 Requirements
+[deleted] R14 (FR, F5): The system shall let only reception staff record a booked appointment as attended or as a no-show, and as a no-show only after the grace period in BR-7. (High)
 
-#### 4.5.2 Stimulus/Response Sequences
-1. A reception team member opens a booked appointment at least 15 minutes after its start, and the patient has not checked in. The system lets them record it as a no-show.
-2. A reception team member records an appointment as attended. The system saves that status.
-3. A patient reaches the no-show limit. The system blocks online booking for that patient and shows the date the block ends.
-
-#### 4.5.3 Requirements
-R14 (FR, F5): The system shall let only reception staff record a booked appointment as attended or as a no-show, and as a no-show only after the grace period in BR-7. (High)
-
-R15 (FR, F5): The system shall block a patient from booking online once the patient reaches the no-show limit (BR-6). (High)
+[deleted] R15 (FR, F5): The system shall block a patient from booking online once the patient reaches the no-show limit (BR-6). (High)
 
 ### 4.6 F6: Reception Booking for Phone and Walk-in Patients
 #### 4.6.1 Description and Priority
@@ -245,8 +237,8 @@ Each rule is stated here once. Requirements refer to it by ID.
 | BR-3 | Slots are offered only from 08:00 to 16:00 Monday to Thursday and from 08:00 to 13:00 on Friday. No slots on Saturday or Sunday. | R03, R17 |
 | BR-4 | Slots are offered only up to 14 days after the current date. | R03, R17 |
 | BR-5 | Slots are offered only from 60 minutes after the current time. | R03, R17 |
-| BR-6 | A patient with 3 no-shows within 90 days is blocked from booking online for 30 days. No-shows of confidential appointment types do not count. | R15 |
-| BR-7 | A no-show is a booked appointment that the patient neither canceled nor checked in for within 15 minutes of its start time. Reception staff can record it only after those 15 minutes. | R14 |
+| BR-6 | Deleted in Milestone 2. A patient with 3 no-shows within 90 days is blocked from booking online for 30 days. No-shows of confidential appointment types do not count. | R15 (deleted) |
+| BR-7 | Deleted in Milestone 2. A no-show is a booked appointment that the patient neither canceled nor checked in for within 15 minutes of its start time. Reception staff can record it only after those 15 minutes. | R14 (deleted) |
 
 Production constraints and the requirements removed in version 0.9 are in `docs/production-constraints.md`.
 
@@ -289,8 +281,6 @@ Production constraints and the requirements removed in version 0.9 are in `docs/
 | Reminder channel | The patient's selected method for receiving ClinicBook reminders and confirmations. | Mariam |
 | Schedule view | A role-specific display of appointment schedules. | AhmedMeselhy |
 | MediDesk | The existing practice management system in which clinicians maintain calendars and medical records. | AhmedMeselhy |
-| No-show | A booked appointment that the patient neither canceled nor checked in for within the grace period, set in BR-7. | yassinshahin |
-| Online booking block | A period in which a patient cannot book online and books through reception, set in BR-6. | yassinshahin |
 | Clinical access | A clinician's right to see full details of appointments booked with that clinician, set in BR-2. | Xart3mis |
 | University login | The university's single sign-on, through which every user signs in to ClinicBook. | Xart3mis |
 | Walk-in patient | A patient who comes to the UHC front desk to book an appointment. | WillyJr-codes |
@@ -365,6 +355,6 @@ stateDiagram-v2
 | 8 | Schedule access permissions for reception staff and clinicians | 4.4 | AhmedMeselhy | Closed (R11, R12) |
 | 10 | Schedule display and filtering options | 4.4 | AhmedMeselhy | Closed (removed in 0.9) |
 | 11 | Which schedule roles may see whether an appointment is counseling or confidential | 4.4 | AhmedMeselhy | Closed (R13) |
-| 12 | No-show statistics for the UHC head (not requested in the case) | 4.5 | yassinshahin | Open |
+| 12 | No-show statistics for the UHC head (not requested in the case) | 4.5 | yassinshahin | Closed (F5 deleted in 0.11) |
 
 Items 9 and 13 to 20 moved to `docs/production-constraints.md` in version 0.9.
