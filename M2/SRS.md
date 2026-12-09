@@ -124,7 +124,7 @@ Priority: High. Patients who book online no longer need the phone line, which se
 #### 4.1.2 Stimulus/Response Sequences
 1. The patient opens the booking screen. The system shows the free slots for the first appointment type on the first open day that has free slots.
 2. The patient picks an appointment type and a date. The system shows the matching free slots, grouped by clinician.
-3. The patient selects a slot. The system reserves it, shows the date, time and clinician on screen, and sends a confirmation message on the patient's chosen reminder channel.
+3. The patient selects a slot. The system reserves it, shows the date, time and clinician on screen, and sends a confirmation message on the patient's chosen reminder channel (R21).
 4. The patient selects a slot that another user booked a moment earlier. The system rejects the booking and asks the patient to pick another slot.
 
 #### 4.1.3 Requirements
@@ -137,6 +137,8 @@ R03 (FR, F1): The system shall show patients the free slots for a selected appoi
 [modified] R04 (FR, F1): The system shall reject a booking for a slot that is already booked and ask the user to choose another slot. (High)
 
 R05 (FR, F1): The system shall reserve a free slot for the patient who selects it, so that no other user can book that slot. (High)
+
+[new] R21 (FR, F1): The system shall send the patient a confirmation on their chosen channel (3.4) when they book a slot online, without naming a confidential appointment type (BR-2). (Medium)
 
 ### 4.2 F2: Change or Cancel an Appointment
 #### 4.2.1 Description and Priority
@@ -239,7 +241,7 @@ Each rule is stated here once. Requirements refer to it by ID.
 | ID | Rule | Used by |
 |---|---|---|
 | BR-1 | A patient may cancel or change a booking online until 24 hours before the slot starts. | R06, R07, R18, R19 |
-| BR-2 | Counseling session is the only confidential appointment type. Only a clinician has clinical access, and only to appointments booked with that clinician. Reception staff have none. | R10, R13, R20, R22 |
+| BR-2 | Counseling session is the only confidential appointment type. Only a clinician has clinical access, and only to appointments booked with that clinician. Reception staff have none. | R10, R13, R20, R21, R22 |
 | BR-3 | Slots are offered only from 08:00 to 16:00 Monday to Thursday and from 08:00 to 13:00 on Friday. No slots on Saturday or Sunday. | R03, R17 |
 | BR-4 | Slots are offered only up to 14 days after the current date. | R03, R17 |
 | BR-5 | Slots are offered only from 60 minutes after the current time. | R03, R17 |
