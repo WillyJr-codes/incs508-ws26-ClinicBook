@@ -17,7 +17,7 @@ describe('traceability list', () => {
   });
 
   it('only lists IDs that the SRS defines, and the SRS defines no ID the list lacks', () => {
-    const inSrs = [...srs.matchAll(/\*\*(R\d{2}):\*\*/g)].map((m) => m[1]);
+    const inSrs = [...srs.matchAll(/^(?:\[(?:new|modified|deleted)\] )?(R\d{2}) \(/gm)].map((m) => m[1]);
     expect([...new Set(inSrs)].sort()).toEqual(expectedIds);
   });
 
