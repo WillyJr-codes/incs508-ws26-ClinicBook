@@ -49,6 +49,9 @@ export const requirements: Requirement[] = [
   req('R05', 'F1', 'implemented', 'book, Booking', 'book', 'p-jonas',
     ['Reserve the selected free slot', 'Gewählte freie Zeit reservieren'],
     ['Book any free time; it leaves the list for every other user and appears under Appointments.', 'Eine freie Zeit buchen; sie verschwindet für alle anderen aus der Liste und erscheint unter Termine.']),
+  req('R21', 'F1', 'simulated', 'book, makeMessage, outbox', 'book', 'p-jonas',
+    ['Confirm an online booking, no type if confidential', 'Online-Buchung bestätigen, ohne Terminart bei Beratung'],
+    ['Book a counseling time, then open Logs. The confirmation in the Outbox names no type.', 'Eine Zeit für ein Beratungsgespräch buchen, dann Protokolle öffnen. Die Bestätigung im Postausgang nennt keine Terminart.']),
 
   req('R06', 'F2', 'implemented', 'cancel, Appointments', 'appointments', 'p-lena',
     ['Cancel online until the cutoff', 'Online stornieren bis zur Frist'],

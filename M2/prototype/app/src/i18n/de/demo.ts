@@ -95,6 +95,7 @@ export const demo: Text['demo'] = {
         { title: 'Terminart, Tag und Behandelnde wählen', body: 'Eine Terminart wählen, einen Tag öffnen und die Liste mit dem Filter für Behandelnde eingrenzen.' },
         { title: 'Jemand anders ist schneller', body: 'In der dunklen Leiste "Jemand anders bucht diese Zeit" einschalten, dann eine Zeit buchen. Die Buchung wird abgelehnt.' },
         { title: 'Buchen und bestätigen', body: 'Den Schalter ausschalten und eine Zeit buchen. Die Karte zeigt Datum, Uhrzeit und Behandelnde. Unter Protokolle stehen die Bestätigung und der MediDesk-Eintrag.' },
+        { title: 'Vertrauliche Bestätigung', body: 'Eine Zeit für ein Beratungsgespräch buchen, dann Protokolle öffnen. Die Bestätigung nennt Datum, Uhrzeit und Behandelnde, aber keine Terminart.' },
       ],
     },
     F2: {

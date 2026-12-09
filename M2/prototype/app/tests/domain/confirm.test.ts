@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cancel, change, type Message, type World } from '../../src/domain';
+import { book, cancel, change, type Message, type World } from '../../src/domain';
 import { en } from '../../src/i18n/en';
 import { de } from '../../src/i18n/de';
 import { at, ok, world } from './helpers';
@@ -8,7 +8,7 @@ const find = (w: World, patientId: string, start: number) => w.appointments.find
 const slot = (clinicianId: string, start: number) => ({ clinicianId, start });
 
 /** A confirmation of a counseling booking that goes out and names no type, in its fields or in the Outbox text. */
-function expectConfidential(m: Message | undefined, kind: 'canceled' | 'changed', patientId: string) {
+function expectConfidential(m: Message | undefined, kind: 'booked' | 'canceled' | 'changed', patientId: string) {
   expect(m).toMatchObject({ kind, patientId, type: null });
   expect(JSON.stringify(m)).not.toMatch(/counseling/i);
   for (const t of [en, de]) {
@@ -19,6 +19,13 @@ function expectConfidential(m: Message | undefined, kind: 'canceled' | 'changed'
 }
 
 describe('confirmations of a counseling booking', () => {
+  it('R21: a patient who books online gets a confirmation that names no type', () => {
+    const w = world();
+    const after = ok(book(w, 'p-jonas', 'p-jonas', 'counseling', slot('c-lindgren', at(2, 10))));
+    expect(after.outbox).toHaveLength(w.outbox.length + 1);
+    expectConfidential(after.outbox.at(-1), 'booked', 'p-jonas');
+  });
+
   it('R22: a patient who cancels online gets a confirmation that names no type', () => {
     const w = world();
     const after = ok(cancel(w, 'p-lena', find(w, 'p-lena', at(8, 11)).id));

@@ -11,6 +11,7 @@ export const tourPaths: Record<TourFeature, TourStep[]> = {
     { user: 'p-jonas', route: 'book', reqs: ['R02', 'R03'] },
     { user: 'p-jonas', route: 'book', reqs: ['R04'] },
     { user: 'p-jonas', route: 'book', reqs: ['R05'] },
+    { user: 'p-jonas', route: 'book', reqs: ['R21'] },
   ],
   F2: [
     { user: 'p-lena', route: 'appointments', reqs: ['R06'] },

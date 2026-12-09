@@ -98,6 +98,7 @@ export const demo = {
         { title: 'Pick type, day and clinician', body: 'Choose a type card, open a day and narrow the list with the clinician filter.' },
         { title: 'Another user is faster', body: 'Switch on "Another user takes this time" in the dark bar, then book a time. The booking is refused.' },
         { title: 'Book and confirm', body: 'Switch the toggle off and book a time. The card shows date, time and clinician. Open Logs for the confirmation and the MediDesk entry.' },
+        { title: 'Confidential confirmation', body: 'Book a counseling time, then open Logs. The confirmation names date, time and clinician, but no type.' },
       ],
     },
     F2: {

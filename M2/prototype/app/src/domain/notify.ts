@@ -1,4 +1,4 @@
-// Reminder channel (R49, R50) and the demo clock that sends reminders (R24, R25).
+// Reminder channel and the demo clock that sends reminders.
 import { config } from '../config';
 import type { Channel, Result, World } from './types';
 import { HOUR, MINUTE } from './time';
