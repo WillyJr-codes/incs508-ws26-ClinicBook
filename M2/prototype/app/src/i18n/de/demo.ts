@@ -99,7 +99,7 @@ export const demo: Text['demo'] = {
     F2: {
       name: 'F2 Ändern oder stornieren',
       steps: [
-        { title: 'Stornieren', body: 'Den Termin am Freitag stornieren. Die Zeit wird sofort frei und eine Bestätigung landet im Postausgang.' },
+        { title: 'Stornieren', body: 'Den Termin am Freitag stornieren. Die Zeit wird sofort frei und eine Bestätigung landet im Postausgang unter Protokolle.' },
         { title: 'Ändern', body: 'Einen Termin ändern. Die Terminart bleibt fest und nur gültige Zeiten stehen zur Wahl.' },
         { title: 'Änderung, die scheitert', body: '"Jemand anders bucht diese Zeit" einschalten und einen Termin ändern. Die Änderung wird abgelehnt und der alte Termin bleibt.' },
         { title: 'Vertrauliche Bestätigung', body: 'Den Beratungstermin stornieren oder ändern, dann Protokolle öffnen. Die Bestätigung nennt Datum, Uhrzeit und Behandelnde, aber keine Terminart.' },
@@ -114,7 +114,7 @@ export const demo: Text['demo'] = {
     F4: {
       name: 'F4 Pläne',
       steps: [
-        { title: 'Tagesplan des Empfangs', body: 'Eine Spur pro Behandelnde mit Beginn, Ende, Person, Terminart und Status. Die Tagesauswahl reicht auch in die Vergangenheit.' },
+        { title: 'Tagesplan des Empfangs', body: 'Eine Spur pro Behandelnde mit Beginn, Ende, Person und Terminart. Die Tagesauswahl reicht auch in die Vergangenheit.' },
         { title: 'Vertrauliche Spur', body: 'Beratung steht in einer Spur namens Vertraulich, ohne Terminart und ohne Behandelnde.' },
         { title: 'Sicht der Behandelnden', body: 'Dr. Kessler sieht nur ihre eigenen Termine, mit allen Angaben.' },
       ],
@@ -125,7 +125,7 @@ export const demo: Text['demo'] = {
         { title: 'Finden und buchen', body: 'Eine Person nach Name oder ID suchen, auswählen und eine freie Zeit buchen. Jede Terminart steht zur Wahl, auch Beratung.' },
         { title: 'Stornieren nach der Frist', body: 'Den Termin heute um 11:30 bei Dr. Kessler öffnen und stornieren. Der Empfang darf auch innerhalb der 24 Stunden stornieren.' },
         { title: 'Ändern nach der Frist', body: 'Den Termin heute um 10:30 bei Dr. Haddad öffnen und Zeit ändern wählen. Die Terminart bleibt fest.' },
-        { title: 'Bestätigung an die Person', body: 'Den Beratungstermin um 11:00 stornieren, dann Protokolle öffnen. Zu jeder Aktion gibt es eine Bestätigung, und die zur Beratung nennt keine Terminart.' },
+        { title: 'Bestätigung an die Person', body: 'Den Beratungstermin um 11:00 in der Spur Vertraulich stornieren, dann Protokolle öffnen. Zu jeder Aktion gibt es eine Bestätigung, und die zur Beratung nennt keine Terminart.' },
       ],
     },
   },

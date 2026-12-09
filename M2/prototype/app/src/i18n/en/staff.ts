@@ -14,7 +14,6 @@ export const staff = {
     empty: 'Choose an appointment in the schedule to see its details.',
     with: (type: string, clinician: string) => `${type}, ${clinician}`,
     when: (day: string, from: string, to: string) => `${day}, ${from} to ${to}`,
-    status: 'Status',
     change: 'Change time',
     cancel: 'Cancel appointment',
     confirmTitle: 'Cancel this appointment?',

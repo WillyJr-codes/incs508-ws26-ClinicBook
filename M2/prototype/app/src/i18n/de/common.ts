@@ -19,7 +19,6 @@ export const common: Text['common'] = {
     counseling: { name: 'Beratungs\u00ADgespräch', by: 'Psychologin' },
   },
   minutes: (n) => `${n} Min.`,
-  status: { booked: 'Gebucht', canceled: 'Abgesagt' },
   confidential: 'Vertraulich',
   emergency: 'Nicht für Notfälle, rufen Sie die 112 an.',
   upcomingCount: (n) => `${n} bevorstehend`,

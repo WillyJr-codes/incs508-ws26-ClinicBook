@@ -23,7 +23,6 @@ export function scheduleFor(w: World, viewer: User, day: number): ScheduleRow[] 
         start: a.start,
         end: endOf(a),
         patientName: w.users.find((u) => u.id === a.patientId)?.name ?? '',
-        status: a.status,
         type: hidden ? null : a.type,
         clinicianId: hidden ? null : a.clinicianId,
       };

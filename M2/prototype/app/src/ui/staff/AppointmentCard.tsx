@@ -16,6 +16,7 @@ export function AppointmentCard(props: { row: ScheduleRow | null }) {
   const [confirming, setConfirming] = useState(false);
   const [notice, setNotice] = useState<Notice | null>(null);
   const keepRef = useRef<HTMLButtonElement>(null);
+  const noticeRef = useRef<HTMLDivElement>(null);
   const confirmId = useId();
 
   // Choosing another appointment starts clean. A cancel removes the row, so its notice stays until the next choice.
@@ -53,11 +54,10 @@ export function AppointmentCard(props: { row: ScheduleRow | null }) {
     card = (
       <div className="card">
         <span className="lab">{label}</span>
-        <b className="x">{row.patientName}</b>
+        <h2 className="x">{row.patientName}</h2>
         <span>{c.when(fmt.day(row.start), fmt.time(row.start), fmt.time(row.end))}</span>
-        <span>{c.status}: <b>{text.common.status[row.status]}</b></span>
 
-        <button type="button" className="btn" onClick={() => go(`change/${appointment.id}`)}>{c.change}</button>
+        <button type="button" className={confirming ? 'btn' : 'go'} onClick={() => go(`change/${appointment.id}`)}>{c.change}</button>
         <button type="button" className="btn" disabled={confirming} onClick={() => setConfirming(true)}>{c.cancel}</button>
 
         {confirming ? (
@@ -68,7 +68,11 @@ export function AppointmentCard(props: { row: ScheduleRow | null }) {
               type="button"
               className="go mt-3 py-3 text-[15px]"
               onClick={() => {
-                if (perform((w) => cancel(w, user.id, appointment.id), c.done.canceled)) setConfirming(false);
+                // The card empties after a cancel, so focus moves to the notice instead of falling back to the page.
+                if (perform((w) => cancel(w, user.id, appointment.id), c.done.canceled)) {
+                  setConfirming(false);
+                  noticeRef.current?.focus();
+                }
               }}
             >
               {c.confirmYes}
@@ -83,7 +87,7 @@ export function AppointmentCard(props: { row: ScheduleRow | null }) {
   return (
     <>
       {card}
-      <div role="status">
+      <div ref={noticeRef} role="status" tabIndex={-1}>
         {notice ? (
           <div className={`done ${notice.ok ? '' : 'bg-ems text-em'}`}>
             <Icon name={notice.ok ? 'check' : 'warning'} />

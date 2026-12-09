@@ -92,7 +92,6 @@ export function ScheduleGrid(props: {
               const className = [
                 'ap',
                 lane.confidential ? 'conf' : `c${i % 3}`,
-                row.status === 'canceled' ? 'opacity-60' : '',
               ].join(' ');
               const style = {
                 top: (minutesOfDay(row.start) - GRID_START) * PX_PER_MINUTE + 1,
@@ -103,11 +102,11 @@ export function ScheduleGrid(props: {
               };
               const times = `${fmt.time(row.start)}-${fmt.time(row.end)}`;
               // A narrow lane cuts the text short, so the tooltip holds all of it.
-              const title = `${times} ${row.patientName}, ${kind}, ${text.common.status[row.status]}`;
+              const title = `${times} ${row.patientName}, ${kind}`;
               const body = (
                 <>
                   <span><b>{times} {row.patientName}</b></span>
-                  <span><i>{kind}</i><em>{text.common.status[row.status]}</em></span>
+                  <span><i>{kind}</i></span>
                 </>
               );
               return props.onSelect ? (

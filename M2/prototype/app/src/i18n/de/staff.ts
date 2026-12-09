@@ -15,7 +15,6 @@ export const staff: Text['staff'] = {
     empty: 'Wählen Sie im Terminplan einen Termin, um die Details zu sehen.',
     with: (type, clinician) => `${type}, ${clinician}`,
     when: (day, from, to) => `${day}, ${from} bis ${to} Uhr`,
-    status: 'Status',
     change: 'Zeit ändern',
     cancel: 'Termin stornieren',
     confirmTitle: 'Diesen Termin stornieren?',

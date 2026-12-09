@@ -93,7 +93,6 @@ export interface ScheduleRow {
   start: number;
   end: number;
   patientName: string;
-  status: Status;
   type: TypeId | null;
   clinicianId: string | null;
 }

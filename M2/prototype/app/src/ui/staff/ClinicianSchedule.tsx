@@ -18,9 +18,9 @@ export function ClinicianSchedule() {
 
   useViewLog(`schedule ${isoDay(day)}`);
 
-  // Today the next one is the first booked visit that has not started; another day, the first booked visit.
+  // Today the next one is the first visit that has not started; another day, the first visit.
   const from = isToday ? world.now : day;
-  const next = rows.find((r) => r.status === 'booked' && r.start >= from) ?? null;
+  const next = rows.find((r) => r.start >= from) ?? null;
   const c = text.staff.clinician;
 
   const panel = (

@@ -101,7 +101,7 @@ export const demo = {
     F2: {
       name: 'F2 Change or cancel',
       steps: [
-        { title: 'Cancel', body: 'Cancel the Friday booking. The time becomes free at once and a confirmation lands in the Outbox.' },
+        { title: 'Cancel', body: 'Cancel the Friday booking. The time becomes free at once and a confirmation lands in the Outbox under Logs.' },
         { title: 'Change', body: 'Change a booking. The type stays fixed and only valid times are offered.' },
         { title: 'Change that fails', body: 'Switch on "Another user takes this time" and change a booking. It is refused and the original stays.' },
         { title: 'Confidential confirmation', body: 'Cancel or change the counseling booking, then open Logs. The confirmation names date, time and clinician, but no type.' },
@@ -116,7 +116,7 @@ export const demo = {
     F4: {
       name: 'F4 Schedules',
       steps: [
-        { title: 'Reception schedule', body: 'One lane per clinician, with start, end, patient, type and status. The day picker also reaches back into the past.' },
+        { title: 'Reception schedule', body: 'One lane per clinician, with start, end, patient and type. The day picker also reaches back into the past.' },
         { title: 'Confidential lane', body: 'Counseling sits in a lane named Confidential, with no type and no clinician.' },
         { title: 'Clinician view', body: 'Dr. Kessler sees only her own appointments, with full detail.' },
       ],
@@ -127,7 +127,7 @@ export const demo = {
         { title: 'Find and book', body: 'Search a patient by name or ID, pick one and book a free time. Every type is offered, counseling included.' },
         { title: 'Cancel after the cutoff', body: 'Open the 11:30 booking with Dr. Kessler today and cancel it. Reception may cancel inside the 24 hours.' },
         { title: 'Change after the cutoff', body: 'Open the 10:30 booking with Dr. Haddad today and choose Change time. The type stays fixed.' },
-        { title: 'Confirmation to the patient', body: 'Cancel the 11:00 counseling booking, then open Logs. Each action sent a confirmation, and the counseling one names no type.' },
+        { title: 'Confirmation to the patient', body: 'Cancel the 11:00 counseling booking in the Confidential lane, then open Logs. Each action sent a confirmation, and the counseling one names no type.' },
       ],
     },
   },

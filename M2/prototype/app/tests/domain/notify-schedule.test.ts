@@ -66,7 +66,7 @@ describe('schedule views and audit', () => {
     const rows = scheduleFor(w, user(w, 'r-jana'), day);
     expect(new Set(rows.map((r) => r.clinicianId).filter(Boolean)).size).toBe(3);
     expect(rows.map((r) => r.start)).toEqual([...rows.map((r) => r.start)].sort((a, b) => a - b));
-    expect(rows.find((r) => r.patientName === 'Ben Koch')).toMatchObject({ type: 'general', clinicianId: 'c-kessler', status: 'booked', end: at(0, 9, 45) });
+    expect(rows.find((r) => r.patientName === 'Ben Koch')).toMatchObject({ type: 'general', clinicianId: 'c-kessler', end: at(0, 9, 45) });
   });
 
   it('reception sees neither type nor clinician of a confidential appointment', () => {

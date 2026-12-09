@@ -30,9 +30,10 @@ export function Tour() {
   const card = useRef<HTMLElement>(null);
   const t = text.demo.tour;
 
+  // Picking a path unmounts the picker button, so the card takes focus again.
   useEffect(() => {
     if (tour.open) card.current?.focus();
-  }, [tour.open]);
+  }, [tour.open, tour.feature]);
 
   if (!tour.open) return null;
 

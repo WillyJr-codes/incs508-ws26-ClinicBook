@@ -25,7 +25,7 @@ export function QuickGuide() {
           <Icon name="print" />{g.print}
         </button>
       </div>
-      <div className="st-guide grid gap-4 md:grid-cols-2">
+      <div className="st-guide grid gap-4 md:grid-cols-2 md:[&>section:last-child:nth-child(odd)]:col-span-2">
         {sections.map((section) => (
           <section key={section.title} className="rounded-[14px] bg-soft p-5 shadow-[inset_0_0_0_1px_var(--line)]">
             <h2>{section.title}</h2>

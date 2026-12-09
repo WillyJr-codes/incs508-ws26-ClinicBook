@@ -18,7 +18,6 @@ export const common = {
     counseling: { name: 'Counseling session', by: 'psychologist' },
   },
   minutes: (n: number) => `${n} min`,
-  status: { booked: 'Booked', canceled: 'Canceled' },
   confidential: 'Confidential',
   emergency: 'Not for emergencies, call 112.',
   upcomingCount: (n: number) => `${n} upcoming`,
