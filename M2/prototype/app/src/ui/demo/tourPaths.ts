@@ -16,6 +16,7 @@ export const tourPaths: Record<TourFeature, TourStep[]> = {
     { user: 'p-lena', route: 'appointments', reqs: ['R06'] },
     { user: 'p-lena', route: 'appointments', reqs: ['R07'] },
     { user: 'p-lena', route: 'appointments', reqs: ['R08'] },
+    { user: 'p-lena', route: 'appointments', reqs: ['R22'] },
   ],
   F3: [
     { user: 'p-lena', route: 'reminders', reqs: ['R09', 'R10'] },
@@ -28,6 +29,12 @@ export const tourPaths: Record<TourFeature, TourStep[]> = {
   F5: [
     { user: 'r-jana', route: 'schedule', reqs: ['R14'] },
     { user: 'p-nils', route: 'book', reqs: ['R15'] },
+  ],
+  F6: [
+    { user: 'r-jana', route: 'book-for', reqs: ['R16', 'R17'] },
+    { user: 'r-jana', route: 'schedule', reqs: ['R18'] },
+    { user: 'r-jana', route: 'schedule', reqs: ['R19'] },
+    { user: 'r-jana', route: 'schedule', reqs: ['R20'] },
   ],
 };
 

@@ -1,10 +1,10 @@
 // The only list of requirement IDs in the prototype. The Requirements screen, the guided tour and the table in
-// M1/prototype/README.md are all generated from it. It has no runtime imports, so Node can load it directly
+// M2/prototype/README.md are all generated from it. It has no runtime imports, so Node can load it directly
 // (scripts/trace-table.mjs). Cutting the list down needs an edit here and nowhere else.
 
 export type Level = 'implemented' | 'simulated';
-/** F1 to F5 are the SRS features. */
-export type FeatureId = 'F1' | 'F2' | 'F3' | 'F4' | 'F5';
+/** F1 to F6 are the SRS features. */
+export type FeatureId = 'F1' | 'F2' | 'F3' | 'F4' | 'F5' | 'F6';
 export type Pair = { en: string; de: string };
 
 export interface Requirement {
@@ -59,6 +59,9 @@ export const requirements: Requirement[] = [
   req('R08', 'F2', 'implemented', 'change, runOnSlot', 'appointments', 'p-lena',
     ['Keep the original when the new slot fails', 'Ursprünglichen Termin behalten, wenn die neue Zeit scheitert'],
     ['Arm "another user takes this time", then change. The original stays.', '"Jemand anders bucht diese Zeit" aktivieren und ändern. Der alte Termin bleibt.']),
+  req('R22', 'F2', 'simulated', 'makeMessage, outbox', 'appointments', 'p-lena',
+    ['Confirm own cancel or change, no type if confidential', 'Eigene Stornierung oder Änderung bestätigen, ohne Terminart bei Beratung'],
+    ['Cancel the counseling booking on Tuesday 8 December, then open Logs. The confirmation in the Outbox names no type.', 'Den Beratungstermin am Dienstag, 8. Dezember stornieren, dann Protokolle öffnen. Die Bestätigung im Postausgang nennt keine Terminart.']),
 
   req('R09', 'F3', 'simulated', 'advance, outbox', 'reminders', 'p-lena',
     ['Reminder 24 hours before', 'Erinnerung 24 Stunden vorher'],
@@ -77,6 +80,22 @@ export const requirements: Requirement[] = [
     ['Confidential in place of type and clinician', 'Vertraulich statt Terminart und Behandelnde'],
     ['A counseling row shows the word Confidential in both fields.', 'Eine Beratungszeile zeigt in beiden Feldern das Wort Vertraulich.']),
 
+  req('R16', 'F6', 'implemented', 'BookForPatient', 'book-for', 'r-jana',
+    ['Reception finds a patient by name or ID', 'Empfang findet Patienten nach Name oder ID'],
+    ['Type a name or an ID such as p-lena; the matching patients appear.', 'Einen Namen oder eine ID wie p-lena eingeben; die passenden Personen erscheinen.']),
+  req('R17', 'F6', 'implemented', 'book, BookForPatient', 'book-for', 'r-jana',
+    ['Reception books any type for a patient', 'Empfang bucht jede Terminart für Patienten'],
+    ['Pick Lena and book a free time. Counseling is offered too.', 'Lena wählen und eine freie Zeit buchen. Beratung steht auch zur Wahl.']),
+  req('R18', 'F6', 'implemented', 'cancel, AppointmentCard', 'schedule', 'r-jana',
+    ['Reception cancels at any time', 'Empfang storniert jederzeit'],
+    ['Open the 11:30 booking with Dr. Kessler today and cancel it, inside the 24 hours.', 'Den Termin heute um 11:30 bei Dr. Kessler öffnen und stornieren, innerhalb der 24 Stunden.']),
+  req('R19', 'F6', 'implemented', 'change, ReceptionChange', 'schedule', 'r-jana',
+    ['Reception changes at any time', 'Empfang ändert jederzeit'],
+    ['Open the 10:30 booking with Dr. Haddad today, choose Change time and pick a free time of the same type.', 'Den Termin heute um 10:30 bei Dr. Haddad öffnen, Zeit ändern wählen und eine freie Zeit derselben Terminart nehmen.']),
+  req('R20', 'F6', 'simulated', 'record, makeMessage, outbox', 'schedule', 'r-jana',
+    ['Confirm reception actions, no type if confidential', 'Aktionen des Empfangs bestätigen, ohne Terminart bei Beratung'],
+    ['Cancel the 11:00 counseling booking today, then open Logs. The Outbox has a confirmation with no type.', 'Den Beratungstermin heute um 11:00 stornieren, dann Protokolle öffnen. Im Postausgang steht eine Bestätigung ohne Terminart.']),
+
   req('R14', 'F5', 'implemented', 'recordAttended, recordNoShow', 'schedule', 'r-jana',
     ['Only reception records attendance', 'Nur der Empfang erfasst Anwesenheit'],
     ['Record attended or no-show in the side card.', 'In der Seitenkarte Erschienen oder Nicht erschienen erfassen.']),
@@ -86,4 +105,4 @@ export const requirements: Requirement[] = [
 ];
 
 export const levels: Level[] = ['implemented', 'simulated'];
-export const features: FeatureId[] = ['F1', 'F2', 'F3', 'F4', 'F5'];
+export const features: FeatureId[] = ['F1', 'F2', 'F3', 'F4', 'F5', 'F6'];

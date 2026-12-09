@@ -65,6 +65,7 @@ export const demo: Text['demo'] = {
       F3: 'F3 Erinnerungen',
       F4: 'F4 Pläne für Empfang und Behandelnde',
       F5: 'F5 Nichterscheinen',
+      F6: 'F6 Buchung am Empfang',
     },
     count: (shown, total) => `${shown} von ${total} angezeigt`,
     where: 'Wo',
@@ -102,6 +103,7 @@ export const demo: Text['demo'] = {
         { title: 'Stornieren', body: 'Den Termin am Freitag stornieren. Die Zeit wird sofort frei und eine Bestätigung landet im Postausgang.' },
         { title: 'Ändern', body: 'Einen Termin ändern. Die Terminart bleibt fest und nur gültige Zeiten stehen zur Wahl.' },
         { title: 'Änderung, die scheitert', body: '"Jemand anders bucht diese Zeit" einschalten und einen Termin ändern. Die Änderung wird abgelehnt und der alte Termin bleibt.' },
+        { title: 'Vertrauliche Bestätigung', body: 'Den Beratungstermin stornieren oder ändern, dann Protokolle öffnen. Die Bestätigung nennt Datum, Uhrzeit und Behandelnde, aber keine Terminart.' },
       ],
     },
     F3: {
@@ -123,6 +125,15 @@ export const demo: Text['demo'] = {
       steps: [
         { title: 'Anwesenheit erfassen', body: 'Einen Termin in der Seitenkarte öffnen. Nicht erschienen ist erst nach der Wartezeit möglich. Mit der Uhr freischalten.' },
         { title: 'Gesperrte Person', body: 'Nils hat zu viele Nichterscheinen. Die Buchungsseite zeigt das Ende der Sperre und den Weg über den Empfang.' },
+      ],
+    },
+    F6: {
+      name: 'F6 Buchung am Empfang',
+      steps: [
+        { title: 'Finden und buchen', body: 'Eine Person nach Name oder ID suchen, auswählen und eine freie Zeit buchen. Jede Terminart steht zur Wahl, auch Beratung.' },
+        { title: 'Stornieren nach der Frist', body: 'Den Termin heute um 11:30 bei Dr. Kessler öffnen und stornieren. Der Empfang darf auch innerhalb der 24 Stunden stornieren.' },
+        { title: 'Ändern nach der Frist', body: 'Den Termin heute um 10:30 bei Dr. Haddad öffnen und Zeit ändern wählen. Die Terminart bleibt fest.' },
+        { title: 'Bestätigung an die Person', body: 'Den Beratungstermin um 11:00 stornieren, dann Protokolle öffnen. Zu jeder Aktion gibt es eine Bestätigung, und die zur Beratung nennt keine Terminart.' },
       ],
     },
   },

@@ -5,20 +5,22 @@ import { demo as en } from '../src/i18n/en/demo';
 import { demo as de } from '../src/i18n/de/demo';
 import srs from '../../../SRS.md?raw';
 
-const total = 15;
-const id = (n: number) => `R${String(n).padStart(2, '0')}`;
-const expectedIds = Array.from({ length: total }, (_, i) => id(i + 1));
+const idsIn = (pattern: RegExp) => [...srs.matchAll(pattern)].map((m) => m[1]);
+const activeIds = idsIn(/^(?:\[(?:new|modified)\] )?(R\d{2}) \(/gm);
+const deletedIds = idsIn(/^\[deleted\] (R\d{2}) \(/gm);
+const traceIds = requirements.map((r) => r.id);
 
 describe('traceability list', () => {
-  it('has each of R01 to R15 exactly once', () => {
-    const ids = requirements.map((r) => r.id);
-    expect(new Set(ids).size).toBe(ids.length);
-    expect([...ids].sort()).toEqual(expectedIds);
+  it('lists each ID once', () => {
+    expect(new Set(traceIds).size).toBe(traceIds.length);
   });
 
-  it('only lists IDs that the SRS defines, and the SRS defines no ID the list lacks', () => {
-    const inSrs = [...srs.matchAll(/^(?:\[(?:new|modified|deleted)\] )?(R\d{2}) \(/gm)].map((m) => m[1]);
-    expect([...new Set(inSrs)].sort()).toEqual(expectedIds);
+  it('lists exactly the active requirements of the SRS', () => {
+    expect([...traceIds].sort()).toEqual([...activeIds].sort());
+  });
+
+  it('lists no requirement that the SRS marks as deleted', () => {
+    for (const rid of deletedIds) expect(traceIds).not.toContain(rid);
   });
 
   it('gives every entry a title and an explanation in both languages', () => {
@@ -44,9 +46,9 @@ describe('traceability list', () => {
 });
 
 describe('guided tour', () => {
-  it('names only requirements that exist', () => {
+  it('names only requirements in the traceability list', () => {
     for (const steps of Object.values(tourPaths)) {
-      for (const step of steps) for (const rid of step.reqs) expect(expectedIds).toContain(rid);
+      for (const step of steps) for (const rid of step.reqs) expect(traceIds).toContain(rid);
     }
   });
 

@@ -68,6 +68,7 @@ export const demo = {
       F3: 'F3 Reminders',
       F4: 'F4 Reception and clinician schedules',
       F5: 'F5 No-shows',
+      F6: 'F6 Reception booking',
     },
     count: (shown: number, total: number) => `${shown} of ${total} shown`,
     where: 'Where',
@@ -105,6 +106,7 @@ export const demo = {
         { title: 'Cancel', body: 'Cancel the Friday booking. The time becomes free at once and a confirmation lands in the Outbox.' },
         { title: 'Change', body: 'Change a booking. The type stays fixed and only valid times are offered.' },
         { title: 'Change that fails', body: 'Switch on "Another user takes this time" and change a booking. It is refused and the original stays.' },
+        { title: 'Confidential confirmation', body: 'Cancel or change the counseling booking, then open Logs. The confirmation names date, time and clinician, but no type.' },
       ],
     },
     F3: {
@@ -126,6 +128,15 @@ export const demo = {
       steps: [
         { title: 'Record attendance', body: 'Open a booking in the side card. No-show is available only after the waiting time. Move the clock to enable it.' },
         { title: 'Blocked patient', body: 'Nils has too many no-shows. The booking screen shows the end of the block and the reception route.' },
+      ],
+    },
+    F6: {
+      name: 'F6 Reception booking',
+      steps: [
+        { title: 'Find and book', body: 'Search a patient by name or ID, pick one and book a free time. Every type is offered, counseling included.' },
+        { title: 'Cancel after the cutoff', body: 'Open the 11:30 booking with Dr. Kessler today and cancel it. Reception may cancel inside the 24 hours.' },
+        { title: 'Change after the cutoff', body: 'Open the 10:30 booking with Dr. Haddad today and choose Change time. The type stays fixed.' },
+        { title: 'Confirmation to the patient', body: 'Cancel the 11:00 counseling booking, then open Logs. Each action sent a confirmation, and the counseling one names no type.' },
       ],
     },
   },

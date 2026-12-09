@@ -1,5 +1,5 @@
-// Writes the traceability table into M1/prototype/README.md, between the trace markers.
-// Run from M1/prototype/app: node scripts/trace-table.mjs      (rewrites the README)
+// Writes the traceability table into M2/prototype/README.md, between the trace markers.
+// Run from M2/prototype/app: node scripts/trace-table.mjs      (rewrites the README)
 //                            node scripts/trace-table.mjs --print   (prints the table only)
 // Node strips the TypeScript types itself; requirements.ts has no runtime imports for that reason.
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -31,5 +31,5 @@ if (process.argv.includes('--print')) {
   const to = readme.indexOf(end);
   if (from === -1 || to === -1 || to < from) throw new Error(`README.md needs ${start} and ${end} markers, in that order.`);
   writeFileSync(readmeUrl, `${readme.slice(0, from + start.length)}\n${table}\n${readme.slice(to)}`);
-  console.log(`Wrote ${requirements.length} rows to M1/prototype/README.md`);
+  console.log(`Wrote ${requirements.length} rows to M2/prototype/README.md`);
 }
