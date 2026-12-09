@@ -54,7 +54,7 @@ export function ReceptionSchedule() {
     <Shell
       nav={receptionNav(text)}
       panelLabel={text.staff.schedule.panelLabel}
-      panel={<div ref={panelRef} className="flex flex-col gap-3.5"><AppointmentCard row={selected} /></div>}
+      panel={<div ref={panelRef} className="flex scroll-mb-[84px] flex-col gap-3.5"><AppointmentCard row={selected} /></div>}
     >
       <h1 className="mb-4">{text.staff.schedule.title}</h1>
       <div className="st flex-wrap">

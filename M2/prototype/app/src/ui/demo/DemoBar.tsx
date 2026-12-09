@@ -44,7 +44,7 @@ export function DemoBar() {
       <div className="demo" role="group" aria-label={t.label}>
         <b className="font-semibold">{t.label}</b>
         <p className="ml-3 flex items-baseline gap-2">
-          <small className="sr-only text-white/70 sm:not-sr-only">{t.clock}</small>
+          <small className="sr-only text-[13px] text-white/70 sm:not-sr-only">{t.clock}</small>
           <time dateTime={new Date(world.now).toISOString()} className="font-semibold">{fmt.dayTime(world.now)}</time>
         </p>
 

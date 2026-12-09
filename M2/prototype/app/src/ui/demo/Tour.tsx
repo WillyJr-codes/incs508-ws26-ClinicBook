@@ -35,6 +35,23 @@ export function Tour() {
     if (tour.open) card.current?.focus();
   }, [tour.open, tour.feature]);
 
+  // On a phone the card covers the top of the page, so the page moves down by the card's height while it is open.
+  useEffect(() => {
+    const el = card.current;
+    if (!tour.open || !el) return;
+    const phone = window.matchMedia('(max-width: 639px)');
+    const root = document.documentElement.style;
+    const update = () => root.setProperty('--tour-h', phone.matches ? `${el.offsetHeight + 8}px` : '0px');
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+    phone.addEventListener('change', update);
+    return () => {
+      observer.disconnect();
+      phone.removeEventListener('change', update);
+      root.removeProperty('--tour-h');
+    };
+  }, [tour.open]);
+
   if (!tour.open) return null;
 
   const showStep = (feature: TourFeature, step: number) => {
@@ -78,16 +95,18 @@ export function Tour() {
       </div>
 
       {feature && copy ? (
-        <div aria-live="polite">
-          <h2 className="mb-0 mt-1">{copy.title}</h2>
-          {!collapsed && (
-            <>
-              <p className="mt-1 text-sm">{copy.body}</p>
-              <p className="mt-2 text-[13px] text-mut">
-                {t.shows}: {steps[tour.step].reqs.join(', ')}
-              </p>
-            </>
-          )}
+        <div>
+          <div aria-live="polite">
+            <h2 className="mb-0 mt-1">{copy.title}</h2>
+            {!collapsed && (
+              <>
+                <p className="mt-1 text-sm">{copy.body}</p>
+                <p className="mt-2 text-[13px] text-mut">
+                  {t.shows}: {steps[tour.step].reqs.join(', ')}
+                </p>
+              </>
+            )}
+          </div>
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <button type="button" className={`${textButton} border border-edge hover:bg-acti disabled:opacity-50`} disabled={tour.step === 0} onClick={() => showStep(feature, tour.step - 1)}>
               {t.back}

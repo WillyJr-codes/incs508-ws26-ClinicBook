@@ -54,10 +54,10 @@ export function Appointments() {
                     <>
                       <span className="mt-1 text-[14px] text-mut">{t.cutoff(fmt.dayTime(changeCutoff(a)))}</span>
                       {confirming === a.id ? (
-                        <div role="group" aria-label={t.confirm(fmt.dayTime(a.start))} className="mt-3 flex flex-wrap items-center gap-3 rounded-xl bg-white p-4 shadow-[inset_0_0_0_1px_var(--edge)]">
-                          <span className="flex-1 font-medium">{t.confirm(fmt.dayTime(a.start))}</span>
+                        <div role="group" aria-label={t.confirm(fmt.dayTime(a.start))} className="mt-3 flex flex-col gap-3 rounded-xl bg-white p-4 shadow-[inset_0_0_0_1px_var(--edge)] sm:flex-row sm:flex-wrap sm:items-center">
+                          <span className="font-medium sm:flex-1">{t.confirm(fmt.dayTime(a.start))}</span>
                           <button className="btn" autoFocus onClick={() => setConfirming(null)}>{t.confirmNo}</button>
-                          <button className="btn" onClick={() => doCancel(a)}>{t.confirmYes}</button>
+                          <button className="go mt-0 px-4 py-2.5 sm:w-auto" onClick={() => doCancel(a)}>{t.confirmYes}</button>
                         </div>
                       ) : (
                         <div className="mt-3 flex flex-wrap gap-2">

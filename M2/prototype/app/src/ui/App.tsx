@@ -74,8 +74,8 @@ export function App() {
       <DocumentLanguage />
       <SkipLink />
       <DemoBar />
-      <Tour />
       <Screen />
+      <Tour />
     </AppProvider>
   );
 }
