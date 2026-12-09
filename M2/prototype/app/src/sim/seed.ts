@@ -14,8 +14,8 @@ const patient = (id: string, name: string, status: 'student' | 'employee'): User
 const clinicians: Clinician[] = [
   { id: 'c-kessler', name: 'Dr. Miriam Kessler', role: 'physician' },
   { id: 'c-haddad', name: 'Dr. Samir Haddad', role: 'physician' },
-  { id: 'c-nurse', name: 'UHC nurse', role: 'nurse' },
-  { id: 'c-lindgren', name: 'Ms. Eva Lindgren', role: 'psychologist' },
+  { id: 'c-nurse', name: 'Anna Berger', role: 'nurse' },
+  { id: 'c-lindgren', name: 'Eva Lindgren', role: 'psychologist' },
 ];
 
 /** The sample users a reviewer can sign in as. The other patients only fill the schedule. */

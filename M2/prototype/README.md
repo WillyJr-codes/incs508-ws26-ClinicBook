@@ -37,7 +37,7 @@ The login page lists these people and shows what the university login would hand
 | Jonas Weber (`p-jonas`) | Employee | No bookings. Use for booking from scratch. |
 | Jana Novak (`r-jana`) | Reception | Day schedule of all clinicians, booking for patients, cancel and change of any booking. |
 | Dr. Miriam Kessler (`u-kessler`) | Clinician | MediDesk block from 12:00 on Wed 2 Dec. |
-| Dr. Samir Haddad, UHC nurse, Ms. Eva Lindgren | Clinicians | Other lanes of the schedule. |
+| Dr. Samir Haddad, Anna Berger (nurse), Eva Lindgren (psychologist) | Clinicians | Other lanes of the schedule. |
 
 The simulated clock starts on Monday 30 November 2026, 10:20.
 

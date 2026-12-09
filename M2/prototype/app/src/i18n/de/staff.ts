@@ -1,7 +1,7 @@
 import type { Text } from '../en';
 
 export const staff: Text['staff'] = {
-  nav: { schedule: 'Terminplan', bookFor: 'Buchen', guide: 'Kurzanleitung', mySchedule: 'Mein Terminplan' },
+  nav: { schedule: 'Terminplan', bookFor: 'Für Patient buchen', guide: 'Kurzanleitung', mySchedule: 'Mein Terminplan' },
   days: { group: 'Tag wählen', today: 'Heute', now: (time) => `Jetzt ${time}` },
   schedule: {
     title: 'Terminplan',
@@ -48,14 +48,14 @@ export const staff: Text['staff'] = {
     panelLabel: 'Nächster Termin',
   },
   guide: {
-    title: 'Kurzanleitung für die Anmeldung',
-    lead: 'Eine Seite für den Empfang. Mit der Schaltfläche können Sie sie drucken.',
+    title: 'Kurzanleitung für den Empfang',
+    lead: 'Eine Seite, die Sie mit der Schaltfläche drucken können.',
     print: 'Anleitung drucken',
     sections: (v) => [
       {
         title: 'Den Tag ansehen',
         steps: [
-          'Öffnen Sie den Terminplan. Jede Spalte ist ein Behandler. Beratungen erscheinen in der Spalte Vertraulich.',
+          'Öffnen Sie den Terminplan. Jede Spalte gehört zu einer behandelnden Person. Beratungen erscheinen in der Spalte Vertraulich.',
           `Mit der Tagesleiste blicken Sie bis zu ${v.backDays} Tage zurück oder bis zu ${v.horizonDays} Tage voraus.`,
           'Wählen Sie einen Termin, um rechts die Details zu sehen.',
         ],
@@ -63,7 +63,7 @@ export const staff: Text['staff'] = {
       {
         title: 'Für einen Patienten buchen',
         steps: [
-          'Öffnen Sie Buchen und suchen Sie nach Name oder ID.',
+          'Öffnen Sie "Für Patient buchen" und suchen Sie nach Name oder ID.',
           'Wählen Sie den Patienten, dann die Terminart und eine Zeit.',
           'Beratung kann hier gewählt werden. Nach der Buchung erscheint sie als Vertraulich.',
         ],
@@ -71,10 +71,10 @@ export const staff: Text['staff'] = {
       {
         title: 'Ändern oder stornieren',
         steps: [
-          'Die Anmeldung kann jeden gebuchten Termin jederzeit ändern oder stornieren.',
+          'Der Empfang kann jeden gebuchten Termin jederzeit ändern oder stornieren.',
           'Wählen Sie den Termin, dann Zeit ändern oder Termin stornieren. Beim Stornieren müssen Sie bestätigen.',
           `Patienten können online bis ${v.cutoffHours} Stunden vor dem Beginn ändern oder stornieren.`,
-          'Bei einem vertraulichen Termin zeigt die Liste neuer Zeiten weder Art noch Behandler.',
+          'Bei einem vertraulichen Termin zeigt die Liste neuer Zeiten weder Art noch Behandelnde.',
         ],
       },
     ],

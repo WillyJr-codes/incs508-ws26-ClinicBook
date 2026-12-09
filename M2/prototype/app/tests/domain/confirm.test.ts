@@ -12,7 +12,7 @@ function expectConfidential(m: Message | undefined, kind: 'booked' | 'canceled' 
   expect(m).toMatchObject({ kind, patientId, type: null });
   expect(JSON.stringify(m)).not.toMatch(/counseling/i);
   for (const t of [en, de]) {
-    const text = t.demo.logs.message[kind]('Tue 8 Dec, 11:00', 'Ms. Eva Lindgren', m!.type ? t.common.types[m!.type].name : null);
+    const text = t.demo.logs.message[kind]('Tue 8 Dec, 11:00', 'Eva Lindgren', m!.type ? t.common.types[m!.type].name : null);
     expect(text).not.toContain(en.common.types.counseling.name);
     expect(text).not.toContain(de.common.types.counseling.name);
   }
