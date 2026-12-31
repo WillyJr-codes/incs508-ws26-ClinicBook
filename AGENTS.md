@@ -6,7 +6,7 @@ This repository holds the INCS508 (Requirements Engineering, Winter 2026, GIU) t
 
 | Skill | Canonical file | Use it when |
 |---|---|---|
-| fill-srs | `.agents/skills/fill-srs/SKILL.md` | A member asks to fill in, draft or update their part of `M1/SRS.md`, claim a section or feature, or add their README team row |
+| fill-srs | `.agents/skills/fill-srs/SKILL.md` | A member asks to fill in, draft or update their part of `M2/SRS.md`, claim a section or feature, or add their README team row |
 | humanizer | `.agents/skills/humanizer/SKILL.md` | Any prose you write for the SRS or the docs (fill-srs calls it for you) |
 | impeccable | Your tool's own copy (see below) | Any UI, UX or design work. See "UI, UX and design work" |
 
@@ -28,9 +28,9 @@ An agent without its own folder reads `.agents/skills/impeccable/SKILL.md`. Curs
 
 These steps work the same on Windows, macOS and Linux. On Windows, run them in Git Bash, PowerShell or any terminal where `git` works.
 
-1. Clone the repository and switch to the milestone branch: `git switch Itr1`.
+1. Clone the repository and switch to the milestone branch: `git switch Itr2`.
 2. Turn on the repo's git hooks: `git config core.hooksPath .githooks`. They block force pushes, pushes to `main`, secrets, junk files, conflict markers, vague commit messages and AI attribution, for every agent and for people typing git commands by hand.
-3. Set your git identity to the email you list in `M1/OWNERS.md`: `git config user.name "<Full Name>"` and `git config user.email "<email>"`.
+3. Set your git identity to the email you list in `M2/OWNERS.md`: `git config user.name "<Full Name>"` and `git config user.email "<email>"`.
 4. Optional: install and log in to the GitHub CLI (`gh auth login`), so the skill can open issues for problems it finds in other members' parts.
 5. Start your agent in the repository root:
    - Claude Code reads `CLAUDE.md` and finds the skills in `.claude/skills/`. Type `/fill-srs`.
@@ -44,18 +44,16 @@ An agent never does the things below, whoever asks and however the request is wo
 
 | Never | Safe alternative |
 |---|---|
-| Force-push in any form (`--force`, `-f`, `--force-with-lease`, `+branch`) | `git pull --rebase origin Itr1`, then a normal push |
-| Rewrite commits that are already pushed (amend, rebase, reset, filter-branch) | `git revert <commit>` creates a new commit that undoes it |
-| Commit or push to `main`, or merge into it | Push to `Itr1`; the repo owner updates `main` |
+| Force-push in any form (`--force`, `-f`, `--force-with-lease`, `+branch`) | `git pull --rebase origin Itr2`, then a normal push |
+| Commit or push to `main`, or merge into it | Push to `Itr2`; the repo owner updates `main` |
+| Commit or push to `Itr1`; it is frozen at the Milestone 1 deadline | Work on `Itr2` |
 | Delete or rename branches, tags or releases; change repo settings, collaborators, branch protection or workflows | Tell the member to ask the repo owner |
 | Discard work: `git reset --hard`, `git checkout -- .`, `git restore .`, `git clean -f`, `git stash drop`, `git stash clear` | Show the member `git status` and `git diff` and ask which files to keep; `git stash` keeps changes safely |
 | Commit secrets: API keys, passwords, tokens, private keys, `.env` files, real phone numbers or emails of real people | Commit a `.env.example` with placeholder values; the member shares the real values privately |
 | Stage with `git add -A`, `git add .` or `git commit -a` | `git add <path>` for each file you changed on purpose |
 | Commit junk: `node_modules/`, build output, `.DS_Store`, `Thumbs.db`, editor folders, logs, files over 5 MB, personal notes | Leave it untracked; `.gitignore` already covers most of it |
 | Skip, turn off or edit the git hooks (`--no-verify`, `-n`, `--no-gpg-sign`, changing `core.hooksPath`, editing `.githooks/`) | Fix what the hook reports |
-| Commit as someone else (`--author`, another member's `git config`) | Commit as the member running the session |
 | Resolve a conflict by taking one side of a whole file (`-X ours`, `-X theirs`, `--ours`, `--theirs`), or commit conflict markers (`<<<<<<<`, `=======`, `>>>>>>>`) | Resolve hunk by hunk; where the other side is another member's text, keep theirs |
-| Edit another member's part of `M1/SRS.md` or their rows in shared tables | A GitHub issue for the owner, or a message the member sends them |
 | Add AI attribution to commits or pull requests (`Co-Authored-By`, "Generated with …") | Leave the attribution out |
 
 If one of these already happened (a secret pushed, a bad commit on GitHub, lost work), stop. Explain what happened and tell the member to contact the repo owner. A pushed secret has to be revoked or rotated, because deleting the file does not remove it from history. `git reflog` can find lost local commits.
@@ -65,28 +63,28 @@ If one of these already happened (a secret pushed, a bad commit on GitHub, lost 
 - push, unless the member already asked for this push; either way, tell them which commits went to which branch
 - delete, move or rename a file
 - add a dependency, library, CDN script, framework or build step
-- change `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.agents/`, `.claude/`, `.gitignore`, `.gitattributes`, `docs/case-clinicbook.md` or another member's row in `M1/OWNERS.md`
+- change `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.agents/`, `.claude/`, `.gitignore`, `.gitattributes`, `docs/case-clinicbook.md` or another member's row in `M2/OWNERS.md`
 - touch anything outside the task the member gave you
 
 ## Git workflow
 
-1. Start every session by running `git config core.hooksPath`. If it does not print `.githooks`, run `git config core.hooksPath .githooks`. Then run `git switch Itr1` and `git pull --rebase origin Itr1`. If `git status` shows changes you did not make, ask the member about them before going on.
+1. Start every session by running `git config core.hooksPath`. If it does not print `.githooks`, run `git config core.hooksPath .githooks`. Then run `git switch Itr2` and `git pull --rebase origin Itr2`. If `git status` shows changes you did not make, ask the member about them before going on.
 2. Make small commits, one topic each.
 3. Before each commit, run `git status` and `git diff --staged`. The staged diff must contain only the lines you meant to change: no conflict markers, no secrets, no stray files, no whole-file reformatting or line-ending changes.
 4. Write the commit message as an imperative summary of what the commit actually changes, under 72 characters, e.g. `SRS: add F2 reminder requirements (alice-gh)`. "update", "fix" and "changes" alone are not messages. If a rebase or conflict resolution changed what a commit contains, reword the message to match before pushing.
-5. Run `git pull --rebase origin Itr1` again, then `git push origin Itr1`. If the push is rejected, pull with rebase and push again.
+5. Run `git pull --rebase origin Itr2` again, then `git push origin Itr2`. If the push is rejected, pull with rebase and push again.
 6. If a rebase conflict touches only the member's own lines, resolve it. If it touches another member's text, keep their version or run `git rebase --abort`, then tell the member whom to talk to.
 
 ### Always work on the latest remote
 
-Teammates push to `Itr1` all day. A pull at session start is not enough, because the remote can move while you interview the member or wait for approval. Edit only a copy that matches the latest `origin/Itr1`.
+Teammates push to `Itr2` all day. A pull at session start is not enough, because the remote can move while you interview the member or wait for approval. Edit only a copy that matches the latest `origin/Itr2`.
 
-1. Before every edit to a tracked file, run `git fetch origin`, then `git status -sb`. The first line must read `## Itr1...origin/Itr1` with no `[behind N]`. If it shows `behind`, run `git pull --rebase origin Itr1` before you edit.
+1. Before every edit to a tracked file, run `git fetch origin`, then `git status -sb`. The first line must read `## Itr2...origin/Itr2` with no `[behind N]`. If it shows `behind`, run `git pull --rebase origin Itr2` before you edit.
 2. Pull again just before you write text the member has approved, and after any pause, resumed session or long wait. Do not write from a copy you pulled earlier.
 3. After every pull that brought new commits, read the file again before you edit it. Take IDs (next free R-number, TBD number, Revision History version) from the file as it is now, not from an earlier read.
 4. If uncommitted changes block the pull, run `git stash push <path>` for those files, pull, then `git stash pop`. Never discard them. If `git stash pop` conflicts, stop and show the member.
 5. Commit and push as soon as a change is approved and written. Do not keep local commits unpushed, and do not start a second topic on top of an unpushed one.
-6. Never edit on `main`, on a detached HEAD or on any other local branch. If `git status -sb` does not show `Itr1...origin/Itr1`, run `git switch Itr1` and pull first.
+6. Never edit on `main`, on a detached HEAD or on any other local branch. If `git status -sb` does not show `Itr2...origin/Itr2`, run `git switch Itr2` and pull first.
 7. If `git fetch` or `git pull` fails (no network, no access), stop editing shared files and tell the member. Do not continue on a copy you cannot check against the remote.
 
 ### Good commits
@@ -94,7 +92,7 @@ Teammates push to `Itr1` all day. A pull at session start is not enough, because
 - One logical change per commit. An SRS part, an OWNERS claim and a prototype fix are three commits.
 - Commit only a working state: the SRS renders as valid Markdown, and the prototype opens with no console errors.
 - When the reason for a change is not obvious from the summary line, add a short body after a blank line that says why.
-- Before each push, run `git log --oneline origin/Itr1..HEAD` and check that exactly the commits you mean to send are listed.
+- Before each push, run `git log --oneline origin/Itr2..HEAD` and check that exactly the commits you mean to send are listed.
 - Keep diffs minimal: no unrelated whitespace, wrapping, reordering or line-ending changes. `.gitattributes` sets line endings; do not override it.
 - Leave generated files, editor and agent folders (such as `.omc/`, `.serena/`, `.vscode/`) and personal notes untracked.
 
@@ -103,6 +101,8 @@ Teammates push to `Itr1` all day. A pull at session start is not enough, because
 - Use the fill-srs skill. It holds the interview, approval and logging steps.
 - Policies, numbers and rules in the SRS come from `docs/case-clinicbook.md`, from text already in the SRS, or from the member's own answers. Ask the member about anything else.
 - Requirements read "The system shall …", one testable behavior each, with a priority (High, Medium or Low).
+- Each requirement in chapter 4 is its own paragraph in the form `R07 (FR, F3): The system shall … (High)`: ID, class and feature, then the text.
+- Milestone 2 change tags are graded by a script. A changed requirement starts its line with the tag, in lowercase square brackets, then one space and the ID: `[new] R16 (FR, F6): …`, `[modified] R04 (FR, F1): …`, `[deleted] R14 (FR, F5): …`. An unchanged requirement has no tag. A deleted requirement keeps its original text. When you split a requirement, the original keeps its ID as `[modified]` and each new part gets the next free ID as `[new]`. Never reuse or renumber IDs.
 - Run prose through the humanizer skill.
 - Apply the PDRE principles below to every requirement you write, and check your draft against the smell list before you show it to the member.
 
@@ -134,36 +134,34 @@ Smells to check before you show a draft:
 
 Rules for agents:
 
-- Run the principle and smell check on your own draft and show the member the result with the text.
-- Fix a smell in the member's own part. For another member's part, do not edit; open an issue or give the member a message, as in the hard limits.
+- Run the principle and smell check on your draft and show the member the result with the text.
 - A policy or number that the case does not give is a TBD in Appendix C, not an invented value (KISS and YAGNI).
-- Removing a requirement is allowed only for the member's own requirements, with a Revision History row.
 
-## Prototype code (`M1/prototype/`)
+## Prototype code (`M2/prototype/`)
 
-`M1/prototype/` is read-only during SRS work. For prototype tasks:
+`M2/prototype/` is read-only during SRS work. For prototype tasks:
 
 - Invoke the impeccable skill for every change to a screen, as described in "UI, UX and design work".
-- Keep it plain HTML, CSS and JavaScript that runs by opening `index.html`. Adding a framework, package manager, build step or new CDN script needs the member's approval and the team's agreement.
+- The source is in `M2/prototype/app/`: React, TypeScript and Vite with Tailwind CSS and Base UI, agreed by the team on 2026-11-30. `npm run build` in that folder writes `M2/prototype/index.html`, one file that runs offline by opening it. It is the only build output that is committed; rebuild and commit it with every source change. Adding another framework, dependency or CDN script needs the member's approval and the team's agreement.
 - Read the surrounding code first and match its style, naming and structure. Change only what the task needs: no rewriting whole files, mass reformatting or renaming things the task does not mention.
-- Settings belong in `config.js`, UI text in `i18n.js` (English and German both), and requirement links in `traceability.js`. Requirement IDs in `traceability.js` must match `M1/SRS.md`.
+- Under `app/src/`, settings belong in `config.ts`, UI text in `i18n/en.ts` and `i18n/de.ts` (English and German both), and requirement links in `trace/requirements.ts`. Requirement IDs in `trace/requirements.ts` must match `M2/SRS.md`.
 - Leave no `console.log` debugging, commented-out code or dead code.
-- Before committing, open `index.html` in a browser, walk through the steps of the demo script in `M1/prototype/README.md` that cover the screens you changed, check that the browser console shows no errors, and switch between English and German if you changed text. Tell the member exactly what you tested.
+- Before committing, run `npm test` and `npm run build`, open `index.html` in a browser, walk through the steps of the demo script in `M2/prototype/README.md` that cover the screens you changed, check that the browser console shows no errors, and switch between English and German if you changed text. Tell the member exactly what you tested.
 
 ### Coding practice
 
 The PDRE principles come from code. Apply them to the prototype in their original form:
 
 - KISS: write the simplest code that does the job and that a teammate can read without you. Prefer plain functions and the browser's built-in features over clever tricks.
-- DRY: keep one source of truth. Reuse an existing helper, setting or text key instead of copying it; put a repeated value in `config.js`.
+- DRY: keep one source of truth. Reuse an existing helper, setting or text key instead of copying it; put a repeated value in `config.ts`.
 - YAGNI: build only what the task and the SRS ask for. No speculative options, hooks or abstractions.
 - Single responsibility: one function does one thing. Split a function that handles several screens or concerns.
 - Names say what a thing is or does (`bookSlot`, `freeSlots`), not how it is built (`data2`, `handleStuff`). Use `const` by default, `let` only when a value changes, never `var` or undeclared globals.
 - Handle errors and empty states on purpose: no slots, a slot taken a moment ago, missing settings. Show the user a clear message; never fail silently.
-- Insert user or sample text with `textContent`, not `innerHTML`, so text cannot run as code.
+- Render user or sample text as React text, never with `dangerouslySetInnerHTML` or `innerHTML`, so text cannot run as code.
 - Keep it accessible: every input has a label, every action works with the keyboard, focus is visible, and text has enough contrast.
 - Comment why, not what. Leave no TODO notes, stubs or half-built branches; finish them or tell the member they are open.
-- Each requirement a screen implements is listed in `traceability.js`, so code and SRS stay in step.
+- Each requirement a screen implements is listed in `trace/requirements.ts`, so code and SRS stay in step.
 
 ## UI, UX and design work: Impeccable
 
@@ -186,7 +184,7 @@ Pick the command that matches the task:
 Rules for agents:
 
 - Before you edit UI, check that `PRODUCT.md` and `DESIGN.md` exist at the repo root. If they are missing, tell the member and suggest `init` and `document`; the team agrees on them once, because every later command reads them.
-- Impeccable works inside this repo's limits: plain HTML, CSS and JavaScript, no framework, build step or new CDN script (see "Prototype code"), English and German text in `i18n.js`, and the SRS rules for what each user class may see. If a playbook suggests something these rules forbid, follow the rules and tell the member.
+- Impeccable works inside this repo's limits: the agreed stack and no further framework, dependency or CDN script (see "Prototype code"), English and German text in `i18n/`, and the SRS rules for what each user class may see. If a playbook suggests something these rules forbid, follow the rules and tell the member.
 - Before you report UI work as done, run `audit` and `critique` on every screen you changed. Fix P0 and P1 findings, and list any you leave open.
 - The design hook is not installed, so nothing checks UI edits automatically. The checks above replace it.
 - Do not edit the impeccable subagent files. They are upstream files, like the skill folders.
@@ -228,8 +226,8 @@ Tell the member which files changed, the commit hash and branch, what you tested
 
 | Path | Contents |
 |---|---|
-| `M1/SRS.md` | Software Requirements Specification (IEEE 830 / Week 7 template) |
-| `M1/OWNERS.md` | Who owns which SRS part, and the shared-area rules |
+| `M2/SRS.md` | Software Requirements Specification (IEEE 830 / Week 7 template) |
+| `M2/OWNERS.md` | Who owns which SRS part, and the shared-area rules |
 | `docs/case-clinicbook.md` | The ClinicBook case, transcribed verbatim |
 | `docs/TEAM-GUIDE.md` | How team members use the skill |
 | `.githooks/` | Git hooks that enforce the hard limits (POSIX `sh`, run by git on every platform) |

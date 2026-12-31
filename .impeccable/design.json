@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T19:19:10.280017+00:00",
+  "title": "Design System: ClinicBook",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Overcast Ground",
+        "canonical": "#EAEDEC",
+        "tonalRamp": [
+          "#242827",
+          "#3B4541",
+          "#52605C",
+          "#6A7C76",
+          "#91A19C",
+          "#B2BDB9",
+          "#D3D9D7",
+          "#F2F3F2"
+        ]
+      },
+      "eucalyptus": {
+        "role": "primary",
+        "displayName": "Eucalyptus",
+        "canonical": "#4E605C",
+        "tonalRamp": [
+          "#242928",
+          "#394643",
+          "#50625E",
+          "#677F79",
+          "#8EA49F",
+          "#B0BFBC",
+          "#D2DAD9",
+          "#F1F3F3"
+        ]
+      },
+      "claret": {
+        "role": "secondary",
+        "displayName": "Claret",
+        "canonical": "#8A3048",
+        "tonalRamp": [
+          "#311B21",
+          "#5F2131",
+          "#842E45",
+          "#AA3B59",
+          "#CA6882",
+          "#DA95A7",
+          "#EAC2CD",
+          "#F6EFF1"
+        ]
+      },
+      "claret-tint": {
+        "role": "secondary",
+        "displayName": "Claret Tint",
+        "canonical": "#F6E4E9"
+      },
+      "claret-edge": {
+        "role": "secondary",
+        "displayName": "Claret Edge",
+        "canonical": "#E4BFC9"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#222A29",
+        "tonalRamp": [
+          "#242928",
+          "#394645",
+          "#506360",
+          "#677F7C",
+          "#8EA4A1",
+          "#B0BFBD",
+          "#D2DAD9",
+          "#F1F3F3"
+        ]
+      },
+      "tile-sage": {
+        "role": "tertiary",
+        "displayName": "Sage Tile",
+        "canonical": "#D5E0DA",
+        "tonalRamp": [
+          "#232A26",
+          "#36493F",
+          "#4C6758",
+          "#618471",
+          "#8AA898",
+          "#ADC2B7",
+          "#D0DCD6",
+          "#F1F3F2"
+        ]
+      },
+      "tile-lilac": {
+        "role": "tertiary",
+        "displayName": "Gray-Lilac Tile",
+        "canonical": "#DDDFE8",
+        "tonalRamp": [
+          "#22232B",
+          "#33384C",
+          "#484E6A",
+          "#5D6589",
+          "#858CAD",
+          "#AAAFC5",
+          "#CED1DE",
+          "#F1F1F4"
+        ]
+      },
+      "tile-slate": {
+        "role": "tertiary",
+        "displayName": "Slate-Blue Tile",
+        "canonical": "#D7E0E6",
+        "tonalRamp": [
+          "#21272C",
+          "#31434E",
+          "#455D6E",
+          "#58788D",
+          "#819EB1",
+          "#A7BBC8",
+          "#CDD8E0",
+          "#F0F3F4"
+        ]
+      },
+      "rail": {
+        "role": "neutral",
+        "displayName": "Rail Sage",
+        "canonical": "#D9E1DD",
+        "tonalRamp": [
+          "#242926",
+          "#384740",
+          "#4F6459",
+          "#658073",
+          "#8DA599",
+          "#AFC0B8",
+          "#D1DBD6",
+          "#F1F3F2"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page title."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Selected date and time in the booking panel."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section headings and the primary button label."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text, tabular numerals."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, rail items, toggles."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Details under names and tiles; the 13px floor."
+      }
+    },
+    "shadows": [
+      {
+        "name": "resting",
+        "value": "0 1px 2px rgb(34 42 41 / .10)",
+        "purpose": "Small controls, tiles, toggle thumbs."
+      },
+      {
+        "name": "raised",
+        "value": "0 1px 2px rgb(34 42 41 / .08), 0 8px 20px -6px rgb(34 42 41 / .18)",
+        "purpose": "Main sheet, cards, current rail item, hovered tiles."
+      },
+      {
+        "name": "dragged",
+        "value": "0 2px 4px rgb(34 42 41 / .10), 0 18px 36px -8px rgb(34 42 41 / .32)",
+        "purpose": "Visit tile in the hand, drag label, pinned phone bar."
+      }
+    ],
+    "motion": [
+      {
+        "name": "quick",
+        "value": ".15s",
+        "purpose": "Hover lift, background and shadow changes."
+      },
+      {
+        "name": "week-open",
+        "value": ".4s cubic-bezier(.16,1,.3,1)",
+        "purpose": "Day column opening in the week grid."
+      },
+      {
+        "name": "pop",
+        "value": ".3s cubic-bezier(.2,.8,.2,1)",
+        "purpose": "Time slot scale-in; all motion is off under reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "900px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one action in a card, such as confirming a booking.",
+      "html": "<button class=\"ds-go\">Book this time</button>",
+      "css": ".ds-go{display:flex;align-items:center;justify-content:center;width:100%;padding:15px;border-radius:14px;border:0;background:#4E605C;color:#fff;font:600 16px Onest,system-ui,sans-serif;box-shadow:inset 0 -2px 0 rgb(0 0 0/.18),0 8px 18px -6px rgb(78 96 92/.7);transition:transform .15s,background .15s;cursor:pointer}.ds-go:hover{background:#3F504C;transform:translateY(-2px)}.ds-go:active{transform:none}.ds-go:focus-visible{outline:2px solid #4E605C;outline-offset:2px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "A quiet action next to or under the primary one.",
+      "html": "<button class=\"ds-btn\">Cancel appointment</button>",
+      "css": ".ds-btn{padding:10px 14px;border:0;border-radius:11px;background:#fff;color:#222A29;font:500 15px Onest,system-ui,sans-serif;box-shadow:inset 0 0 0 1px #CCD5D2,0 1px 2px rgb(34 42 41/.10);transition:transform .15s,box-shadow .15s;cursor:pointer}.ds-btn:hover{transform:translateY(-1px);box-shadow:inset 0 0 0 1px #4E605C,0 1px 2px rgb(34 42 41/.08),0 8px 20px -6px rgb(34 42 41/.18)}.ds-btn:focus-visible{outline:2px solid #4E605C;outline-offset:2px}"
+    },
+    {
+      "name": "Free Time",
+      "kind": "chip",
+      "refersTo": "slot-free",
+      "description": "A bookable time, at least 44px tall; the chosen one fills with Eucalyptus.",
+      "html": "<button class=\"ds-s\">09:30</button> <button class=\"ds-s ds-on\" aria-pressed=\"true\">10:00</button>",
+      "css": ".ds-s{min-height:44px;min-width:84px;border:0;border-radius:11px;background:#fff;color:#222A29;font:600 14px Onest,system-ui,sans-serif;box-shadow:inset 0 0 0 1px #CCD5D2,inset 0 -2px 0 rgb(34 42 41/.05),0 1px 2px rgb(34 42 41/.10);transition:transform .12s,box-shadow .12s;cursor:pointer}.ds-s:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 2px #4E605C,0 1px 2px rgb(34 42 41/.08),0 8px 20px -6px rgb(34 42 41/.18)}.ds-s:active{transform:scale(.96)}.ds-s:focus-visible{outline:2px solid #4E605C;outline-offset:2px}.ds-on,.ds-on:hover{background:#4E605C;color:#fff;box-shadow:0 0 0 3px rgb(78 96 92/.3),0 1px 2px rgb(34 42 41/.08),0 8px 20px -6px rgb(34 42 41/.18)}"
+    },
+    {
+      "name": "Visit Type Card",
+      "kind": "card",
+      "refersTo": "visit-type-card",
+      "description": "One of four equal visit types, with a bar for its length against one hour.",
+      "html": "<button class=\"ds-t\"><b>Counseling</b><i>45 min</i><span class=\"ds-len\"></span></button>",
+      "css": ".ds-t{display:grid;gap:2px;width:220px;padding:14px 16px 16px;border:0;border-radius:14px;background:#F2F4F4;color:#222A29;font:15px Onest,system-ui,sans-serif;text-align:left;box-shadow:inset 0 0 0 1px #E3E8E7,0 1px 2px rgb(34 42 41/.10);transition:transform .15s,box-shadow .15s,background .15s;cursor:pointer}.ds-t b{font-weight:600}.ds-t i{font-style:normal;font-size:13px;color:#55605F}.ds-len{display:block;height:6px;margin-top:12px;border-radius:3px;background:#CCD5D2;overflow:hidden}.ds-len:after{content:\"\";display:block;height:100%;width:75%;background:#4E605C}.ds-t:hover{transform:translateY(-2px);background:#fff;box-shadow:inset 0 0 0 1px #CCD5D2,0 1px 2px rgb(34 42 41/.08),0 8px 20px -6px rgb(34 42 41/.18)}.ds-t:focus-visible{outline:2px solid #4E605C;outline-offset:2px}"
+    },
+    {
+      "name": "Rail Navigation",
+      "kind": "nav",
+      "refersTo": "nav-item",
+      "description": "Left rail items; the current one is a white raised pill.",
+      "html": "<nav class=\"ds-nav\"><button>Book</button><button aria-current=\"page\">My appointments</button></nav>",
+      "css": ".ds-nav{display:grid;gap:4px;width:200px;padding:14px;border-radius:14px;background:#D9E1DD}.ds-nav button{padding:10px 12px;border:0;border-radius:11px;background:none;color:#222A29;font:500 15px Onest,system-ui,sans-serif;text-align:left;transition:background .15s,box-shadow .15s;cursor:pointer}.ds-nav button:hover{background:#E8EDEA}.ds-nav [aria-current]{background:#fff;font-weight:600;box-shadow:0 1px 2px rgb(34 42 41/.08),0 8px 20px -6px rgb(34 42 41/.18)}.ds-nav button:focus-visible{outline:2px solid #4E605C;outline-offset:2px}"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "chip",
+      "refersTo": "segmented-control",
+      "description": "Toggle row for day range, staff views and language.",
+      "html": "<div class=\"ds-pg\"><button>Day</button><button aria-pressed=\"true\">Week</button></div>",
+      "css": ".ds-pg{display:inline-flex;gap:3px;padding:3px;border-radius:11px;background:#F2F4F4;box-shadow:inset 0 0 0 1px #E3E8E7}.ds-pg button{padding:6px 12px;border:0;border-radius:8px;background:none;color:#222A29;font:500 14px Onest,system-ui,sans-serif;cursor:pointer}.ds-pg [aria-pressed=true]{background:#fff;font-weight:600;box-shadow:0 1px 2px rgb(34 42 41/.10)}.ds-pg button:focus-visible{outline:2px solid #4E605C;outline-offset:2px}"
+    },
+    {
+      "name": "Appointment Tile",
+      "kind": "custom",
+      "refersTo": "appointment-tile",
+      "description": "A booked visit on the timetable, in sage, lilac or slate.",
+      "html": "<div class=\"ds-tl\"><b>10:00</b>Check-up<i>Dr. Haddad</i></div>",
+      "css": ".ds-tl{width:180px;height:96px;padding:10px 12px;border-radius:12px;background:#D5E0DA;color:#222A29;font:14px/1.25 Onest,system-ui,sans-serif;box-shadow:inset 0 -2px 0 rgb(34 42 41/.07),0 1px 2px rgb(34 42 41/.10)}.ds-tl b{font-size:24px;font-weight:600;letter-spacing:-.02em;margin-right:3px}.ds-tl i{display:block;font-style:normal;font-size:13px;margin-top:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Soft Timetable",
+    "overview": "**Creative North Star: \"The Soft Timetable\"**\n\nClinicBook looks like a university timetable printed in chalk pastels: a gray-green ground, one eucalyptus action color, and sage, slate-blue and gray-lilac tiles that carry the appointments. The grid underneath is quiet, drawn with hairlines. The interface is calm and orderly, never clinical and never loud.\n\nDensity is moderate. Large rounded surfaces sit on the tinted ground, controls are tall and easy to hit, and one strong color marks the action or the current choice. Depth comes from three soft shadow levels, not from borders alone. Motion is short and physical: tiles lift on hover, press down on click, and follow the pointer when dragged.\n\nThe system holds the product's brand commitments: professional and creative at once, and not a generic hospital blue or teal, not a SaaS dashboard template, not playful, not a dense bureaucratic portal. Text meets WCAG 2.1 AA (the lowest measured pairing is 4.90:1).",
+    "keyCharacteristics": [
+      "One action color (eucalyptus) used for every primary action, selection and focus ring.",
+      "Pastel tiles for appointment types, told apart by hue and never by color alone.",
+      "Large radii on containers (22px) and tall controls (44px minimum for free times).",
+      "Onest throughout, with tabular numerals for times and counts.",
+      "Three shadow levels, tinted with the ink color rather than pure black.",
+      "Phone and PC layouts share one design; the left rail becomes a bottom bar on phones."
+    ],
+    "rules": [
+      {
+        "name": "The One Action Rule",
+        "body": "Eucalyptus marks what the person can do or has chosen, and nothing else. Claret marks what needs attention. A third emphasis color does not exist.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tint Not Black Rule",
+        "body": "Every shadow is tinted with Ink (rgb 34 42 41), never pure black, so depth stays green-gray.",
+        "section": "colors"
+      },
+      {
+        "name": "The Thirteen Floor Rule",
+        "body": "No text goes below 13px. Muted Ink is the only dimmer text color, and it keeps at least 4.5:1 on the ground it sits on.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lift On Hover Rule",
+        "body": "Interactive tiles rise 1 to 2px and move up one shadow level on hover, then settle on press. Static surfaces never lift.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** use Eucalyptus for the single primary action and the current choice on a screen.",
+      "**Do** keep every free time at least 44px high and give it a hover lift.",
+      "**Do** tell appointment types apart by hue plus text, never by hue alone.",
+      "**Do** draw outlines as inset rings and tint every shadow with Ink.",
+      "**Do** keep 13px as the smallest text, and check Muted Ink for 4.5:1 on its background.",
+      "**Do** show a visible 2px Eucalyptus focus outline on every control, and switch off motion under the reduced-motion setting."
+    ],
+    "donts": [
+      "**Don't** use a generic hospital blue or teal, a SaaS dashboard template layout, a playful tone or a dense bureaucratic portal look (ruled out by the member in PRODUCT.md).",
+      "**Don't** nest cards inside cards.",
+      "**Don't** use emoji or decorative labels above headings.",
+      "**Don't** introduce a new accent color; attention is Claret, action is Eucalyptus.",
+      "**Don't** use pure black shadows."
+    ]
+  }
+}

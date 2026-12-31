@@ -1,6 +1,6 @@
 # Team guide: writing your part of the SRS
 
-Each of us owns some parts of `M1/SRS.md`. You can write your parts yourself or have an AI agent draft them with the `fill-srs` skill. The skill interviews you, drafts only your parts, shows you the text, writes it after you approve and pushes. It does not change anyone else's text.
+Each of us owns some parts of `M2/SRS.md`. You can write your parts yourself or have an AI agent draft them with the `fill-srs` skill. The skill interviews you, drafts only your parts, shows you the text, writes it after you approve and pushes. It does not change anyone else's text.
 
 ## Requirements
 
@@ -15,10 +15,10 @@ You don't need Python, Node or a separate humanizer install. The humanizer skill
 
 ## Before your first session
 
-1. Clone the repo and run `git switch Itr1`.
+1. Clone the repo and run `git switch Itr2`.
 2. Turn on the safety hooks: `git config core.hooksPath .githooks`. Your agent also does this at the start of each session, but do it yourself too, so the hooks protect the git commands you type by hand.
 3. Set your git identity: `git config user.name "Your Name"` and `git config user.email "you@example.com"`.
-4. Open `M1/OWNERS.md` and add your row to the Members table (GitHub username, full name, git email). The skill can also do this for you.
+4. Open `M2/OWNERS.md` and add your row to the Members table (GitHub username, full name, git email). The skill can also do this for you.
 5. Agree with the team who takes which feature (F1 to F5) and which sections. Free parts have an empty Owner cell. The skill can claim free parts for you.
 6. Optional: set up the GitHub CLI (see Requirements).
 
@@ -47,7 +47,7 @@ Open your agent in the repo root and ask for your part:
 
 The session goes like this:
 
-1. The agent pulls the latest `Itr1`, works out who you are from your git email, and asks you to confirm which parts you own.
+1. The agent pulls the latest `Itr2`, works out who you are from your git email, and asks you to confirm which parts you own.
 2. For each part, it asks about the decisions the case leaves open (cancellation cutoff, reminder channels, who sees what, and so on). Each question comes with a suggested answer, so "ok" is a valid reply. Change whatever you disagree with.
 3. It drafts the part, runs it through the humanizer skill, and shows you the final text with the Overview, Glossary, TBD and Revision History rows it will add.
 4. You approve or ask for changes. Nothing is written before you approve.
@@ -60,7 +60,7 @@ Short on time? Say so. The agent puts all its questions in one message and one r
 - Edit another member's section, requirement, glossary term or table row, even when you ask. It opens a GitHub issue for the owner or writes you a message to send them.
 - Claim a part someone else already owns.
 - Invent policies or numbers you did not confirm. Unanswered decisions go into Appendix C (To Be Determined) under your name.
-- Touch `M1/prototype/`.
+- Touch `M2/prototype/`.
 
 ## Rules for shared tables
 
@@ -74,5 +74,5 @@ Short on time? Say so. The agent puts all its questions in one message and one r
 
 ## Before submission
 
-- Read your parts once more in the final `M1/SRS.md`.
+- Read your parts once more in the final `M2/SRS.md`.
 - Close or keep your TBD items on purpose.
