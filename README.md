@@ -1,3 +1,4 @@
+https://drive.google.com/file/d/135zw1uXXurRu-fF_oe939GkzP1RbRFEm/view?usp=sharing
 # incs508-ws26-clinicbook
 
 Requirements Engineering (INCS508), Winter 2026, German International University.
